@@ -2,7 +2,7 @@
 
 **Status:** Pass 1 drafted 2026-11-29 (inventory, milestones, gap analysis). Owner decisions
 O1–O10 are answered. Pass 2 (independent review) ran 2026-11-29: findings folded in as R17–R22 and
-in-place corrections; it raised two new owner questions; O11 is answered (R17) and O12 is being walked.
+in-place corrections; it raised two new owner questions, both answered (R17, R23).
 Pass 3 has not run. No milestone has started.
 
 Serves backlog row **E60** (usage-measurement kit). This is a **parent roadmap**: it fixes
@@ -46,8 +46,8 @@ discovery `origin/main` `df94a99`.
 | Transmission | `croft-pwa/src/measure/measure.ts` `logFlush` | `console.info` only. No `sendBeacon`, no `fetch`. An e2e asserts no request leaves the origin. |
 | Metrics recorded | croft-pwa registry | Thirteen page views and one feature (theme toggle); nine pages at `022cc94`. `timing` and `edge` are in the type and unused. |
 | Package export | `croft-pwa/package.json` `exports` | Only `./pds-walker`. The measure module is not exported. |
-| arecipe app | `arecipe/src/` | Records nothing. Has `settings.html`. CSP `connect-src` already ends in `https:`. `docs/PHILOSOPHY.md`, `README.md` and `llms.txt` state "no backend … no analytics warehouse" (O12). |
-| fun | `fun/src/` | Records nothing. Has a settings sheet. Ships no Content-Security-Policy: none in the repo, none on the live response. `docs/BUILDING-GAMES.md` states "No backend, no telemetry-home" as the shelf bar (O12). |
+| arecipe app | `arecipe/src/` | Records nothing. Has `settings.html`. CSP `connect-src` already ends in `https:`. `docs/PHILOSOPHY.md`, `README.md` and `llms.txt` state "no backend … no analytics warehouse" (R23). |
+| fun | `fun/src/` | Records nothing. Has a settings sheet. Ships no Content-Security-Policy: none in the repo, none on the live response. `docs/BUILDING-GAMES.md` states "No backend, no telemetry-home" as the shelf bar (R23). |
 | Server-side "telemetry" | `croft-stack/telemetry/` | Unrelated: a cgroup resource reader for the box's own services. |
 | Backlog | E60, E61 in `alpha/ROADMAP_TODO.md` | E60 still reads "PR #58 OPEN" (it merged). Owner call recorded there: bounded local history plus a visible clear control. |
 
@@ -368,6 +368,19 @@ states the bound as a number: the most one address can add to one counter in a d
 per-report ceiling times the allowed reports. Rate-limited and refused counts appear in
 `show`; the remedy for inflation that gets through is `forget` (R20).
 
+**R23. The published promises are rewritten before the app they describe sends anything.**
+*(Owner decision, 2026-11-29, O12, option A.)* fun's shelf bar ("No backend, no
+telemetry-home", `docs/BUILDING-GAMES.md`) and arecipe's "no backend … no analytics
+warehouse" (`docs/PHILOSOPHY.md`, `README.md`, `llms.txt`, `docs/sources/arecipe-spec.md`)
+become untrue as written once tally is on. Each is edited to state what is true — no
+accounts, no user database, no personal data; anonymous usage counts the user can read in
+full and turn off — in **the same change that turns sending on for that app**, with a
+changelog entry. The other promises in those sentences (static, local-first, no ads, no dark
+patterns) are left alone. *Why the same change:* a wording edit that lands earlier describes
+behaviour that does not exist yet, and one that lands later leaves a window where the
+document is false. *Gate:* M5 and M6 are not done while a grep of the app's docs for the old
+phrases still finds them. The exact new wording is the owner's to approve in each PR.
+
 ### Assumptions
 
 - Traffic is small. At arecipe's modelled "small" profile (641 sessions a month) the proof
@@ -429,9 +442,9 @@ inject it).
   stays as the experiment record (M5).
 - `arecipe/docs/PHILOSOPHY.md`, `arecipe/README.md`, `arecipe/llms.txt`,
   `arecipe/docs/sources/arecipe-spec.md` — the "no backend … no analytics warehouse" wording,
-  per O12 (M5, before sending turns on).
+  per R23 (M5, in the change that turns sending on).
 - `fun/CLAUDE.md` — measurement and the per-game bundle rule (M6).
-- `fun/docs/BUILDING-GAMES.md` — "No backend, no telemetry-home", per O12 (M6).
+- `fun/docs/BUILDING-GAMES.md` — "No backend, no telemetry-home", per R23 (M6, in the change that turns sending on).
 - `CHANGELOG.md` in croft-pwa, fun and croft-stack, and a `Changelog(<category>):` trailer in
   arecipe — CHANGELOGS.md rule 3, in each milestone that changes what a consumer runs.
 - `CroftC/.claude/VERSIONING.md` § Cross-repo pins — a row per new pin when it is created:
@@ -623,7 +636,7 @@ YAML list, as a typed module); record calls in the page entries; the panel linke
 settings; the published registry JSON; timings on the pages the proof named.
 **Done when:** the arecipe gate is green and the deployed app's page shows live local
 counts and the exact next report. Sending turns on only after M4 is observed on croft-pwa
-(O8).
+(O8), and in the same change that rewrites arecipe's "no backend" wording (R23).
 **Depends on:** M1. Parallel with M6.
 
 ### M6: fun (the games)
@@ -633,7 +646,8 @@ same panel.
 **Scope:** as M5, with one registry section per game, honouring fun's rule that a game's
 files belong to that game.
 **Done when:** the fun gate is green and the settings sheet shows the panel with per-game
-counters.
+counters. Sending turns on only after M4 is observed (O8), and in the same change that
+rewrites the "no telemetry-home" shelf bar (R23).
 **Depends on:** M1. Parallel with M5.
 
 ### M7: Reading it
@@ -668,7 +682,7 @@ Walked one per message per the skill; each answer is written here before the nex
 | O9 | ~~Page-to-page transition counters (`edge`): in or out?~~ | **RESOLVED 2026-11-29 (owner): in, declared per app for chosen pairs** (the agent recommended deferring; the owner chose to include). See R16 | resolved → R16 |
 | O10 | ~~The receiver's totals are not backed up off the box while R2 is set aside. Accept?~~ | **RESOLVED 2026-11-29 (owner): accepted for now.** Tally's database is classed `canonical` in its manifest from day one, so it joins the off-box backup when that is switched on for the box, with no rework. Until then a lost box loses the history of totals. Under R17 browsers hold unacknowledged counts and retry, within the look-back window | resolved → M3 scope |
 | O11 | ~~When the app sends a report, does it mark those counts as sent the moment it hands them to the browser, or only once the server confirms?~~ | **RESOLVED 2026-11-29 (owner): once the server confirms, with a one-time ticket so a retry is not counted twice.** See R17 | resolved → R17 |
-| O12 | fun and arecipe publish "no backend, no telemetry-home / no analytics warehouse". Rewrite that wording, or keep those apps from sending? | See the walk | PHASE-GATED (M5, M6) |
+| O12 | ~~fun and arecipe publish "no backend, no telemetry-home / no analytics warehouse". Rewrite that wording, or keep those apps from sending?~~ | **RESOLVED 2026-11-29 (owner): rewrite the wording to say what is true, before either app sends.** See R23 | resolved → R23 |
 
 Decided by agent (listed for override):
 - Receiver in Rust inside croft-stack (R8), because of the repo's language rule and DEPLOYMENT.md rule 1; as a crate in the `relay/source` workspace, shipped as a release artifact like croft-admit (Pass 2).
@@ -794,6 +808,9 @@ TRACKING.md; that the registry JSON is not an atproto record.
   Pass 2 is not re-run; the ticket's memory lifetime is the agent's reading and is flagged
   in R17 and as a Pass 3 target. The plan no longer uses `sendBeacon` anywhere; the proof's
   64 KiB chunker is therefore not carried forward.
+- **O12 → R23 (option A):** the published promises are rewritten in the change that turns
+  sending on, per app. M5 and M6 done-when and Documentation Impact updated. No structural
+  change. Walk closed with no question open.
 
 ## Execution Log
 
@@ -810,8 +827,8 @@ Paste: `/phase-plan pass3 /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plan
 - Pass file: `~/.claude/coding-agents/skills/phase-plan/pass3.md`.
 - Commit OK: workspace standing rule — commit on the feature branch, push and open the PR
   without asking, ask before merging. Covers this plan's doc edits only.
-- Locked decisions: R1–R22. R3, R10–R17 are owner decisions (O1–O7, O9, O11); O8 fixed the order.
-- Open items: O12 (PHASE-GATED, M5/M6).
+- Locked decisions: R1–R23. R3, R10–R17 and R23 are owner decisions (O1–O7, O9, O11, O12); O8 fixed the order.
+- Open items: none. All twelve owner questions are answered.
 - Risk targets for Pass 3: (1) the Pass 2 additions are the least reviewed text — R17–R22
   and the M1/M2/M3 scope lines; (2) each milestone's wiring test must be one that fails
   against a stub (M2's "no route returns totals", M1's two-tab test); (3) the look-back
