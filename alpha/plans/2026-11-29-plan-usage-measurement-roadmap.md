@@ -144,6 +144,19 @@ strings. *Accepted limit:* anyone can still inflate a declared counter. No desig
 refuses to identify senders can stop that; rate limits and a per-report ceiling bound it,
 and the totals are read as indicative.
 
+**R10. The time grain is a per-app dial: day by default, week or month by choice.** *(Owner
+decision, 2026-11-29, O2.)* Each app declares its grain in the registry it publishes; the
+library stamps reports at that grain and the receiver refuses a report finer than the app
+declared. *Why a dial:* an app with a small or sensitive audience can choose a coarser
+calendar without a code change anywhere else. *Why day by default:* with totals only (R1) the
+stored-report risk that made month the cautious choice is gone, and month hides whether a
+change helped. *What makes it cheap:* the period string carries its own grain (`2026-11-29`,
+`2026-W48`, `2026-11`), and croft-pwa's `validateWirePayload` already takes
+`periodGranularity: 'month' | 'week' | 'day'`. *Consequences the child plans must handle:* the
+reading page (M7) can only compare two apps at the coarser of their grains; and an app that
+changes its dial leaves totals at both grains side by side, which the page rolls up and
+never rewrites.
+
 ### Assumptions
 
 - Traffic is small. At arecipe's modelled "small" profile (641 sessions a month) the proof
@@ -245,7 +258,8 @@ against it.
 - [ ] **D5: What first segments do real time zones produce?** Probe: enumerate
   `Intl.supportedValuesOf('timeZone')`. Success: the closed list of region counters,
   including where `Etc/UTC` goes. Disposition: keep-as-fixture.
-- [ ] **D6: Write the contract.** The `v: 2` shape, name grammar, limits (names per report,
+- [ ] **D6: Write the contract.** The `v: 2` shape, the three period grains and the
+  refuse-if-finer rule (R10), name grammar, limits (names per report,
   count ceiling, body size), the registry JSON an app publishes, accept and refuse cases as
   golden fixtures. Disposition: promote (croft-pwa owns the fixtures in M1; croft-stack
   holds a hash-pinned copy with a drift test in M2).
@@ -354,7 +368,7 @@ Walked one per message per the skill; each answer is written here before the nex
 | # | Question | Recommendation | Tag |
 |---|---|---|---|
 | O1 | ~~Geography: a hashed IP, or a region counter the client declares?~~ | **RESOLVED 2026-11-29 (owner): the region counter.** The app keeps the first segment of the browser time zone and bumps one `active_day__<region>` counter a day; no IP in any form, no server-side lookup. R3 is now a locked decision | resolved → R3 |
-| O2 | Time grain on the wire: month or day? | Day. Totals-only (R1) removes the stored-report risk that made month the safe choice | BLOCKING (M0 D6) |
+| O2 | ~~Time grain on the wire: month or day?~~ | **RESOLVED 2026-11-29 (owner): a per-app dial, default day.** See R10 | resolved → R10 |
 | O3 | Is sending off until the user turns it on, or on with a notice and an off switch? | Owner's values call; see the walk | PHASE-GATED (M4) |
 | O4 | Are the totals public, or readable only by the owner? | Public JSON: nothing in it is about a person, and it needs no login to build | PHASE-GATED (M2) |
 | O5 | Exact counts, nearest-ten rounding, or small-count suppression when shown? | Store exact; show "<5" for small cells. Rounding destroys the dead-feature signal below ~3,200 sessions a month (§E8) | PHASE-GATED (M7) |
