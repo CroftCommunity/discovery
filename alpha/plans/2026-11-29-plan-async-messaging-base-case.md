@@ -1,9 +1,9 @@
 # Async messaging on the Drystone stack — the base case, its ring, and its group of seven
 
 date: 2026-11-29 (walked with the owner the same day; seven grounding sweeps over the workspace)
-**Status: DRAFT for owner review.** Nothing below is started. Decisions 1–5 were taken in the
-walk and are recorded verbatim in § Decision log; decision 6 (maintainability) is proposed here,
-not walked. The grounding behind every milestone is in the worktree ledger
+**Status: DRAFT for owner review.** Nothing below is started. Decisions 1–6 were taken in the
+walk and are recorded verbatim in § Decision log; review items 2–4 (signing, Welcome carriage,
+merge) are being walked. The grounding behind every milestone is in the worktree ledger
 (`CroftC/worktrees/drystone-apply/ROADMAP-DECISIONS.md` and `grounding/*.md`) until this plan
 lands, then in this file's citations only.
 
@@ -97,7 +97,7 @@ against.
 | B0 | pair, both present | exists on the bench (S2 rungs 1–6) |
 | B+1 | pair, absence: held, offered on schedule, delivered or lapsed | absent |
 | B+2 | self ring: 2–3 clients of one persona; sent on one appears on all; a week-off client catches up from a sibling by range reconciliation, verifying never trusting | spec `Verified` (§6.6.5, §6.8.1); construction `Modeled` in discovery; absent in croft |
-| B+3 | the group of seven forms from the social graph: vouch, Welcome in the QR or over the swarm, chain admission | admission chain + MLS ops exist; Welcome rides gossip; `Vouch` is a fact type, not an admission input |
+| B+3 | the group of seven forms from the social graph: a persona-bound invite (signed by a member the newcomer has already bound) carried out of band, verified against the stored binding, then chain admission | admission chain + MLS ops exist; Welcome rides gossip; `Vouch` is a fact type, not an admission input |
 | B+4 | partial presence: 3 of 7 online; absent members catch up from whoever holds | 2-node D-peer measured; §11.6:2160 names the gap |
 | B+5 | partition and heal, 4 and 3 | no >2-node partition test anywhere |
 | B+6 | governance conflict: mutual expulsion → fork not verdict → local follow policy; the governance harness | CONTESTED detected and projected with tests; fork projection and follow policy absent |
@@ -157,7 +157,7 @@ teaches the spec, and what the spec must define even if Android cannot do it.
 
 ---
 
-## Decision 6 (proposed, not walked): maintainability as a first-class deliverable
+## Decision 6 (ACCEPTED 2026-11-29, option (a)): maintainability as a first-class deliverable
 
 The owner: *"our goal is to build something maintainable and the maintenance itself should be a
 first class concern … debugging and troubleshooting and extensions but also integrity."* Five
@@ -247,13 +247,15 @@ preconditions, and write nothing new into the client.
   row. *Success:* no row claims something the tree does not run (true-up l.1267 mismatch closed).
   *Disposition:* promote. *Gates:* none.
 - [ ] **M0.5 Release preconditions.** *Probe:* the owner said "probably CI signed"; the tree has no
-  release workflow and no key. Decide: a release keystore generated once, stored as a GitHub Actions
-  secret (name recorded in `ops/RELEASING.md`; never the value), a `release.yml` that builds and
+  release workflow and no key. DECIDED (a), 2026-11-29: a release keystore generated once, stored with its passwords in
+  GitHub Actions secrets (owner: "make sure you use github secret storage"; names recorded in
+  `ops/RELEASING.md`, values never, one offline backup held by the owner because secrets cannot
+  be read back), a `release.yml` that builds and
   signs both `app` and `social` on a `v*` tag, uploads APKs to the GitHub release. Reconcile
   RELEASING / JOURNAL / RUNBOOK on how v0.5.0 was actually signed. Give `social` buildTypes,
   versioning under the three clocks, and a `CHANGELOG.md`. *Success:* a `v0.0.0-rc.0` dry run of
   the workflow produces signed APKs attached to a pre-release, installed on the Samsung from the
-  release page. *Disposition:* promote. *Gates:* owner confirms CI-signed and the key's home.
+  release page. *Disposition:* promote. *Gates:* none (decided).
 - [ ] **M0.6 This plan ACCEPTED**, with decision 6 walked and the harness scenario format
   (M1.1) chosen in principle. *Gates:* owner review.
 
@@ -406,35 +408,39 @@ faults; peers survive a restart and find each other again; the first social APK 
   platform offers mDNS.
 
 **Tasks.**
-- [ ] **M2.1 A headless chat peer.** *Probe:* a `bin/croft-peer` on the `Link` + `ChatSession`
-  surfaces (not `croft-arc`), driven by the M1.1 scenario export: start, pair from a code or a
-  persisted address, offer, report states as JSON lines. *Success:* two peers run B0 over
-  loopback with `RelayMode::Disabled`, `Measured`. *Disposition:* promote. *Gates:* M1.1.
-- [ ] **M2.2 Persisted peer addresses and sync-on-connect.** *Probe:* persist the paired `DialCard`
+- [ ] **M2.1 Recovery after restart: persisted peer addresses and sync-on-connect** (owner 2026-11-29:
+  "can we fix that instead?" — yes; this is M2's first task). *Probe:* persist the paired `DialCard`
   in `local.rs`; on start, redial; on `NeighborUp`, run the reconciliation (M2.3) instead of a
   whole-log re-broadcast. mDNS (`iroh-mdns-address-lookup`, §6.9.2) as a declared option behind
   the same port, measured separately. *Success:* kill -9 both peers, restart, B0 resumes without
   re-pairing; the held message from B+1 is delivered after the peer's restart. *Disposition:*
-  promote. *Gates:* M2.1, M2.3.
+  promote. *Gates:* M1.3; M2.3 for the diff-only pull (until it lands, a whole-set pull stands in,
+  registered as such).
+- [ ] **M2.2 A headless chat peer.** *Probe:* a `bin/croft-peer` on the `Link` + `ChatSession`
+  surfaces (not `croft-arc`), driven by the M1.1 scenario export: start, pair from a code or a
+  persisted address, offer, report states as JSON lines. *Success:* two peers run B0 over
+  loopback with `RelayMode::Disabled`, `Measured`. *Disposition:* promote. *Gates:* M1.1.
 - [ ] **M2.3 The RBSR fold.** *Probe:* port the Negentropy-style one-dimensional reconciler over
   `(device, lamport)` from the discovery experiment into a croft port; pin the wire fingerprint
   (`[gates-release]`, Appendix B); the T1 stand-in from M1.5 is retired from the register.
   *Success:* B+2 ring catch-up after a simulated week over real sockets ships only the divergence
-  in O(log n) rounds (the construction's own assertion), `Measured`; a tampered record from a
+  in O(log n) rounds (the construction's own assertion), `Measured`; M2.1's stand-in pull retired; a tampered record from a
   sibling is rejected (§6.6.5 invariant re-earned on croft's stack, decision 22's re-earn).
   *Disposition:* promote. *Gates:* M1.5.
 - [ ] **M2.4 Fault injection.** *Probe:* a fault layer under `Transport` (drop p, delay d, reorder,
   duplicate, kill+restart), scenario-driven; dedup on the outermost sealed bytes before MLS
   (decision 26). *Success:* B0–B+5 pass under each fault alone and combined at N=2 and 7; the
-  duplicate fault is caught by the new dedup, not by gossip's. *Disposition:* promote. *Gates:* M2.1.
+  duplicate fault is caught by the new dedup, not by gossip's. *Disposition:* promote. *Gates:* M2.2.
 - [ ] **M2.5 The 7 / 14 / 21 sweep** (owner: "just to see what we see"). *Probe:* star and mesh
   bootstrap; measure `live_sent`, resync bytes, time to head convergence, time to full settle, with
   M2.3 in place. *Success:* a table against FANOUT-M1's; the N≈8 flag either closed by the fold or
   re-filed with the new shape. *Disposition:* record; nothing gates on it. *Gates:* M2.3.
 - [ ] **M2.6 First release.** *Probe:* `social` built and signed by M0.5's workflow as
   `croft-social-v0.1.0`; `[Unreleased]` entries written on the branch; `DEPLOYED.md` regenerated.
-  *Success:* both phones install from the release page and run B0 and B+1 (one phone off for an
-  hour) on one Wi-Fi. *Disposition:* promote. *Gates:* M0.5, M2.2.
+  *Success:* both phones install from the release page and run B0, B+1 (one phone off for an
+  hour) AND restart-and-recover (both apps force-stopped, relaunched, no re-pairing, the held
+  message delivered) on one Wi-Fi — the restart rung is required, not optional. *Disposition:*
+  promote. *Gates:* M0.5, M2.1.
 
 **What we expect to learn or settle.** Whether range reconciliation closes the N≈8 settle gap
 (the fan-out diagnosis says it should). Whether persisted addresses alone are enough for two
@@ -518,7 +524,23 @@ assertion, a camera to read it, a protected archive, and the device-Group admitt
   root only. *Success:* export on the Samsung, wipe an emulator, import, the device-Group re-admits
   the restored client and the ring converges; the archive opened under a newer app version by the
   M1.8 migration test. *Disposition:* promote. *Gates:* M3.1.
-- [ ] **M3.6 Release** `croft-social-v0.2.0`. *Gates:* M3.3, M3.5.
+- [ ] **M3.6 Release** `croft-social-v0.2.0`. *Gates:* M3.3, M3.5, M3.7.
+- [ ] **M3.7 The persona-bound invite (decision 9).** *Probe:* five discrete paths, two of them
+  mechanisms: **Path 1** same scan, in person — the invite rides the pairing QR (a special case of
+  path 2 with the room as the channel). **Path 2** persona-bound invite out of band — a member whose
+  persona the newcomer has bound signs an invite package (group id, Welcome or key-package
+  exchange, inviter root signature) with her root; it travels by any channel (message, file, code);
+  the newcomer's client verifies the signature against its stored `Binding` for that persona and
+  only then proceeds to chain admission under the charter's add threshold. **Path 3** invite from a
+  persona the recipient has NOT bound — not a mechanism: held, shown as unvouched, accepting is an
+  explicit trust decision never a default. **Path 4** invite discovered through a published record —
+  outside this plan (the identity plan). **Path 5** an unsigned package, however it arrived — never
+  accepted. Then the surfacing: what the recipient's screen says ("Alice, whom you bound on
+  <date> by scan, invites you to <group>, N members"), what accepting grants and to whom, what the
+  inviter learns on accept or decline, how the binding's provenance (scan / typed / archive) shows.
+  *Success:* paths 1 and 2 pass on the phones; path 3 and 5 packages are refused or held with the
+  stated reason (ENFORCEMENT matrix rows + pins); a JVM journey test per path. *Disposition:*
+  promote; the surfacing wording goes through `DESIGN.md`. *Gates:* M3.1, M3.4.
 
 **What we expect to learn or settle.** Whether bare-signature credentials can carry a descent
 proof the hook validates, or the wire-freeze needs a credential type. Whether a QR can carry the
@@ -526,9 +548,9 @@ v3 blob at a usable ECC. The archive format, which becomes the one thing a user 
 
 **Questions this milestone is expected to raise.** The published record (did:webvh mapping the
 atproto DID to the root) is outside this plan; the plan "identity flows from the persona" owes it
-and connect's E161 depends on it. Whether group invitation rides the same QR (owner: start with the
-simple local case) — B+3's in-person path lands here as the M3 default and the out-of-band Welcome
-stays an open question with the owner's two shapes recorded.
+and connect's E161 depends on it. Group invitation is settled as the persona-bound invite (M3.7); what this
+milestone will raise is the surfacing: how much of the trust reasoning the screen must show for a
+user to decide well without reading a protocol.
 
 **Exit.** Pairing by camera with descent proven, `Verified` on both phones; archive round trip
 `Verified` on emulator and the Samsung; the ring at three devices of one persona (two phones +
@@ -685,10 +707,10 @@ that passes; `croft-social-v0.4.0`. iOS is the first stop after this plan (owner
 | 3 | 2026-11-29 | ladder | B0…B+8 ("seems good so far") | nine rungs |
 | 4 | 2026-11-29 | rungs → milestones, three tiers | as the table in § Approach | — |
 | 5 | 2026-11-29 | proxies | the table above ("That's fine") | — |
-| 6 | — | maintainability deliverables | PROPOSED (five items) | walk at plan review |
-| 7 | 2026-11-29 | release signing | owner "probably CI signed"; tree has no CI release path and no key → M0.5 builds it | CI-signed, key as an Actions secret, location recorded never the value |
+| 6 | 2026-11-29 | maintainability deliverables | ACCEPTED as the five items ("a"); items 1–4 in M1, item 5 from M4 | (a) |
+| 7 | 2026-11-29 | release signing | ACCEPTED (a) at plan review: CI-signed; the release keystore and its passwords live in **GitHub Actions secrets** (owner: "make sure you use github secret storage"), backed up once to a place only the owner holds; secret names recorded in `ops/RELEASING.md`, values never; one key for the life of the app (a key change forces every user to reinstall and lose identity) | (a) |
 | 8 | 2026-11-29 | T7 and retry | "a device … has to consider its own local time as authoritative for its own operations … every n I want to retry this thing, that doesn't violate the principle" → M0.2 | — |
-| 9 | 2026-11-29 | Welcome carriage with no server | start with the local case: the group forms with people literally local to each other (in the QR); out-of-band Welcome from an already-bound persona, or trusting an invite however it arrives, stay utility decisions, open | local first |
+| 9 | 2026-11-29 | Welcome carriage with no server | DECIDED at plan review: the ONE mechanism for now is the **persona-bound invite carried out of band** — signed by a persona the recipient has bound in person, carried by any channel, verified locally against the stored binding ("the trust is basically accepting the package but we can sign it and we have foreknowledge"). The in-room scan is this mechanism with the room as the channel. Five discrete paths recorded in M3.7; paths 3–5 are not mechanisms. "The rest is mostly reasoning on how to surface decisions being made to the user and trust boundaries." | paths 1–2 only |
 | 10 | 2026-11-29 | gossip at 7 | "stick with what we got; add a 7 / 14 / 21 test case" → M2.5 | — |
 | 11 | 2026-11-29 | cellular | measure both cases; store-and-forward means it delivers when it can connect, a level of service that is the user's choice; iroh's meeting point is a foundational helper to be declared | — |
 | 12 | 2026-11-29 | iOS | "our first stop after all this" | — |
@@ -706,7 +728,8 @@ Each with the recommendation that lets work proceed; the decision, when taken, m
    range and default; payload class and owner setting pick within it.
 4. **Discovery without mDNS** — what the spec's Mode 2 says when a platform has no mDNS.
    Recommendation: persisted addresses + pull-on-connect are the floor; mDNS a realization.
-5. **Out-of-band Welcome** — the owner's two shapes (decision 9); open.
+5. **Out-of-band Welcome** — DECIDED (decision 9): persona-bound invite over any channel; what
+   remains open is the surfacing (M3.7's second half).
 6. **Credential type at wire-freeze** — bare-signature with descent in identity bytes, or a typed
    credential. M3.1 decides from what the hook can validate.
 7. **Push-to-wake and the principle** — hint only, declared (M5).
@@ -725,7 +748,8 @@ identified academic versus functional realities."*
   are named once and never defined. M0.1 is the protocol learning from the build.
 - **Functional → academic: discovery.** The spec's direct mode leans on mDNS; the client has none
   and the swarm does not survive a restart. The protocol must state a floor that does not depend
-  on a platform feature.
+  on a platform feature. The owner's response was to fix it, not accept it: recovery after restart
+  is M2's first task and a required rung of the first release.
 - **Academic → functional: the self ring was already answered.** The owner asked for research; the
   invariants were in the spec and `Verified`; the gap was a fold, not a design. A question that
   looked open was closed by reading.
