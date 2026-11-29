@@ -2,7 +2,7 @@
 
 **Status:** Pass 1 drafted 2026-11-29 (inventory, milestones, gap analysis). Owner decisions
 O1–O10 are answered. Pass 2 (independent review) ran 2026-11-29: findings folded in as R17–R22 and
-in-place corrections; it raised two new owner questions, O11 (BLOCKING) and O12, now being walked.
+in-place corrections; it raised two new owner questions; O11 is answered (R17) and O12 is being walked.
 Pass 3 has not run. No milestone has started.
 
 Serves backlog row **E60** (usage-measurement kit). This is a **parent roadmap**: it fixes
@@ -141,10 +141,9 @@ list in; the library provides the store, the serialiser, the validator, expiry, 
 sent-ledger, the transport and the panel renderer. *Why:* what is measured is a product
 decision per app; what may leave the device must be identical everywhere.
 
-**R7. The wire shape becomes `{ v: 2, app, period, counts }`, and counts are deltas.** `app`
+**R7. The wire shape becomes `{ v: 2, app, period, counts, ticket }`, and counts are deltas.** `app`
 fixes defect 2; deltas fix defect 1. The client keeps, per period, what it has recorded and
-what has already been sent, and sends the difference. What counts as "sent" — handed to the
-browser, or acknowledged by the server — is R17, and is open (O11). *Why deltas and not
+what has already been sent, and sends the difference. "Sent" means acknowledged by the server (R17). *Why deltas and not
 "latest total per device":* a latest-total scheme needs the receiver to know which device a
 report came from, which is the identifier R2 forbids.
 
@@ -306,18 +305,37 @@ Decided by agent: the contract caps the number of names one app may declare, so 
 cannot quietly grow to every possible pair (ten pages allow ninety); the cap's value is set
 in M0 D6.
 
-**R17. What "sent" means — OPEN (O11).** Pass 2 found the draft said two incompatible things:
-that unsent counts wait in the browser while the server is down, and that a count is marked
-sent once handed to `sendBeacon`. `sendBeacon` only reports "queued" and never shows the
-server's answer, so a stopped server, a refused report and a lost beacon all look like
-success. Three sentences that relied on the first reading (Rollback, O10, R7) are corrected
-below to say nothing stronger than O11 will support.
+**R17. A count is sent when the server says so; each report carries a one-time ticket.**
+*(Owner decision, 2026-11-29, O11, option C.)* The app sends while the page is open — on
+load and when it returns to view — with a request whose reply it can read, and marks counts
+as sent only on the server's acknowledgement. Nothing is sent as the page is put away, so the
+~82% fire-and-forget path is not used at all. A report that gets no acknowledgement is kept
+exactly as it was, ticket included, and sent again later. The ticket is a random value made
+fresh for each report; the receiver remembers tickets it has added and answers a repeat with
+"already have it" without adding again.
+- *What this buys:* a stopped server, a refusal and a lost reply all leave the counts on the
+  device to retry; a retry cannot be counted twice.
+- *What it costs:* the wire shape gains one field, shown on the panel like everything else.
+  A ticket is new per report, so it does not tie one device's reports together; it does let
+  the receiver recognise the *same* report twice, which is its only purpose. The counts from
+  the last page of someone's last visit are never sent.
+- *How long tickets are remembered (agent's reading of the owner's choice, flagged):* the
+  option was described to the owner as "a few minutes, in memory only". A retry can come
+  days later, on the next visit, so a few minutes would not cover it. Tickets are therefore
+  held **in memory for the whole look-back window (R18)** and never written to disk: R1's "no
+  report rows" holds on disk, and the cost is that a receiver restart forgets them, after
+  which a late retry of an already-added report would count twice. That residual is accepted
+  and visible (`show` prints restarts and ticket-set size). Persisting tickets would close
+  it and is deliberately not done without the owner asking.
+- *Before Pass 2* the draft said two incompatible things — that unsent counts wait in the
+  browser while the server is down, and that a count is sent once handed to `sendBeacon`,
+  which never shows the server's answer. This decision makes the first one true.
 
 **R18. The client keeps a ledger per period, in UTC, re-read from storage every time.**
 (Fixes defects 5–8.) Counts and sent-marks are stored per `(app, period)`, under keys scoped
 by app. Every record and every flush re-reads storage first, and the sent-mark is written
 before the send is attempted, so two tabs cannot overwrite each other's counts or re-send
-each other's deltas. One hide produces one flush. A day is a UTC day, on client and server.
+each other's deltas. Nothing is sent on hide (R17), which removes the double flush. A day is a UTC day, on client and server.
 Periods older than a look-back window (value set in M0 D6) are dropped by the client and
 refused by the receiver; the panel says when that happens.
 
@@ -355,7 +373,7 @@ per-report ceiling times the allowed reports. Rate-limited and refused counts ap
 - Traffic is small. At arecipe's modelled "small" profile (641 sessions a month) the proof
   found nearest-ten rounding destroys the dead-feature signal (§E8), which drives O5.
 - `sendBeacon` loses reports: about 82% delivery at hide/unload per the E61 fact-check, with
-  no way for the page to know which. What the design does about that is O11.
+  no way for the page to know which. R17 does not use it.
 - The legal reading of "consent-exempt audience measurement" (CNIL) is the owner's to take;
   this plan does not assert compliance.
 
@@ -388,8 +406,8 @@ Added by Pass 2, each re-checked by the main session against the file named:
 | The broker is built on the box; only croft-admit ships a release artifact | `ansible/roles/broker/tasks/main.yml` `cargo build --release --locked`; `services/croft-admit.toml` | 2026-11-29 |
 | No existing timer has a failure hook | `grep -rn OnFailure croft-stack` → 0; `docs/RUNBOOK.md` "journald + the external pinger is the whole alerting surface" | 2026-11-29 |
 
-Unverified and carried to M0: cross-origin `sendBeacon` and `fetch` behaviour with a
-`text/plain` body (no preflight) in Chromium and WebKit; whether arecipe and fun can install
+Unverified and carried to M0: cross-origin `fetch` with a readable reply and a
+`text/plain` body in Chromium and WebKit (D2); whether arecipe and fun can install
 a git-pinned package cleanly in CI (forage's lockfile resolves the pin as
 `git+ssh://git@github.com/…`, worth checking there); what the box's journal actually records
 for a proxied request; which engines expose `navigator.globalPrivacyControl` (from memory:
@@ -437,8 +455,9 @@ inject it).
   (DEPLOYMENT.md rules 3 and 4). DNS for the receiver host is a manual owner step.
 - **Rollback:** the reliable stop is on the server: set the app's `accept` to off (R20), or
   stop the unit. A client build with the transport set back to console stops only copies
-  that take the update; installed copies keep sending until then. What happens to counts
-  sent while the server is stopped depends on O11. Totals already wrong are removed with
+  that take the update; installed copies keep sending until then. While the unit is stopped,
+  counts stay on each device and are retried (R17); while `accept` is off they are
+  acknowledged and discarded, so use the unit stop when the counts should survive. Totals already wrong are removed with
   `forget` (R20).
 - **Calendar:** none. M5 and M6 do not need M3 to be in production; they can ship recording
   and display first.
@@ -467,8 +486,9 @@ against it.
 - [ ] **D1: What does the box record for a proxied request?** Probe: read-only, on the box,
   `journalctl -u caddy --since -1h` against a request to an existing tenant; look for a
   remote address. Success: a yes or no with the line quoted. Disposition: throwaway.
-- [ ] **D2: Does a cross-origin `sendBeacon`, and a `fetch` with a readable response, with a
-  `text/plain` body arrive without a preflight, in Chromium and WebKit?** Probe: a Playwright script against a local listener
+- [ ] **D2: Does a cross-origin `fetch` with a readable response and a `text/plain` body
+  work in Chromium and WebKit, and what does the receiver have to answer (CORS headers,
+  preflight or none) for the page to read the acknowledgement?** Probe: a Playwright script against a local listener
   on a second origin. Success: request seen, method and headers recorded per engine.
   Disposition: keep-as-fixture (becomes the transport's e2e harness in M4).
 - [x] **D3: Does fun serve any CSP?** Answered in Pass 2: no header on
@@ -513,8 +533,8 @@ panel as an export that brings its own minimal styles and obeys the 44px tap flo
 gate and, in fun, the skin rule ("restyles anything, restructures nothing"); the console
 transport forced for PR-preview builds;
 registry passed in by the app; `v: 2` payload with `app`; the sent-ledger and
-delta flush; a transport port with two adapters (console, beacon), console still the
-default; bounded local history and a clear control; the sharing default flipped to on as a per-app
+delta flush; a transport port with two adapters (console, and acknowledged send with ticket and retry per
+R17), console still the default; bounded local history and a clear control; the sharing default flipped to on as a per-app
 setting (R11); the panel renderer exported; the
 common timing tier and the start/stop helper for app-declared timings (R15), the
 once-a-day region counter, and declared-move counting with a local-only previous-page
@@ -524,7 +544,8 @@ re-pointed through the export path.
 records again and asserts the second payload carries only the difference — through the
 package export, not a relative import. Beside it, named because Pass 2 showed the simple
 case hides them: two tabs recording and flushing in turn lose nothing and re-send nothing;
-one hide firing both events sends once; counts recorded before UTC midnight are sent under
+a report whose reply is dropped is retried with the same ticket and added once; with the
+receiver stopped, counts stay and go up when it returns; counts recorded before UTC midnight are sent under
 the right day after it; off-then-on sends nothing counted while off.
 **Done when:** a scratch consumer installs the export at a commit and renders the panel;
 `npm run test` is green; mutation testing has run on the ledger and the validator with each
@@ -541,7 +562,8 @@ origin and declared-name checks; totals in SQLite keyed `(app, period, name)`; n
 rows, no address, no arrival time written; in-memory rate limit; `/healthz`; no read route
 (R12); the `show`, `publish` (static JSON only at this milestone) and `send` subcommands
 over one query layer; the small-count floor applied by `publish` and never by `show` (R13);
-drop-and-keep with per-reason counters (R19); the per-app `accept` switch and the `forget`
+the in-memory ticket set and the "already have it" answer (R17); drop-and-keep with
+per-reason counters (R19); the per-app `accept` switch and the `forget`
 subcommand (R20); atomic publication with a generated-at stamp (R21); the rate limit and
 its bound (R22); a `release-tally.yml` on the croft-admit model (R8); structured logs that carry counts and refusal reasons and never an
 address; the refusal matrix registered per ENFORCEMENT.md.
@@ -583,7 +605,7 @@ section says so in plain words.
 
 **Goal:** croft-pwa, the reference app, really sends, and its Metrics page shows what was
 sent and when.
-**Scope:** beacon transport enabled by build setting; CSP `connect-src` gains the receiver;
+**Scope:** the acknowledged-send transport enabled by build setting; CSP `connect-src` gains the receiver;
 the consent behaviour per R11 (on by default, off switch in settings, Global Privacy
 Control honoured); a "last sent" receipt list on the Metrics page; the e2e that
 asserted "no request leaves" replaced by one asserting exactly one request, to exactly one
@@ -644,8 +666,8 @@ Walked one per message per the skill; each answer is written here before the nex
 | O7 | ~~"Performance scaling": page-load timings in buckets, or something else?~~ | **RESOLVED 2026-11-29 (owner): how the app feels — a common set every app gets, plus timings each app declares.** See R15 | resolved → R15 |
 | O8 | ~~Pilot order~~ | **RESOLVED 2026-11-29 (owner): croft-pwa first, then arecipe and fun together.** The milestone order (M4 before M5/M6 send) already says this; M5 and M6 may ship counting and the panel earlier, and turn sending on only after M4 is observed | resolved → milestone order |
 | O9 | ~~Page-to-page transition counters (`edge`): in or out?~~ | **RESOLVED 2026-11-29 (owner): in, declared per app for chosen pairs** (the agent recommended deferring; the owner chose to include). See R16 | resolved → R16 |
-| O10 | ~~The receiver's totals are not backed up off the box while R2 is set aside. Accept?~~ | **RESOLVED 2026-11-29 (owner): accepted for now.** Tally's database is classed `canonical` in its manifest from day one, so it joins the off-box backup when that is switched on for the box, with no rework. Until then a lost box loses the history of totals. (Pass 2 corrected the draft's added claim that browsers would hold their unsent counts meanwhile; whether they do depends on O11) | resolved → M3 scope |
-| O11 | When the app sends a report, does it mark those counts as sent the moment it hands them to the browser, or only once the server confirms? | See the walk | BLOCKING (M0 D6) |
+| O10 | ~~The receiver's totals are not backed up off the box while R2 is set aside. Accept?~~ | **RESOLVED 2026-11-29 (owner): accepted for now.** Tally's database is classed `canonical` in its manifest from day one, so it joins the off-box backup when that is switched on for the box, with no rework. Until then a lost box loses the history of totals. Under R17 browsers hold unacknowledged counts and retry, within the look-back window | resolved → M3 scope |
+| O11 | ~~When the app sends a report, does it mark those counts as sent the moment it hands them to the browser, or only once the server confirms?~~ | **RESOLVED 2026-11-29 (owner): once the server confirms, with a one-time ticket so a retry is not counted twice.** See R17 | resolved → R17 |
 | O12 | fun and arecipe publish "no backend, no telemetry-home / no analytics warehouse". Rewrite that wording, or keep those apps from sending? | See the walk | PHASE-GATED (M5, M6) |
 
 Decided by agent (listed for override):
@@ -764,6 +786,15 @@ identity and port registries; the library shape under SHARED-CODE rules 1, 2 and
 open PR, worktree or claim touches the same files; the parent-plan placement under
 TRACKING.md; that the registry JSON is not an atproto record.
 
+### Owner walk after Pass 2 — 2026-11-29
+- **O11 → R17 (option C):** acknowledged send with a one-time ticket. Changed in place: R7's
+  wire shape (adds `ticket`), the `sendBeacon` assumption, Rollback, O10's text, D2 (now
+  probes a readable cross-origin reply, which needs CORS answers from the receiver), M1/M2/M4
+  scope, M1's named tests. Scoped re-check: no new phase, external system or write path, so
+  Pass 2 is not re-run; the ticket's memory lifetime is the agent's reading and is flagged
+  in R17 and as a Pass 3 target. The plan no longer uses `sendBeacon` anywhere; the proof's
+  64 KiB chunker is therefore not carried forward.
+
 ## Execution Log
 
 (empty)
@@ -779,13 +810,15 @@ Paste: `/phase-plan pass3 /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plan
 - Pass file: `~/.claude/coding-agents/skills/phase-plan/pass3.md`.
 - Commit OK: workspace standing rule — commit on the feature branch, push and open the PR
   without asking, ask before merging. Covers this plan's doc edits only.
-- Locked decisions: R1–R16 and R18–R22. R3 and R10–R16 are owner decisions (O1–O7, O9); O8 fixed the order. R17 waits on O11.
-- Open items: O11 (BLOCKING, M0 D6) and O12 (PHASE-GATED, M5/M6).
+- Locked decisions: R1–R22. R3, R10–R17 are owner decisions (O1–O7, O9, O11); O8 fixed the order.
+- Open items: O12 (PHASE-GATED, M5/M6).
 - Risk targets for Pass 3: (1) the Pass 2 additions are the least reviewed text — R17–R22
   and the M1/M2/M3 scope lines; (2) each milestone's wiring test must be one that fails
   against a stub (M2's "no route returns totals", M1's two-tab test); (3) the look-back
   window, the name cap and the abuse bound are still "set in D6" — confirm each is a
   discovery output with a success criterion, not a hedge; (4) M1's scope has grown; check it
-  is still one milestone or flag the split to the owner.
+  is still one milestone or flag the split to the owner; (5) R17's ticket lifetime (in memory
+  for the look-back window, lost on restart) and whether the acknowledged cross-origin send
+  forces a CORS preflight (D2).
 - Next deliverable: Pass 3 quality gates. Done when the Review Log has a
-  `Pass 3: Quality Gates` entry and O11 is answered.
+  `Pass 3: Quality Gates` entry.
