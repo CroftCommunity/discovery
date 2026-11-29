@@ -5,8 +5,8 @@ O1–O10 are answered. Pass 2 (independent review) ran 2026-11-29: findings fold
 in-place corrections; it raised two new owner questions, both answered (R17, R23).
 Pass 3 (quality gates) ran 2026-11-29. **M0 (discovery) is done, 2026-11-29**: all eight tasks answered,
 the contract drafted. Two findings changed later milestones (see Execution Log). **The owner
-accepted the contract 2026-11-29. M1 increment 1.1 is built** (croft-pwa #32, awaiting the
-owner's merge); M2 is unblocked once it lands.
+accepted the contract 2026-11-29. M1 increment 1.1 landed** (croft-pwa #32), which unblocks
+M2. **Increment 1.2 (the client core) is built** (croft-pwa #33, awaiting the owner's merge).
 
 Serves backlog row **E60** (usage-measurement kit). This is a **parent roadmap**: it fixes
 the design, the order and the gates across four repos. Each milestone is delivered by its own
@@ -1081,31 +1081,73 @@ again if review changes a case):
 **Found and not fixed here:** croft-pwa's shared checkout has a `node_modules` without the
 mutation tool its `package.json` declares; a worktree linking to it cannot run stryker.
 
+### M1 increment 1.2: the client core — built 2026-11-29 (croft-pwa #33, not yet merged)
+
+Child plan: croft-pwa `plans/2026-11-29-plan-tally-core.md` (Pass 1, a reduced Pass 2 with one
+independent reviewer, Pass 3). Evidence: croft-pwa `RUN-TALLY-02-SUMMARY.md`. Increment 1.1
+landed first as croft-pwa `fb96282`; the two cases-file hashes recorded above are unchanged.
+
+**Delivered:** the export `croft-pwa/tally`; `createTally` over a ledger of what was counted,
+confirmed, refused and in flight (defects 1–9 of this plan's inventory, except the panel as
+an export); console and HTTP transports; croft-pwa's pages on its own export with the
+version-1 client deleted; the Metrics page showing the exact next report. Gate green (520
+unit, 123 e2e); mutation testing 581 mutants, 20 not killed, each classed.
+
+**What the independent review changed, against this plan's R18:** the ledger is two stored
+values, not one, so a count recorded in one tab cannot overwrite another tab's posted report;
+sending takes a browser-wide lock (Web Locks), where R18 relied on re-reading alone; nothing
+is posted unless the report was stored and read back. R18's "re-read from storage every use"
+stands and was not enough by itself: the first design double-counted in three reachable
+ways.
+
+**Scope moved between increments:**
+- *Into 1.2 from 1.3:* "turning sharing off marks what is waiting as not-to-send" (R11),
+  because the HTTP transport ships in 1.2 and must not exist without that rule.
+- *Out of 1.2, to its own plan and PR ("1.2b"):* the dependency-gate rule for npm git pins
+  and the `license` field. It changes the workspace's CI reference script and needs a real CI
+  run against a blocking and a passing lockfile. It blocks M5 and M6 only.
+
+**Contract text added while building (decided by agent; override freely):**
+- A reply is a verdict only when it is the receiver's own JSON and agrees with its status, so
+  a café or hotel network's sign-in page neither marks a report sent nor destroys it.
+- Names a 200 reply lists as dropped, and a discarded report, are shown to the user as not
+  added, with the reason.
+- A send the user asks for by hand is not held to the five-minute wait.
+The receiver (M2) is unaffected by all three; they are client rules.
+
+**Client behaviour added beyond the contract:** a period that has not started by tomorrow —
+a device clock that was set back — is held rather than sent to be refused as `future`.
+
+**Open for the owner:** the licence identifier for croft-pwa's `package.json` (its `LICENSE`
+file is AGPL-3.0: "only" or "or later"?). Needed by "1.2b".
+
+**Not established:** the HTTP transport in a real browser against a real receiver (M4);
+real Safari and iOS (unchanged).
+
 ## Next pass
 
-Increment 1.1 is built and waits on the owner's merge of croft-pwa #32. After it lands, two
-things can start, in either order or side by side (their write-sets are in different repos):
-
-Paste for the client: `/phase-plan pass1 tally M1 increment 1.2 in croft-pwa — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
+Increment 1.2 is built and waits on the owner's merge of croft-pwa #33. After it lands, any of
+these can start, each with its own plan; the first two are in different repos and can run
+side by side:
 
 Paste for the receiver: `/phase-plan pass1 tally M2 the receiver in croft-stack — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
 
+Paste for the client: `/phase-plan pass1 tally M1 increment 1.3 in croft-pwa — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
+
 - Plan path: as above (on discovery main).
-- Base: croft-pwa `origin/main` after #32; re-check with
-  `git -C croft-pwa rev-parse --short origin/main`, and re-take the two sha256 values above.
+- Base: croft-pwa `origin/main` after #33; re-check with
+  `git -C croft-pwa rev-parse --short origin/main`, and re-take the cases-file hashes.
 - Worktree: `worktrees/usage-measurement/croft-pwa`; add `…/croft-stack` for M2.
 - Commit OK: workspace standing rule — commit on the feature branch, push and open the PR
   without asking, ask before merging.
-- Locked decisions: R1–R23 and the contract as accepted, with the four changes above.
-- Open items: none blocking.
-- Risk targets for 1.2: what happens to counts and the sharing choice a visitor's browser
-  already holds under the old `croft-measure-*` keys; two tabs and one in-flight report; the
-  five-minute send floor on a single-page app such as a game, where "next page load" may be
-  the next visit; the `too_old` rule against a clock wrong by weeks. For M2: how croft-stack
-  takes the cases file (a pinned copy with a register row, per SHARED-CODE.md) and that its
-  tests assert the header on a refusal.
-- Next deliverable (1.2): the factory, the per-period ledger, the console and acknowledged
-  transports with ticket and retry, the package export, and the `license` field plus the
-  dependency-gate rule for npm git pins. Done when croft-pwa's Metrics page records, sends
-  and re-sends only the difference through the package export, against the fixture-driven
-  fake receiver.
+- Locked decisions: R1–R23 and the contract as it stands in croft-pwa
+  `docs/TALLY-CONTRACT.md`.
+- Open items: the licence identifier ("1.2b").
+- Risk targets for M2: every reply, refusals included, carries
+  `Access-Control-Allow-Origin: *`; tickets in memory only and what a restart costs; how
+  croft-stack takes the cases file (a pinned copy with a register row, SHARED-CODE.md); "no
+  route returns totals" enumerates the router. For 1.3: the default flips to on — the
+  existing `croft-measure-consent` key holds explicit choices that must win; the privacy
+  signal is absent in Chromium; the panel must pass the axe and 44px gates in a consumer.
+- Next deliverable (M2): the `tally` crate — `serve`, `show`, `publish`, `send`, `forget` —
+  passing all 65 cases through the built binary over HTTP.
