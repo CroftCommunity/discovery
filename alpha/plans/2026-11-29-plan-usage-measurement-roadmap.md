@@ -4,8 +4,9 @@
 O1–O10 are answered. Pass 2 (independent review) ran 2026-11-29: findings folded in as R17–R22 and
 in-place corrections; it raised two new owner questions, both answered (R17, R23).
 Pass 3 (quality gates) ran 2026-11-29. **M0 (discovery) is done, 2026-11-29**: all eight tasks answered,
-the contract drafted; awaiting the owner's review before M1. Two findings changed later milestones
-(see Execution Log).
+the contract drafted. Two findings changed later milestones (see Execution Log). **The owner
+accepted the contract 2026-11-29. M1 increment 1.1 is built** (croft-pwa #32, awaiting the
+owner's merge); M2 is unblocked once it lands.
 
 Serves backlog row **E60** (usage-measurement kit). This is a **parent roadmap**: it fixes
 the design, the order and the gates across four repos. Each milestone is delivered by its own
@@ -1041,26 +1042,70 @@ Which pass should have caught the dependency-gate block? Pass 2's outward-consis
 it read SUPPLY-CHAIN.md for "a dependency-admission rule" and reported none owed. The rule
 was in the gate's code, not the doc, and only a real CI run showed it.
 
+### M1 increment 1.1: contract in the repo — built 2026-11-29 (croft-pwa #32, not yet merged)
+
+Child plan: croft-pwa `plans/2026-11-29-plan-tally-contract-and-rename.md` (quick plan:
+Pass 1 with gap analysis, Pass 3 gates, no independent review). Evidence: croft-pwa
+`RUN-TALLY-01-SUMMARY.md`.
+
+**Owner decision recorded:** the draft contract's choices (one report per period, the
+five-minute send floor, 35-day look-back, 512 names, counts 1–1000, 30 reports an hour, the
+bucket edges, six regions, refuse-versus-drop) accepted as written, 2026-11-29. The reading
+of R17 that tickets are held in memory for the look-back and never on disk stands.
+
+**Delivered:** `src/measure/` → `src/tally/`; the contract at croft-pwa
+`docs/TALLY-CONTRACT.md`; 65 cases (36 at M0) at `tests/fixtures/tally/v2/`, every condition
+now a field a program reads; the contract as pure functions (`src/tally/contract.ts`,
+`src/tally/judge.ts`) with all cases run through them. croft-pwa gate green (331 unit,
+121 e2e); mutation testing 328 mutants, 7 survivors, each classed equivalent.
+
+**For M2 to pin** (at croft-pwa branch commit `22b9c72`; re-take at the merge commit, and
+again if review changes a case):
+- `tests/fixtures/tally/v2/fixtures.json` sha256
+  `f109b96d27c44c5e6215122f8f40d4f9028391d9b85d598837fcc7be2ae9a87a`
+- `tests/fixtures/tally/v2/registry.example.json` sha256
+  `217a4387e12066ff7c9a5e2cc38ccf1c16c30f9a5eb4fb3fc6313a38dd797f1f`
+
+**Decided by agent while building, each changing the contract's text (override freely):**
+- **Every reply carries `Access-Control-Allow-Origin: *`.** The draft set it only for a
+  registered origin. D2 measured that a browser hides a reply without the header; a report
+  refused for good (malformed, or from an unregistered origin such as a preview build)
+  would then look like "no reply" and be retried for 35 days. The reply holds nothing
+  private and the request carries no cookies. The origin check itself is unchanged. M2
+  builds this; M4's cross-site test asserts a refusal is readable.
+- A field of the wrong JSON type is `malformed`; a string of the wrong shape gets its own
+  reason.
+- A week sent to a month-grain app is stored under the week: a week can straddle two months.
+- When two checks would fail, the earlier in the table names the reason.
+
+**Found and not fixed here:** croft-pwa's shared checkout has a `node_modules` without the
+mutation tool its `package.json` declares; a worktree linking to it cannot run stryker.
+
 ## Next pass
 
-M0 is done. **Owner review comes next** (Phase 0 is a decision point): read the contract at
-croft-pwa `spike/tally-m0/contract/CONTRACT.md` and the "Decided by agent" list in the
-Execution Log. Then:
+Increment 1.1 is built and waits on the owner's merge of croft-pwa #32. After it lands, two
+things can start, in either order or side by side (their write-sets are in different repos):
 
-Paste: `/phase-plan pass1 tally M1 increment 1.1 in croft-pwa — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
+Paste for the client: `/phase-plan pass1 tally M1 increment 1.2 in croft-pwa — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
+
+Paste for the receiver: `/phase-plan pass1 tally M2 the receiver in croft-stack — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
 
 - Plan path: as above (on discovery main).
-- Base: croft-pwa `39756b4` plus the `claude/tally-m0` spike; re-check with
-  `git -C croft-pwa rev-parse --short origin/main`.
-- Worktree: `worktrees/usage-measurement/croft-pwa`. Child plan goes in
-  `croft-pwa/plans/YYYY-MM-DD-plan-tally-contract-and-rename.md`.
+- Base: croft-pwa `origin/main` after #32; re-check with
+  `git -C croft-pwa rev-parse --short origin/main`, and re-take the two sha256 values above.
+- Worktree: `worktrees/usage-measurement/croft-pwa`; add `…/croft-stack` for M2.
 - Commit OK: workspace standing rule — commit on the feature branch, push and open the PR
   without asking, ask before merging.
-- Locked decisions: R1–R23, and the contract's numbers unless the owner overrides one.
+- Locked decisions: R1–R23 and the contract as accepted, with the four changes above.
 - Open items: none blocking.
-- Risk targets: the contract's `too_old` rule against a client whose clock is wrong by
-  weeks; the five-minute send floor on a single-page app such as a game, where "next page
-  load" may be the next visit.
-- Next deliverable: increment 1.1 — the contract and fixtures in their real home, a `v: 2`
-  validator driven by them, and the rename to `src/tally/`. Done when croft-pwa's gate is
-  green and the fixture set's sha256 is recorded for M2 to pin.
+- Risk targets for 1.2: what happens to counts and the sharing choice a visitor's browser
+  already holds under the old `croft-measure-*` keys; two tabs and one in-flight report; the
+  five-minute send floor on a single-page app such as a game, where "next page load" may be
+  the next visit; the `too_old` rule against a clock wrong by weeks. For M2: how croft-stack
+  takes the cases file (a pinned copy with a register row, per SHARED-CODE.md) and that its
+  tests assert the header on a refusal.
+- Next deliverable (1.2): the factory, the per-period ledger, the console and acknowledged
+  transports with ticket and retry, the package export, and the `license` field plus the
+  dependency-gate rule for npm git pins. Done when croft-pwa's Metrics page records, sends
+  and re-sends only the difference through the package export, against the fixture-driven
+  fake receiver.
