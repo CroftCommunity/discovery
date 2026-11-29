@@ -1,7 +1,7 @@
 # Tally — usage measurement, from a local trial to a collecting service (roadmap)
 
 **Status:** Pass 1 drafted 2026-11-29 (inventory, milestones, gap analysis). Owner decisions
-O1–O8 are answered and O9–O10 are being walked; Pass 2 (independent review) has not run. No milestone has started.
+O1–O9 are answered and O10 is being walked; Pass 2 (independent review) has not run. No milestone has started.
 
 Serves backlog row **E60** (usage-measurement kit). This is a **parent roadmap**: it fixes
 the design, the order and the gates across four repos. Each milestone is delivered by its own
@@ -241,6 +241,23 @@ app before and after a change, are only comparable if the ranges are the same; a
 moves makes history unreadable. The server's own load is a different question and stays
 with croft-stack's existing cgroup reader.
 
+**R16. Page-to-page moves are counted, for pairs an app declares.** *(Owner decision,
+2026-11-29, O9. The agent recommended leaving moves out of this roadmap; the owner chose to
+include them.)* An app lists the moves it cares about in its registry
+(`nav_recipe__to__meals`, each with a plain-language disclosure). When a visitor goes from
+one page to another and that pair is declared, its counter goes up by one; an undeclared
+move is not recorded anywhere. A move is one more name in the bag, so R1, R7 and R9 apply
+unchanged and the wire shape does not grow. *What it needs:* the library must remember the
+previous page across a full page load (these are multi-page sites), in session storage,
+local only; that value is shown on the panel like the rest of the local view and is never
+sent. *Costs accepted:* pair counts are rarer than page counts, so more of them publish as
+"fewer than 5" (R13); and the regulator's guidance the proof leaned on describes three event
+kinds — whether a move is a fourth was left open in RUN-MEASURE-01 §11 and stays open, which
+matters more now that sending is on by default (R11). That is a risk the owner carries.
+Decided by agent: the contract caps the number of names one app may declare, so a registry
+cannot quietly grow to every possible pair (ten pages allow ninety); the cap's value is set
+in M0 D6.
+
 ### Assumptions
 
 - Traffic is small. At arecipe's modelled "small" profile (641 sessions a month) the proof
@@ -347,7 +364,8 @@ against it.
   entries on a built croft-pwa page. Success: a table of entry × engine, and from it the
   common tier's list and one set of bucket edges (R15). Disposition: keep-as-fixture.
 - [ ] **D6: Write the contract.** The `v: 2` shape, the three period grains and the
-  refuse-if-finer rule (R10), name grammar, limits (names per report,
+  refuse-if-finer rule (R10), name grammar including the move pattern and the per-app
+  name cap (R16), limits (names per report,
   count ceiling, body size), the registry JSON an app publishes, accept and refuse cases as
   golden fixtures. Disposition: promote (croft-pwa owns the fixtures in M1; croft-stack
   holds a hash-pinned copy with a drift test in M2).
@@ -363,8 +381,9 @@ registry passed in by the app; `v: 2` payload with `app`; the sent-ledger and
 delta flush; a transport port with two adapters (console, beacon), console still the
 default; bounded local history and a clear control; the sharing default flipped to on as a per-app
 setting (R11); the panel renderer exported; the
-common timing tier and the start/stop helper for app-declared timings (R15), and the
-once-a-day region counter; croft-pwa's own Metrics page
+common timing tier and the start/stop helper for app-declared timings (R15), the
+once-a-day region counter, and declared-move counting with a local-only previous-page
+memory (R16); croft-pwa's own Metrics page
 re-pointed through the export path.
 **Wiring test (milestone level):** an e2e on croft-pwa's Metrics page that records, flushes,
 records again and asserts the second payload carries only the difference — through the
@@ -473,7 +492,7 @@ Walked one per message per the skill; each answer is written here before the nex
 | O6 | ~~The kit's name and the receiver's hostname~~ | **RESOLVED 2026-11-29 (owner): "tally".** Hostname `tally.croft.ing` for now; see R14 | resolved → R14 |
 | O7 | ~~"Performance scaling": page-load timings in buckets, or something else?~~ | **RESOLVED 2026-11-29 (owner): how the app feels — a common set every app gets, plus timings each app declares.** See R15 | resolved → R15 |
 | O8 | ~~Pilot order~~ | **RESOLVED 2026-11-29 (owner): croft-pwa first, then arecipe and fun together.** The milestone order (M4 before M5/M6 send) already says this; M5 and M6 may ship counting and the panel earlier, and turn sending on only after M4 is observed | resolved → milestone order |
-| O9 | Page-to-page transition counters (`edge`): in or out? | Out of this roadmap; revisit after M7 shows what the totals cannot answer | ADVISORY |
+| O9 | ~~Page-to-page transition counters (`edge`): in or out?~~ | **RESOLVED 2026-11-29 (owner): in, declared per app for chosen pairs** (the agent recommended deferring; the owner chose to include). See R16 | resolved → R16 |
 | O10 | The receiver's totals are not backed up off the box while R2 is set aside. Accept? | Accept: losing them loses history, not anyone's data | PHASE-GATED (M3) |
 
 Decided by agent (listed for override):
@@ -545,12 +564,13 @@ Paste: `/phase-plan pass2 /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plan
 - Pass file: `~/.claude/coding-agents/skills/phase-plan/pass2.md`.
 - Commit OK: workspace standing rule — commit on the feature branch, push and open the PR
   without asking, ask before merging. Covers this plan's doc edits only.
-- Locked decisions: R1–R15. R3 and R10–R15 are owner decisions (O1–O7).
-- Open items: O9–O10 as marked in the table.
+- Locked decisions: R1–R16. R3 and R10–R16 are owner decisions (O1–O7, O9); O8 fixed the order.
+- Open items: O10.
 - Risk targets for Pass 2: (1) R1's claim that totals-only closes the singling-out residual
   — check small cells in public totals (one device, one day, one rare counter); (2) the
   delta ledger under a lost beacon and under two tabs open at once; (3) whether the
   "user can see everything sent" promise survives the transport's own headers (User-Agent,
-  Origin, Referer); (4) abuse of an open endpoint.
+  Origin, Referer); (4) abuse of an open endpoint; (5) R16 moves under two tabs, the back button and a
+  restored page, and whether a rare declared pair on a quiet day is a small cell R13 fully covers.
 - Next deliverable: Pass 2 findings folded in. Done when the Review Log has a
   `Pass 2: Independent review` entry and no BLOCKER stands.
