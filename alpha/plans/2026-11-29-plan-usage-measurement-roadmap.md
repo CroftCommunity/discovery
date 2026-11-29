@@ -1,7 +1,7 @@
 # Tally — usage measurement, from a local trial to a collecting service (roadmap)
 
 **Status:** Pass 1 drafted 2026-11-29 (inventory, milestones, gap analysis). Owner decisions
-O1–O9 are answered and O10 is being walked; Pass 2 (independent review) has not run. No milestone has started.
+O1–O10 are all answered (R3, R10–R16, the milestone order, and the backup risk); Pass 2 (independent review) has not run. No milestone has started.
 
 Serves backlog row **E60** (usage-measurement kit). This is a **parent roadmap**: it fixes
 the design, the order and the gates across four repos. Each milestone is delivered by its own
@@ -418,7 +418,8 @@ testing has run on the validator.
 
 **Goal:** the receiver answers on its hostname on staging, then production.
 **Scope:** `services/tally.toml`, an identity and a port from the registries, the
-hardening profile, the `publish` timer and its output directory, the Caddy vhost serving
+hardening profile, the totals database classed `canonical` in the data profile (O10), the
+`publish` timer and its output directory, the Caddy vhost serving
 that directory (with whatever D1 shows is needed to keep addresses out
 of the journal), the cgroup limits, the runbook section.
 **Done when:** built → merged → deployed → observed: a report posted from outside the box
@@ -426,7 +427,9 @@ appears in `show` on the box and, after the timer fires, in the published file f
 from outside; and a read of the box's journal for that request shows no
 address. Staging first; production on the owner's go.
 **Validation:** external write — dry run (`--check`), one supervised converge, read-back.
-**Depends on:** M2; a claim on the shared host; the owner adding the DNS record (R14); O10 (backup).
+**Depends on:** M2; a claim on the shared host; the owner adding the DNS record (R14).
+**Accepted risk (O10):** no off-box copy of the totals while R2 is set aside; the runbook
+section says so in plain words.
 
 ### M4: Close the loop on croft-pwa
 
@@ -493,7 +496,7 @@ Walked one per message per the skill; each answer is written here before the nex
 | O7 | ~~"Performance scaling": page-load timings in buckets, or something else?~~ | **RESOLVED 2026-11-29 (owner): how the app feels — a common set every app gets, plus timings each app declares.** See R15 | resolved → R15 |
 | O8 | ~~Pilot order~~ | **RESOLVED 2026-11-29 (owner): croft-pwa first, then arecipe and fun together.** The milestone order (M4 before M5/M6 send) already says this; M5 and M6 may ship counting and the panel earlier, and turn sending on only after M4 is observed | resolved → milestone order |
 | O9 | ~~Page-to-page transition counters (`edge`): in or out?~~ | **RESOLVED 2026-11-29 (owner): in, declared per app for chosen pairs** (the agent recommended deferring; the owner chose to include). See R16 | resolved → R16 |
-| O10 | The receiver's totals are not backed up off the box while R2 is set aside. Accept? | Accept: losing them loses history, not anyone's data | PHASE-GATED (M3) |
+| O10 | ~~The receiver's totals are not backed up off the box while R2 is set aside. Accept?~~ | **RESOLVED 2026-11-29 (owner): accepted for now.** Tally's database is classed `canonical` in its manifest from day one, so it joins the off-box backup when that is switched on for the box, with no rework. Until then a lost box loses the history of totals and nothing else; browsers hold their unsent deltas (R7) | resolved → M3 scope |
 
 Decided by agent (listed for override):
 - Receiver in Rust inside croft-stack (R8), because of the repo's language rule and DEPLOYMENT.md rule 1.
@@ -548,6 +551,15 @@ reshaped phases, re-checked against the code:
   name. `tally.croft.ing` and `use.croft.ing`: 0 hits. The Pass 1 entry above still names
   the terms searched at the time (`croft-pwa/measure`, `measure.croft.ing`) and is left as
   the record.
+- **R15 added discovery task D7** (which timing entries each engine exposes); the common
+  tier's list is unverified until it runs.
+- **R16 added declared moves**, against the agent's recommendation to defer. It adds a
+  local-only previous-page memory to M1 and a per-app name cap to the contract; no new wire
+  shape, no new server path.
+- **O8 and O10** changed no structure: the order was already the milestone order, and the
+  backup risk is recorded on M3.
+Walk closed 2026-11-29 with no question open. The answers that added work (R12, R15, R16)
+are named as Pass 2 risk targets in § Next pass; Pass 2 has not run.
 
 ## Execution Log
 
@@ -565,7 +577,7 @@ Paste: `/phase-plan pass2 /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plan
 - Commit OK: workspace standing rule — commit on the feature branch, push and open the PR
   without asking, ask before merging. Covers this plan's doc edits only.
 - Locked decisions: R1–R16. R3 and R10–R16 are owner decisions (O1–O7, O9); O8 fixed the order.
-- Open items: O10.
+- Open items: none. All ten owner questions are answered.
 - Risk targets for Pass 2: (1) R1's claim that totals-only closes the singling-out residual
   — check small cells in public totals (one device, one day, one rare counter); (2) the
   delta ledger under a lost beacon and under two tabs open at once; (3) whether the
