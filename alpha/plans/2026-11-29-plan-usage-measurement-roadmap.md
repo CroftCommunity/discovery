@@ -175,6 +175,31 @@ only, no address, no identifier). This plan does not assert that it qualifies.
 Decided by agent: the default is a per-app setting in the library (so one app can ship "off"
 without a fork), because R10 set the precedent and it costs one option.
 
+**R12. The server collects; a command-line tool reads; public means static files written on
+a schedule.** *(Owner decision, 2026-11-29, O4.)* Owner's words: "real time and public are
+different … maybe the CLI utility runs periodically and generates the static sites from it …
+authorization becomes a separate question." One program, three jobs:
+- `serve` — the long-running collector. Its only public route is the one that accepts a
+  report (plus `/healthz`). **It has no route that reads totals.**
+- `show` — prints totals in a terminal, live, on the box. Reaching it means having a shell
+  on the box, which is the only authorization this needs.
+- `publish` — writes the totals as static JSON and HTML into a directory. A systemd timer
+  runs it; the web server serves the directory. It renders the same numbers `show` prints
+  (one query layer, two renderers), which is the parity the owner asked for.
+*Why this shape:* the internet-facing surface shrinks to one write-only route; the public
+copy cannot be watched moving in real time, so nobody can observe a single visit land or
+tune an inflation attempt against live feedback; and who may see the published files becomes
+a web-server setting, changeable later without touching the collector. It also matches the
+box's existing pattern (the cgroup reader is a timer-fired one-shot, not a daemon).
+*Transport stays HTTP.* The owner asked whether a browser can send over UDP: it cannot. A
+page can make HTTP requests (`sendBeacon`, `fetch`), open a WebSocket, or use WebTransport
+(datagrams over HTTP/3, not available in every browser); none is raw UDP. One small HTTP POST
+is the lightest option that works everywhere.
+Decided by agent (for override): `publish` runs once a day and writes only periods that have
+closed, because a day's total that is still growing invites reading a partial number as
+final, and the owner's live view is `show`. A fourth subcommand, `send`, posts a report from
+the terminal, because the deploy read-back and the refusal matrix need a non-browser sender.
+
 ### Assumptions
 
 - Traffic is small. At arecipe's modelled "small" profile (641 sessions a month) the proof
@@ -309,11 +334,13 @@ survivor classed equivalent or real.
 else.
 **Scope:** `POST /v1/report`; contract validation against the pinned fixtures; per-app
 origin and declared-name checks; totals in SQLite keyed `(app, period, name)`; no report
-rows, no address, no arrival time written; in-memory rate limit; `GET /v1/totals` (shape
-per O4); `/healthz`; structured logs that carry counts and refusal reasons and never an
+rows, no address, no arrival time written; in-memory rate limit; `/healthz`; no read route
+(R12); the `show`, `publish` (static JSON only at this milestone) and `send` subcommands
+over one query layer; structured logs that carry counts and refusal reasons and never an
 address; the refusal matrix registered per ENFORCEMENT.md.
 **Wiring test (milestone level):** start the built binary, post each golden fixture over
-HTTP, read the totals back over HTTP; then open the database file and assert it contains
+HTTP with `send`, read the totals back with `show` and from the file `publish` writes, and
+assert the two agree; assert no HTTP route returns totals; then open the database file and assert it contains
 no table other than totals and no column that could hold an address or a timestamp.
 **Done when:** every accept and refuse fixture behaves as the contract says through the
 running binary; `cargo test`, clippy and fmt are green on the pinned toolchain; mutation
@@ -325,10 +352,12 @@ testing has run on the validator.
 
 **Goal:** the receiver answers on its hostname on staging, then production.
 **Scope:** `services/<name>.toml`, an identity and a port from the registries, the
-hardening profile, the Caddy vhost (with whatever D1 shows is needed to keep addresses out
+hardening profile, the `publish` timer and its output directory, the Caddy vhost serving
+that directory (with whatever D1 shows is needed to keep addresses out
 of the journal), the cgroup limits, the runbook section.
 **Done when:** built → merged → deployed → observed: a report posted from outside the box
-appears in `GET /v1/totals`, and a read of the box's journal for that request shows no
+appears in `show` on the box and, after the timer fires, in the published file fetched
+from outside; and a read of the box's journal for that request shows no
 address. Staging first; production on the owner's go.
 **Validation:** external write — dry run (`--check`), one supervised converge, read-back.
 **Depends on:** M2; a claim on the shared host; O6 (name) and O10 (backup).
@@ -342,7 +371,7 @@ the consent behaviour per R11 (on by default, off switch in settings, Global Pri
 Control honoured); a "last sent" receipt list on the Metrics page; the e2e that
 asserted "no request leaves" replaced by one asserting exactly one request, to exactly one
 host, with exactly the previewed body.
-**Done when:** a real visit to the deployed site moves a number in the receiver's totals,
+**Done when:** a real visit to the deployed site moves a number in `show` on the box,
 and with sharing off no request is made.
 **Validation:** broad — hermetic e2e against a local receiver, plus one `:live` run.
 **Depends on:** M1, M3.
@@ -370,10 +399,11 @@ counters.
 ### M7: Reading it
 
 **Goal:** the owner can answer the four questions from a page.
-**Scope:** a static page that reads `GET /v1/totals` and shows, per app: pages ranked by
+**Scope:** `publish` gains an HTML renderer beside its JSON one (R12), showing per app: pages ranked by
 count; declared metrics with zero (the dead list comes from the registry, not the data);
 timing buckets as a distribution; active days by region. Rounding or suppression per O5.
-**Done when:** the page renders real totals for at least two apps.
+**Done when:** the published page shows real totals for at least two apps, and `show` prints
+the same numbers.
 **Depends on:** M4, and M5 or M6 sending.
 
 ### M8: Close-out
@@ -390,7 +420,7 @@ Walked one per message per the skill; each answer is written here before the nex
 | O1 | ~~Geography: a hashed IP, or a region counter the client declares?~~ | **RESOLVED 2026-11-29 (owner): the region counter.** The app keeps the first segment of the browser time zone and bumps one `active_day__<region>` counter a day; no IP in any form, no server-side lookup. R3 is now a locked decision | resolved → R3 |
 | O2 | ~~Time grain on the wire: month or day?~~ | **RESOLVED 2026-11-29 (owner): a per-app dial, default day.** See R10 | resolved → R10 |
 | O3 | ~~Is sending off until the user turns it on, or on with a notice and an off switch?~~ | **RESOLVED 2026-11-29 (owner): on by default, no pop-up; the disclosure and the off switch live in settings.** See R11 | resolved → R11 |
-| O4 | Are the totals public, or readable only by the owner? | Public JSON: nothing in it is about a person, and it needs no login to build | PHASE-GATED (M2) |
+| O4 | ~~Are the totals public, or readable only by the owner?~~ | **RESOLVED 2026-11-29 (owner): public, but as periodically generated static files, not a live read API.** See R12 | resolved → R12 |
 | O5 | Exact counts, nearest-ten rounding, or small-count suppression when shown? | Store exact; show "<5" for small cells. Rounding destroys the dead-feature signal below ~3,200 sessions a month (§E8) | PHASE-GATED (M7) |
 | O6 | The kit's name and the receiver's hostname | "measure", `measure.croft.ing` | PHASE-GATED (M3) |
 | O7 | "Performance scaling": page-load timings in buckets, or something else? | Page-load timing buckets (R4); the server's own load is already covered by croft-stack's cgroup reader | BLOCKING (M0 D6) |
