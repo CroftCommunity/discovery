@@ -1,7 +1,9 @@
 # Tally — usage measurement, from a local trial to a collecting service (roadmap)
 
 **Status:** Pass 1 drafted 2026-11-29 (inventory, milestones, gap analysis). Owner decisions
-O1–O10 are all answered (R3, R10–R16, the milestone order, and the backup risk); Pass 2 (independent review) has not run. No milestone has started.
+O1–O10 are answered. Pass 2 (independent review) ran 2026-11-29: findings folded in as R17–R22 and
+in-place corrections; it raised two new owner questions, O11 (BLOCKING) and O12, now being walked.
+Pass 3 has not run. No milestone has started.
 
 Serves backlog row **E60** (usage-measurement kit). This is a **parent roadmap**: it fixes
 the design, the order and the gates across four repos. Each milestone is delivered by its own
@@ -33,19 +35,19 @@ discovery `origin/main` `df94a99`.
 
 | Piece | Where | State |
 |---|---|---|
-| Design proof | `arecipe/measure-proof/` (arecipe PR #58, merged 2026-07-23) | An experiment, excluded from arecipe's own gate. 1,815 lines of TS, 48 unit + 4 e2e. Not imported by the arecipe app. |
+| Design proof | `arecipe/measure-proof/` (arecipe PR #58; run 2026-07-23, merged 2026-09-01 as `ebbbbae`) | An experiment, excluded from arecipe's own gate. 1,815 lines of TS, 48 unit + 4 e2e. Not imported by the arecipe app. |
 | YAML registry + generator | `arecipe/measure-proof/registry/metrics.yaml`, `src/registry/` | Four metric types declared: `page`, `feature`, `timing`, `edge`. Generates typed calls, panel data, fixtures. |
 | Re-linkage attack harness | `arecipe/measure-proof/src/attack/` | Ran against a synthetic corpus. Findings pinned in `findings/e3-attacks.json`. Not ported anywhere. |
 | Flush chunker | `arecipe/measure-proof/src/client/flush.ts` | Splits a bag over 64 KiB. Proof only. |
 | Receiver | `arecipe/measure-proof/src/infra/receiver.ts` | A 50-line in-memory model for a restore drill. Not a server. |
-| Working client | `croft-pwa/src/measure/{registry,store,expiry,consent,measure}.ts` (498 lines, commit `022cc94`) | On main and deployed. Counts into `localStorage`, month bucket. |
+| Working client | `croft-pwa/src/measure/{registry,store,expiry,consent,measure}.ts` (498 lines today; introduced in `022cc94`, four later commits) | On main and deployed. Counts into `localStorage`, month bucket. |
 | Metrics page | `croft-pwa/metrics.html`, `src/pages/metrics.ts` | Shows the sharing toggle, each metric's disclosure and expiry, local counts, the last 10 events, and the exact payload. |
 | Wire shape | `croft-pwa/src/measure/store.ts` `serialiseFlush`, `validateWirePayload` | `{ v: 1, period, counts }` and nothing else; validator rejects extras. |
 | Transmission | `croft-pwa/src/measure/measure.ts` `logFlush` | `console.info` only. No `sendBeacon`, no `fetch`. An e2e asserts no request leaves the origin. |
-| Metrics recorded | croft-pwa registry | Nine page views and one feature (theme toggle). `timing` and `edge` are in the type and unused. |
+| Metrics recorded | croft-pwa registry | Thirteen page views and one feature (theme toggle); nine pages at `022cc94`. `timing` and `edge` are in the type and unused. |
 | Package export | `croft-pwa/package.json` `exports` | Only `./pds-walker`. The measure module is not exported. |
-| arecipe app | `arecipe/src/` | Records nothing. Has `settings.html`. CSP `connect-src` already ends in `https:`. |
-| fun | `fun/src/` | Records nothing. Has a settings sheet. No Content-Security-Policy found in the repo. |
+| arecipe app | `arecipe/src/` | Records nothing. Has `settings.html`. CSP `connect-src` already ends in `https:`. `docs/PHILOSOPHY.md`, `README.md` and `llms.txt` state "no backend … no analytics warehouse" (O12). |
+| fun | `fun/src/` | Records nothing. Has a settings sheet. Ships no Content-Security-Policy: none in the repo, none on the live response. `docs/BUILDING-GAMES.md` states "No backend, no telemetry-home" as the shelf bar (O12). |
 | Server-side "telemetry" | `croft-stack/telemetry/` | Unrelated: a cgroup resource reader for the box's own services. |
 | Backlog | E60, E61 in `alpha/ROADMAP_TODO.md` | E60 still reads "PR #58 OPEN" (it merged). Owner call recorded there: bounded local history plus a visible clear control. |
 
@@ -61,6 +63,20 @@ for this plan, not previously recorded):
    cannot supply its own metric list.
 4. **No clear control.** Events are capped at 50; the owner-decided "visible clear control"
    was not built.
+5. **Two tabs overwrite each other.** Each page loads the stored counts once and writes its
+   whole in-memory bag back on every record, so the last writer wins. Counts are lost today;
+   with a sent-ledger a stale tab would re-send what another tab already sent.
+6. **One hide flushes twice.** `visibilitychange` and `pagehide` both call the flush.
+7. **A new period throws the old one away.** `loadState` discards stored counts when the
+   period differs, and the period is fixed when the page loads. At day grain, anything
+   unsent at midnight is lost and a tab open across midnight stamps yesterday.
+8. **Storage is shared with other sites on the same origin.** croft-pwa is served from
+   `croftcommunity.github.io/croft-pwa/`, beside discovery's pages and PR previews; the
+   `croft-measure-*` keys are not scoped by app.
+9. **It is not shaped like a library.** `measure.ts` reads storage, mints an id and wires
+   listeners at import, as a singleton bound to croft-pwa's list; the panel lives in a page
+   file and depends on croft-pwa's stylesheet; `tsconfig.lib.json` includes only
+   `src/pds-walker`.
 
 ## Reasoning
 
@@ -88,7 +104,7 @@ also opened Y". That is the trade the owner asked for.
 The proof measured this directly: stored source IP re-links one device's reports at f1 0.989;
 dropping it collapses that to 0.008, and nothing else moves it. *Rejected: hashing the IP at
 the client* (the owner's suggestion, O1). Three reasons. A page cannot read its own public
-address without asking a third-party service, which hands that service the address. An IPv4
+address without a round trip to some server that tells it, which hands that server the address. An IPv4
 address has only 2^32 values, so a hash of one is reversed by trying them all. And a hash
 that is stable is a per-device identifier under another name — the exact thing §E3 shows
 re-links reports. The address is used in memory for rate limiting and is gone when the
@@ -96,14 +112,18 @@ request ends.
 
 **R3. Geography is a counter the user can read, not something derived from the connection.**
 *(Owner decision, 2026-11-29, O1.)*
-The client reads the browser's time zone, keeps only its first segment (`Europe`, `America`,
-`Asia`, …) and once per day bumps `active_day__europe`. *Why:* it travels in the visible
+The client reads the browser's time zone, maps it through a small closed table to a broad
+region, and once per day bumps that region's counter (`active_day__europe`). The table is
+needed because the zone's first word is not a clean region: the 418 zones give ten first
+words, `Arctic` is one town, `Atlantic` mixes Iceland with Bermuda, `America` spans two
+continents, and a browser can report a bare `UTC`. Small or mixed groups and anything
+unrecognised go to `other`. *Why:* it travels in the visible
 report, so the "nothing sent that you cannot see" promise holds; a server-side lookup from
 the IP would be a fact about the user that never appears on their screen. It is a separate
 counter and not a dimension on every other counter, so the totals answer "roughly where is
 the audience" and cannot answer "which pages are popular in Europe" — that cross-tabulation
-is what makes small cells identifying. *Cost:* continent-level only, and a VPN or a wrong
-clock setting is taken at its word.
+is what makes small cells identifying. *Cost:* broad regions only, and a wrong time-zone
+setting is taken at its word.
 
 **R4. Timings are bucket counters.** A page load of 840 ms bumps `time_recipe_load__le_1000`.
 *Why:* the report stays a bag of name → integer, so R1 still applies and no new wire shape is
@@ -123,16 +143,26 @@ decision per app; what may leave the device must be identical everywhere.
 
 **R7. The wire shape becomes `{ v: 2, app, period, counts }`, and counts are deltas.** `app`
 fixes defect 2; deltas fix defect 1. The client keeps, per period, what it has recorded and
-what a successful send has already covered, and sends the difference. *Why deltas and not
+what has already been sent, and sends the difference. What counts as "sent" — handed to the
+browser, or acknowledged by the server — is R17, and is open (O11). *Why deltas and not
 "latest total per device":* a latest-total scheme needs the receiver to know which device a
 report came from, which is the identifier R2 forbids.
 
-**R8. The receiver is a Rust service inside croft-stack.** `croft-stack/tally/`, axum plus
-SQLite, one manifest in `services/`, deployed by the existing Ansible roles. *Why Rust:*
-croft-stack's language rule puts anything operational and internet-facing in Rust and
-utilities in Python (`alpha/plans/croft-stack/README.md` § Languages); the broker beside it is
-already axum 0.7. *Why in croft-stack:* DEPLOYMENT.md rule 1, and the broker and admit
-services already ship from that repo's releases. *Rejected:* Umami or another packaged
+**R8. The receiver is a Rust service inside croft-stack, as a member of its existing Rust
+workspace.** A `tally` crate under `croft-stack/relay/source/crates/`, axum plus SQLite, one
+manifest in `services/`, deployed by the existing Ansible roles. *Why Rust:* croft-stack's
+language rule reads "**Rust** — anything operational / with real-time expectations" and
+"**Python** — general / utility" (`alpha/plans/croft-stack/README.md` § Languages). A
+long-running collector on a public port is operational; the agent reads the rule that way,
+and it is listed for override. *Why inside that workspace and not a top-level folder
+(changed in Pass 2):* the repo's gate (`.github/workflows/gate.yml`) builds only
+`relay/source`, the enforcement-matrix test pins rows only against `relay/source`
+(`tests/enforcement_matrix.bats`), and dependency updates target it; a top-level crate would
+sit outside all three. The workspace is on axum 0.8. *How it ships:* the croft-admit way — a
+tagged release tarball (`release-admit.yml` is the model; a `release-tally.yml` is M2 work),
+fetched and checksum-verified by the tenants role (`binary_url`, `binary_sha256`). The broker
+is the other pattern in the repo (compiled on the box, no CI gate) and is not followed.
+*Why in croft-stack:* DEPLOYMENT.md rule 1. *Rejected:* Umami or another packaged
 analytics product (stores per-visit rows and a visitor hash — the opposite of R1); a
 serverless function (a second deploy tool on a second platform, against rule 1).
 
@@ -140,14 +170,20 @@ serverless function (a second deploy tool on a second platform, against rule 1).
 as a static JSON file at its own origin; that file is also the public disclosure. The
 receiver holds a pinned copy per app and rejects unknown or expired names. *Why:* the
 endpoint is open to the internet, and without a list anyone can make it store arbitrary
-strings. *Accepted limit:* anyone can still inflate a declared counter. No design that
+strings. The receiver also checks the request's Origin against the app's, but that is tidiness and
+not a defence: a script can forge it, and croft-pwa's origin is shared with every other
+project page under `croftcommunity.github.io`. *Accepted limit:* anyone can still inflate a
+declared counter. No design that
 refuses to identify senders can stop that; rate limits and a per-report ceiling bound it,
 and the totals are read as indicative.
 
 **R10. The time grain is a per-app dial: day by default, week or month by choice.** *(Owner
 decision, 2026-11-29, O2.)* Each app declares its grain in the registry it publishes; the
-library stamps reports at that grain and the receiver refuses a report finer than the app
-declared. *Why a dial:* an app with a small or sensitive audience can choose a coarser
+library stamps reports at that grain. The receiver never stores finer than the app declared:
+a finer report is folded into the declared grain's period (a day into its week) and a
+coarser one is stored as it came. Nothing is refused on grain alone. *(Pass 2 changed this
+from "refuse if finer": installed copies keep an old build until the user accepts an update,
+so after an app moves from day to week every cached copy would have been refused, silently.)* *Why a dial:* an app with a small or sensitive audience can choose a coarser
 calendar without a code change anywhere else. *Why day by default:* with totals only (R1) the
 stored-report risk that made month the cautious choice is gone, and month hides whether a
 change helped. *What makes it cheap:* the period string carries its own grain (`2026-11-29`,
@@ -166,9 +202,17 @@ off switch that stops sending at once. The browser's Global Privacy Control sign
 "off" (carried over from the option the owner chose; agent's inclusion, listed for override).
 *This reverses the shipped croft-pwa behaviour* (`consent.ts` defaults to off, and
 `docs/TELEMETRY.md` says "Default is off — nothing is shared until the user opts in"); M1
-changes the default and M4 rewrites that doc. *Why not off by default:* at these audience
-sizes opt-in yields too few reports to tell a dead page from an unlucky sample (§E8 puts the
-threshold near 3,200 reporting visits a month). *Risk the owner carries:* European rules
+changes the default and M4 rewrites that doc. *Why not off by default:* few people change a default, and at these audience sizes a small
+share of a small audience is too few reports to tell a dead page from an unlucky sample.
+(Pass 2 removed a citation of §E8 here: that threshold is about nearest-ten rounding, not
+sample size.)
+*Precedence and wording (croft-pwa `docs/DESIGN.md` Foundations: an explicit stored choice
+wins, is stored as a value, and the surface names which is in force):* an explicit "on" or
+"off" from the user beats everything; Global Privacy Control only sets the default when the
+user has not chosen; the panel says which of the three is in force.
+*Off, on and clear:* turning sharing off marks everything counted so far as not-to-be-sent,
+so turning it on later sends only what is counted from then; "clear" drops local history and
+any unsent counts. The panel states both. *Risk the owner carries:* European rules
 generally require consent for analytics unless it qualifies as anonymous audience
 measurement; with no first-visit notice that argument rests entirely on the design (totals
 only, no address, no identifier). This plan does not assert that it qualifies.
@@ -195,9 +239,9 @@ box's existing pattern (the cgroup reader is a timer-fired one-shot, not a daemo
 page can make HTTP requests (`sendBeacon`, `fetch`), open a WebSocket, or use WebTransport
 (datagrams over HTTP/3, not available in every browser); none is raw UDP. One small HTTP POST
 is the lightest option that works everywhere.
-Decided by agent (for override): `publish` runs once a day and writes only periods that have
-closed, because a day's total that is still growing invites reading a partial number as
-final, and the owner's live view is `show`. A fourth subcommand, `send`, posts a report from
+Decided by agent (for override): `publish` runs once a day, leaves out the period still in
+progress, and rewrites every other period each run — a closed day can still grow while late
+reports arrive inside the look-back window (R18), so files are regenerated, never appended. A fourth subcommand, `send`, posts a report from
 the terminal, because the deploy read-back and the refusal matrix need a non-browser sender.
 
 **R13. Stored exact, published with a tunable small-count floor (default 5).** *(Owner
@@ -212,8 +256,8 @@ next run of `publish` applies a new value to all history. Decided by agent: one 
 choice of blurring methods; rounding can be added as a second mode if a reason appears.
 
 **R14. The name is "tally".** *(Owner decision, 2026-11-29, O6: "let's just go with tally for
-now".)* The library export is `croft-pwa/tally`, the server program and its folder are
-`croft-stack/tally/`, the tenant is `tally`, and the address is `tally.croft.ing`. *Why not
+now".)* The library export is `croft-pwa/tally`, the server program is the `tally` crate in
+croft-stack's Rust workspace (R8), the tenant is `tally`, and the address is `tally.croft.ing`. *Why not
 "telemetry":* croft-stack already uses that word for the cgroup reader that watches the box's
 own services. *Why not "measure":* the owner preferred a product word that says what the
 design does — it only adds up. The owner also floated `use.croft.ing` as the address; the
@@ -254,16 +298,64 @@ sent. *Costs accepted:* pair counts are rarer than page counts, so more of them 
 "fewer than 5" (R13); and the regulator's guidance the proof leaned on describes three event
 kinds — whether a move is a fourth was left open in RUN-MEASURE-01 §11 and stays open, which
 matters more now that sending is on by default (R11). That is a risk the owner carries.
+*When a move counts (Pass 2):* the previous page is updated on `pageshow`, including a
+page restored from the back/forward cache; a reload counts no move; and a move counts only
+when the page was reached from the same site, so returning from elsewhere in the same tab
+does not pair with a stale page. Each is a named test in M1.
 Decided by agent: the contract caps the number of names one app may declare, so a registry
 cannot quietly grow to every possible pair (ten pages allow ninety); the cap's value is set
 in M0 D6.
+
+**R17. What "sent" means — OPEN (O11).** Pass 2 found the draft said two incompatible things:
+that unsent counts wait in the browser while the server is down, and that a count is marked
+sent once handed to `sendBeacon`. `sendBeacon` only reports "queued" and never shows the
+server's answer, so a stopped server, a refused report and a lost beacon all look like
+success. Three sentences that relied on the first reading (Rollback, O10, R7) are corrected
+below to say nothing stronger than O11 will support.
+
+**R18. The client keeps a ledger per period, in UTC, re-read from storage every time.**
+(Fixes defects 5–8.) Counts and sent-marks are stored per `(app, period)`, under keys scoped
+by app. Every record and every flush re-reads storage first, and the sent-mark is written
+before the send is attempted, so two tabs cannot overwrite each other's counts or re-send
+each other's deltas. One hide produces one flush. A day is a UTC day, on client and server.
+Periods older than a look-back window (value set in M0 D6) are dropped by the client and
+refused by the receiver; the panel says when that happens.
+
+**R19. The receiver drops what it does not know and keeps the rest; and it is deployed
+first.** An undeclared or expired name is dropped from a report and the remaining names are
+added; a report is refused whole only when it is malformed, over the limits, or outside the
+look-back window. Every drop and refusal increments a per-app, per-reason counter that
+`show` prints. *Deploy order is a rule:* the receiver's pinned copy of an app's registry is
+updated before the app ships a new name. *Why:* the browser cannot learn of a refusal under
+either answer to O11 without cost, so silent loss has to be visible on the server side.
+
+**R20. The operator can stop an app and can remove bad totals.** Two controls, both in M2:
+a per-app `accept` setting in the receiver's config — off means reports from that app are
+answered and discarded — and a `forget` subcommand that zeroes chosen `(app, period, name)`
+totals and logs that it did. *Why:* croft-pwa's service worker deliberately does not take
+over until the user accepts an update (`src/sw.ts`, "ask, don't ambush"), so shipping a build
+with sending turned off does not stop installed copies; and with no report rows, totals
+inflated by a bug or by abuse cannot be subtracted any other way.
+
+**R21. A stale or half-written publication is visible.** `publish` writes to a temporary
+file and renames it into place; every published file carries when it was generated and the
+last closed period; the HTML shows its own age. M3 adds the published file to the box's
+external pinger. *Why:* croft-stack's timers have no failure hook and its runbook names
+journald plus the pinger as the whole alerting surface, so a timer that stops would
+otherwise go unnoticed.
+
+**R22. Abuse is bounded by arithmetic, and visible.** The rate limit is held in memory,
+keyed on the address Caddy forwards, and that address is never written or logged (R2). M0 D6
+states the bound as a number: the most one address can add to one counter in a day is the
+per-report ceiling times the allowed reports. Rate-limited and refused counts appear in
+`show`; the remedy for inflation that gets through is `forget` (R20).
 
 ### Assumptions
 
 - Traffic is small. At arecipe's modelled "small" profile (641 sessions a month) the proof
   found nearest-ten rounding destroys the dead-feature signal (§E8), which drives O5.
-- `sendBeacon` loses reports: about 82% delivery at unload per the E61 fact-check. Deltas
-  that stay in the ledger until a send is queued are the mitigation; totals remain a floor.
+- `sendBeacon` loses reports: about 82% delivery at hide/unload per the E61 fact-check, with
+  no way for the page to know which. What the design does about that is O11.
 - The legal reading of "consent-exempt audience measurement" (CNIL) is the owner's to take;
   this plan does not assert compliance.
 
@@ -272,22 +364,37 @@ in M0 D6.
 | Claim | How verified | Date |
 |---|---|---|
 | croft-pwa's flush is console-only | Read `src/measure/measure.ts` `logFlush` at `39756b4`; `grep -rn 'sendBeacon\|fetch(' src/measure/` → 0 hits | 2026-11-29 |
-| Flush serialises cumulative counts | Read `buildFlush` → `serialiseFlush(store, period)` → `store.countsOnly()`; no sent-state key among the five `localStorage` keys | 2026-11-29 |
+| Flush serialises cumulative counts | Read `buildFlush` → `serialiseFlush(store, period)` → `store.countsOnly()`; no sent-state key among the four `localStorage` keys and one `sessionStorage` key | 2026-11-29 |
 | Only `./pds-walker` is exported | Read `croft-pwa/package.json` `exports` | 2026-11-29 |
 | arecipe app does not import the proof | `grep -rIl 'measure-proof\|/measure/' arecipe/src arecipe/package.json` → 0 hits | 2026-11-29 |
-| fun has no measurement code | `grep -rIil telemetry fun` (excluding build output) → 0 hits | 2026-11-29 |
+| fun has no measurement code | `grep -rIl -E 'sendBeacon|src/measure' fun/src` → 0. **Corrected in Pass 2:** the row first claimed `grep -rIil telemetry fun` → 0, which was never run successfully; it returns 10 files (plans, a spike, and `docs/BUILDING-GAMES.md` promising "no telemetry-home") | 2026-11-29 |
 | arecipe CSP allows any https connect | `arecipe/scripts/build.mjs:264` `connect-src … https:` | 2026-11-29 |
-| fun ships no CSP | `grep -rli content-security-policy fun` over `.mjs/.html/.ts` → 0 hits. **Sample of file types, not the deployed headers** | 2026-11-29 |
+| fun ships no CSP | Repo grep → 0 hits; `curl -sI https://fun.croft.ing/` shows no CSP header and the page has no meta (Pass 2, lens C). Answers D3 | 2026-11-29 |
 | croft-pwa CSP is an allowlist that must gain the receiver | `croft-pwa/build.mjs` `cspFor`, `connect-src 'self' …` | 2026-11-29 |
-| Caddy on the box has no access log configured | Read `ansible/roles/caddy/templates/Caddyfile.j2` (no `log`), `grep` of `scripts/render.py` for a `log` directive → 0. **Not observed live**; Caddy error logs can still carry a remote address — M0 D1 | 2026-11-29 |
-| Tenants are one manifest each; ports in use 8100, 8101, 8111, 8301, 8302, 8401 | `grep -hE '^(port\|name) ' croft-stack/services/*.toml` | 2026-11-29 |
+| Caddy on the box has no access log configured | Read `ansible/roles/caddy/templates/Caddyfile.j2` (no `log`), `grep` of `scripts/render.py` for a `log` directive → 0, and none in the seven rendered vhosts under `generated/caddy/` (Pass 2). **Not observed live**; Caddy error logs can still carry a remote address — M0 D1 | 2026-11-29 |
+| Tenants are one manifest each; ports in use 8100, 8101, 8102, 8111, 8112, 8301, 8302, 8401, plus the relay's 8443/8444 | `croft-stack/generated/ports.json` and the relay config (api ports added in Pass 2) | 2026-11-29 |
 | Identities 640–647 are taken | `ansible/roles/identity/defaults/main.yml` | 2026-11-29 |
-| Off-box backup is not active | `croft-stack/docs/RUNBOOK.md` "rendered but not activated (R2 set aside)" | 2026-11-29 |
+| Off-box backup is not active | `croft-stack/docs/RUNBOOK.md` says of `ciss`: "rendered but not activated (R2 set aside)". Read as box-wide; **not observed live** — confirm on the box in M3 | 2026-11-29 |
 | Proof numbers (f1 0.989 → 0.008; 7.6% isolable; rounding threshold 1,600–3,200) | Read `arecipe/RUN-MEASURE-01-SUMMARY.md` §E3, §E8. Synthetic corpus, not field data | 2026-11-29 |
 
-Unverified and carried to M0: cross-origin `sendBeacon` behaviour with a `text/plain` body
-(no preflight) in Chromium and WebKit; whether arecipe and fun can install a git-pinned
-package cleanly in CI; what the box's journal actually records for a proxied request.
+Added by Pass 2, each re-checked by the main session against the file named:
+| Claim | How verified | Date |
+|---|---|---|
+| Installed copies keep an old build until the user accepts an update | `croft-pwa/src/sw.ts` install handler: "NB: no skipWaiting() here … ask, don't ambush"; cache-first fetch | 2026-11-29 |
+| arecipe and fun bundle with esbuild, so a direct package install fits; forage vendors because it serves unbundled JS | `arecipe/scripts/build.mjs`, `fun/build.mjs`; forage pins `github:CroftCommunity/croft-pwa#6005f12` (lens B) | 2026-11-29 |
+| The generator cannot express a static directory or a tenant timer today | `grep -rn file_server croft-stack` over templates and `render.py` → 0; the only tenant timer is the `snapshot` one | 2026-11-29 |
+| State dirs are `0700`, owner only — Caddy cannot read one | `croft-stack/HARDENING-BASELINE.md` Axis 2; `ansible/roles/identity/defaults/main.yml` | 2026-11-29 |
+| croft-stack's CI gate and matrix test cover only `relay/source` | `tests/enforcement_matrix.bats` `SRC="$KIT_ROOT/relay/source"`; workflows `gate.yml`, `release-admit.yml` | 2026-11-29 |
+| The broker is built on the box; only croft-admit ships a release artifact | `ansible/roles/broker/tasks/main.yml` `cargo build --release --locked`; `services/croft-admit.toml` | 2026-11-29 |
+| No existing timer has a failure hook | `grep -rn OnFailure croft-stack` → 0; `docs/RUNBOOK.md` "journald + the external pinger is the whole alerting surface" | 2026-11-29 |
+
+Unverified and carried to M0: cross-origin `sendBeacon` and `fetch` behaviour with a
+`text/plain` body (no preflight) in Chromium and WebKit; whether arecipe and fun can install
+a git-pinned package cleanly in CI (forage's lockfile resolves the pin as
+`git+ssh://git@github.com/…`, worth checking there); what the box's journal actually records
+for a proxied request; which engines expose `navigator.globalPrivacyControl` (from memory:
+Firefox and some Chromium forks, not stock Chrome or Safari — if so the hermetic e2e must
+inject it).
 
 ## Documentation Impact
 
@@ -302,7 +409,18 @@ package cleanly in CI; what the box's journal actually records for a proxied req
   `docs/ENFORCEMENT-SCENARIOS.md` — new tenant and what it refuses (M2, M3).
 - `arecipe/CLAUDE.md`, `arecipe/measure-proof/README.md` — pointer to the library; the proof
   stays as the experiment record (M5).
+- `arecipe/docs/PHILOSOPHY.md`, `arecipe/README.md`, `arecipe/llms.txt`,
+  `arecipe/docs/sources/arecipe-spec.md` — the "no backend … no analytics warehouse" wording,
+  per O12 (M5, before sending turns on).
 - `fun/CLAUDE.md` — measurement and the per-game bundle rule (M6).
+- `fun/docs/BUILDING-GAMES.md` — "No backend, no telemetry-home", per O12 (M6).
+- `CHANGELOG.md` in croft-pwa, fun and croft-stack, and a `Changelog(<category>):` trailer in
+  arecipe — CHANGELOGS.md rule 3, in each milestone that changes what a consumer runs.
+- `CroftC/.claude/VERSIONING.md` § Cross-repo pins — a row per new pin when it is created:
+  arecipe → croft-pwa (M5), fun → croft-pwa (M6), croft-stack → the contract fixtures (M2).
+  The wire `v: 2` is a contract change with its own commit (M1).
+- `CroftC/.claude/SHARED-CODE.md` register of copies — the hash-pinned fixture copy in
+  croft-stack is a copy of our own files (rule 4): a register row and a croft-stack TODO (M2).
 - `discovery/alpha/ROADMAP_TODO.md` E60 — pointer to this plan (this PR); status at close-out.
 - Reverse search for stale references is in the Review Log.
 
@@ -317,9 +435,11 @@ package cleanly in CI; what the box's journal actually records for a proxied req
 - **Deploy:** M3 is the only shared-host change. It needs a claim in
   `.coordination/claims/`, a staging rehearsal, and the owner's go for production
   (DEPLOYMENT.md rules 3 and 4). DNS for the receiver host is a manual owner step.
-- **Rollback:** client side, the transport is a build-time setting; setting it back to
-  console stops all sending. Server side, stop the unit; the apps' sends fail and the deltas
-  stay in each browser's ledger.
+- **Rollback:** the reliable stop is on the server: set the app's `accept` to off (R20), or
+  stop the unit. A client build with the transport set back to console stops only copies
+  that take the update; installed copies keep sending until then. What happens to counts
+  sent while the server is stopped depends on O11. Totals already wrong are removed with
+  `forget` (R20).
 - **Calendar:** none. M5 and M6 do not need M3 to be in production; they can ship recording
   and display first.
 
@@ -347,36 +467,51 @@ against it.
 - [ ] **D1: What does the box record for a proxied request?** Probe: read-only, on the box,
   `journalctl -u caddy --since -1h` against a request to an existing tenant; look for a
   remote address. Success: a yes or no with the line quoted. Disposition: throwaway.
-- [ ] **D2: Does a cross-origin `sendBeacon` with a `text/plain` body arrive without a
-  preflight, in Chromium and WebKit?** Probe: a Playwright script against a local listener
+- [ ] **D2: Does a cross-origin `sendBeacon`, and a `fetch` with a readable response, with a
+  `text/plain` body arrive without a preflight, in Chromium and WebKit?** Probe: a Playwright script against a local listener
   on a second origin. Success: request seen, method and headers recorded per engine.
   Disposition: keep-as-fixture (becomes the transport's e2e harness in M4).
-- [ ] **D3: Does fun serve any CSP?** Probe: `curl -sI https://fun.croft.ing/` and a `meta`
-  check on the built page. Success: the header or its absence. Disposition: throwaway.
+- [x] **D3: Does fun serve any CSP?** Answered in Pass 2: no header on
+  `curl -sI https://fun.croft.ing/`, no meta in the page, nothing in the repo. M6 needs no
+  CSP change; whether fun should gain one is outside this plan.
+- [ ] **D8: Name the release tags.** croft-pwa tags its export `pds-walker-vX.Y.Z`; a
+  `tally-vX.Y.Z` there would share a name with croft-stack's artifact tag. Probe: read both
+  repos' release workflows and VERSIONING.md. Success: two distinct tag names written into
+  the contract. Disposition: throwaway.
 - [ ] **D4: Can arecipe and fun install `github:CroftCommunity/croft-pwa#<sha>` and import a
   second export in CI?** Probe: a scratch branch in each, install, typecheck. Success: a
   green install with the lockfile's `resolved` line recorded. Disposition: throwaway.
-- [ ] **D5: What first segments do real time zones produce?** Probe: enumerate
-  `Intl.supportedValuesOf('timeZone')`. Success: the closed list of region counters,
-  including where `Etc/UTC` goes. Disposition: keep-as-fixture.
+- [ ] **D5: Write the zone-to-region table.** Partly answered in Pass 2: Node 22 lists 418
+  zones under ten first words (Africa 52, America 144, Antarctica 11, Arctic 1, Asia 82,
+  Atlantic 10, Australia 11, Europe 58, Indian 11, Pacific 38), and `resolvedOptions()` can
+  return a bare `UTC` that the list does not contain. Remaining: the table itself, with an
+  `other` bucket, tested against what `resolvedOptions().timeZone` returns in each engine.
+  Disposition: keep-as-fixture.
 - [ ] **D7: Which timing entries can a page read in each engine?** Probe: a Playwright script
   in Chromium, WebKit and Firefox reading navigation, paint and largest-contentful-paint
   entries on a built croft-pwa page. Success: a table of entry × engine, and from it the
   common tier's list and one set of bucket edges (R15). Disposition: keep-as-fixture.
 - [ ] **D6: Write the contract.** The `v: 2` shape, the three period grains and the
-  refuse-if-finer rule (R10), name grammar including the move pattern and the per-app
+  fold-to-declared-grain rule (R10), delivery semantics (R17), UTC days and the look-back
+  window (R18), what is dropped versus refused (R19), the abuse bound as arithmetic (R22), name grammar including the move pattern and the per-app
   name cap (R16), limits (names per report,
   count ceiling, body size), the registry JSON an app publishes, accept and refuse cases as
   golden fixtures. Disposition: promote (croft-pwa owns the fixtures in M1; croft-stack
   holds a hash-pinned copy with a drift test in M2).
-**Done when:** D1–D5 and D7 are answered in Verified Assumptions with evidence, the contract and
+**Done when:** D1, D2, D4, D5, D7 and D8 are answered in Verified Assumptions with evidence, the contract and
 its fixtures are written, and every BLOCKING question below is resolved.
 
 ### M1: The client becomes a library (croft-pwa)
 
-**Goal:** `croft-pwa/tally` is an export another app can install, and it fixes the four
-defects.
-**Scope:** `src/measure/` renamed to `src/tally/` with its tests, storage keys and docs (R14);
+**Goal:** `croft-pwa/tally` is an export another app can install, and it fixes the nine
+defects. This is a rewrite of how the client starts and stores, not a rename (defect 9).
+**Scope:** `src/measure/` becomes `src/tally/` with its tests and docs (R14); a factory the
+app calls with its registry and settings, with no work done at import; the per-period,
+app-scoped ledger re-read on every use (R18); `.js` import suffixes and a widened
+`tsconfig.lib.json` so the lib emits; an ISO-week function (only the regex exists); the
+panel as an export that brings its own minimal styles and obeys the 44px tap floor, the axe
+gate and, in fun, the skin rule ("restyles anything, restructures nothing"); the console
+transport forced for PR-preview builds;
 registry passed in by the app; `v: 2` payload with `app`; the sent-ledger and
 delta flush; a transport port with two adapters (console, beacon), console still the
 default; bounded local history and a clear control; the sharing default flipped to on as a per-app
@@ -387,7 +522,10 @@ memory (R16); croft-pwa's own Metrics page
 re-pointed through the export path.
 **Wiring test (milestone level):** an e2e on croft-pwa's Metrics page that records, flushes,
 records again and asserts the second payload carries only the difference — through the
-package export, not a relative import.
+package export, not a relative import. Beside it, named because Pass 2 showed the simple
+case hides them: two tabs recording and flushing in turn lose nothing and re-send nothing;
+one hide firing both events sends once; counts recorded before UTC midnight are sent under
+the right day after it; off-then-on sends nothing counted while off.
 **Done when:** a scratch consumer installs the export at a commit and renders the panel;
 `npm run test` is green; mutation testing has run on the ledger and the validator with each
 survivor classed equivalent or real.
@@ -402,7 +540,10 @@ else.
 origin and declared-name checks; totals in SQLite keyed `(app, period, name)`; no report
 rows, no address, no arrival time written; in-memory rate limit; `/healthz`; no read route
 (R12); the `show`, `publish` (static JSON only at this milestone) and `send` subcommands
-over one query layer; the small-count floor applied by `publish` and never by `show` (R13); structured logs that carry counts and refusal reasons and never an
+over one query layer; the small-count floor applied by `publish` and never by `show` (R13);
+drop-and-keep with per-reason counters (R19); the per-app `accept` switch and the `forget`
+subcommand (R20); atomic publication with a generated-at stamp (R21); the rate limit and
+its bound (R22); a `release-tally.yml` on the croft-admit model (R8); structured logs that carry counts and refusal reasons and never an
 address; the refusal matrix registered per ENFORCEMENT.md.
 **Wiring test (milestone level):** start the built binary, post each golden fixture over
 HTTP with `send`, read the totals back with `show` and from the file `publish` writes, and
@@ -417,15 +558,22 @@ testing has run on the validator.
 ### M3: Deploy the receiver (croft-stack, shared host)
 
 **Goal:** the receiver answers on its hostname on staging, then production.
-**Scope:** `services/tally.toml`, an identity and a port from the registries, the
+**Scope:** generator work the manifest cannot express today — `scripts/render.py`, a
+static-directory vhost template, a tenant timer template, `tests/render.bats`; a
+`HARDENING-BASELINE.md` entry for an output path Caddy can read, on the existing
+"copy delivered to a known path" pattern, since a `0700` state dir cannot be served;
+`services/tally.toml`, an identity and a port from the registries, the
 hardening profile, the totals database classed `canonical` in the data profile (O10), the
 `publish` timer and its output directory, the Caddy vhost serving
 that directory (with whatever D1 shows is needed to keep addresses out
 of the journal), the cgroup limits, the runbook section.
 **Done when:** built → merged → deployed → observed: a report posted from outside the box
 appears in `show` on the box and, after the timer fires, in the published file fetched
-from outside; and a read of the box's journal for that request shows no
-address. Staging first; production on the owner's go.
+from outside; a read of the box's journal for that request shows no
+address; and, posted from outside the box, an undeclared name is dropped and a malformed
+report is refused, each visible by reason in `show` (ENFORCEMENT.md: done is the forbidden
+thing attempted live and required to fail). The published file is on the external pinger
+(R21). Staging first; production on the owner's go.
 **Validation:** external write — dry run (`--check`), one supervised converge, read-back.
 **Depends on:** M2; a claim on the shared host; the owner adding the DNS record (R14).
 **Accepted risk (O10):** no off-box copy of the totals while R2 is set aside; the runbook
@@ -496,10 +644,14 @@ Walked one per message per the skill; each answer is written here before the nex
 | O7 | ~~"Performance scaling": page-load timings in buckets, or something else?~~ | **RESOLVED 2026-11-29 (owner): how the app feels — a common set every app gets, plus timings each app declares.** See R15 | resolved → R15 |
 | O8 | ~~Pilot order~~ | **RESOLVED 2026-11-29 (owner): croft-pwa first, then arecipe and fun together.** The milestone order (M4 before M5/M6 send) already says this; M5 and M6 may ship counting and the panel earlier, and turn sending on only after M4 is observed | resolved → milestone order |
 | O9 | ~~Page-to-page transition counters (`edge`): in or out?~~ | **RESOLVED 2026-11-29 (owner): in, declared per app for chosen pairs** (the agent recommended deferring; the owner chose to include). See R16 | resolved → R16 |
-| O10 | ~~The receiver's totals are not backed up off the box while R2 is set aside. Accept?~~ | **RESOLVED 2026-11-29 (owner): accepted for now.** Tally's database is classed `canonical` in its manifest from day one, so it joins the off-box backup when that is switched on for the box, with no rework. Until then a lost box loses the history of totals and nothing else; browsers hold their unsent deltas (R7) | resolved → M3 scope |
+| O10 | ~~The receiver's totals are not backed up off the box while R2 is set aside. Accept?~~ | **RESOLVED 2026-11-29 (owner): accepted for now.** Tally's database is classed `canonical` in its manifest from day one, so it joins the off-box backup when that is switched on for the box, with no rework. Until then a lost box loses the history of totals. (Pass 2 corrected the draft's added claim that browsers would hold their unsent counts meanwhile; whether they do depends on O11) | resolved → M3 scope |
+| O11 | When the app sends a report, does it mark those counts as sent the moment it hands them to the browser, or only once the server confirms? | See the walk | BLOCKING (M0 D6) |
+| O12 | fun and arecipe publish "no backend, no telemetry-home / no analytics warehouse". Rewrite that wording, or keep those apps from sending? | See the walk | PHASE-GATED (M5, M6) |
 
 Decided by agent (listed for override):
-- Receiver in Rust inside croft-stack (R8), because of the repo's language rule and DEPLOYMENT.md rule 1.
+- Receiver in Rust inside croft-stack (R8), because of the repo's language rule and DEPLOYMENT.md rule 1; as a crate in the `relay/source` workspace, shipped as a release artifact like croft-admit (Pass 2).
+- An explicit user choice beats Global Privacy Control, which only sets the default (R11), because croft-pwa's design standard says an explicit stored choice wins.
+- The receiver folds a finer report into the declared grain and drops unknown names without refusing the report (R10, R19), because cached old builds must not lose everything silently.
 - Library home is croft-pwa (R5), because SHARED-CODE.md already names it the reference-and-library repo.
 - Typed TS registry per app, no YAML generator, because croft-pwa's trial already showed the typed module removes the drift the generator existed to catch.
 - Contract fixtures owned by croft-pwa, hash-pinned in croft-stack with a drift test, because two hand-kept copies of a contract drift silently.
@@ -561,28 +713,79 @@ reshaped phases, re-checked against the code:
 Walk closed 2026-11-29 with no question open. The answers that added work (R12, R15, R16)
 are named as Pass 2 risk targets in § Next pass; Pass 2 has not run.
 
+### Pass 2: Independent review — 2026-11-29
+Run in the session that wrote the plan, at the owner's request ("do pass 2 here"): the
+context is not fresh, and the main session vetted findings on text it wrote. Reviewers:
+three `general-purpose` agents, model passed explicitly (`fable`, the session's model), one
+per lens, read-only. Raw totals (BLOCKER/REVISE/CONFIRMED): A 2/7/6, B 1/6/7, C 0/8/12.
+**Found (merged):**
+- *"Sent" is undefined and three recovery claims depend on it* (A1 BLOCKER, C1). Re-checked:
+  the draft's Assumptions, Rollback and O10 texts contradicted each other. → R17, O11
+  (BLOCKING); the three sentences corrected in place.
+- *Rollback does not stop installed copies; bad totals cannot be removed* (A2 BLOCKER).
+  Re-checked `croft-pwa/src/sw.ts` install handler. → R20, Rollback rewritten.
+- *Default-on contradicts published promises in fun and arecipe; the "0 hits" row was false*
+  (B1 BLOCKER). Re-ran the grep: 10 files in fun; read the four arecipe lines and
+  `fun/docs/BUILDING-GAMES.md`. The false row came from a search wrapper that returned
+  nothing for every repo and was read as a clean result. → O12, row corrected, docs added.
+- *Two tabs, double flush, period rollover, UTC* (A3, A4, C6). Re-read `measure.ts`. →
+  defects 5–7, R18, M1 tests.
+- *Registry and grain drift are silent loss* (A5). → R10 changed to fold, R19.
+- *A stopped publish timer is invisible; half-written files* (A6). Re-ran the `OnFailure`
+  grep (0) and read the runbook lines. → R21.
+- *Abuse bound named, not designed; Origin is forgeable and croft-pwa's is shared* (A7, B4).
+  → R9 wording, R22, defect 8, preview builds forced to console.
+- *Moves miscount on back, reload, return* (A8). → R16.
+- *Off/on and clear undefined; precedence against the design standard* (A9, B7). → R11.
+- *Region is not "continent-level"* (C2). Re-ran the zone enumeration: ten first words,
+  `Arctic` 1, bare `UTC` observed. → R3 and D5 rewritten around a table with `other`.
+- *Top-level crate sits outside the gate; broker is built on-box* (B2, C4). Re-read the
+  matrix test, the broker role, the workflows list. → R8 rewritten.
+- *Generator cannot express the timer or a static directory; `0700` state dir* (B3). → M3.
+- *No live refusal in M3's done-when* (B6). → M3.
+- *Register, versioning and changelog rows owed* (B5, B7). → Documentation Impact, D8.
+- *Stale or wrong facts* (C3, C7): 13 pages not 9; PR #58 merged 2026-09-01; api ports;
+  four plus one storage keys; the R2 line is written about ciss. → corrected in place.
+- *§E8 misapplied in R11* (C5). → citation removed.
+- *The library refactor is understated* (C6). Re-read `tsconfig.lib.json` and the panel's
+  class dependencies. → defect 9, M1 goal and scope.
+**Dropped:**
+- C4's suggestion that the language rule's Python default is arguable for a collector: kept
+  Rust, quoted the rule verbatim and marked the reading as the agent's, for override.
+- C8 (which engines expose Global Privacy Control) was offered from memory, not checked: not
+  folded in as a fact; added to the unverified list.
+**Changed:** R3, R7, R8, R9, R10, R11, R12, R16 edited in place; R17–R22 added; defects 5–9
+added; D3 answered, D5 and D2 widened, D8 added; M1, M2, M3 scope and done-when; Rollback;
+Documentation Impact; Verified Assumptions (corrections plus seven rows); O10 text; O11 and
+O12 opened.
+**Confirmed:** the proof's numbers and R1's reading of the singling-out attack; that the
+wire validator already handles the three grains including `2026-W48`; arecipe's CSP; the
+identity and port registries; the library shape under SHARED-CODE rules 1, 2 and 5; that no
+open PR, worktree or claim touches the same files; the parent-plan placement under
+TRACKING.md; that the registry JSON is not an atproto record.
+
 ## Execution Log
 
 (empty)
 
 ## Next pass
 
-Paste: `/phase-plan pass2 /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
+Paste: `/phase-plan pass3 /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
 
 - Plan path: as above once landed; until then
   `worktrees/usage-measurement/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`.
 - Base: discovery `df94a99`; re-check with `git -C discovery log -1 origin/main`.
 - Branch / worktree: `claude/usage-measurement-roadmap` in `worktrees/usage-measurement/discovery`.
-- Pass file: `~/.claude/coding-agents/skills/phase-plan/pass2.md`.
+- Pass file: `~/.claude/coding-agents/skills/phase-plan/pass3.md`.
 - Commit OK: workspace standing rule — commit on the feature branch, push and open the PR
   without asking, ask before merging. Covers this plan's doc edits only.
-- Locked decisions: R1–R16. R3 and R10–R16 are owner decisions (O1–O7, O9); O8 fixed the order.
-- Open items: none. All ten owner questions are answered.
-- Risk targets for Pass 2: (1) R1's claim that totals-only closes the singling-out residual
-  — check small cells in public totals (one device, one day, one rare counter); (2) the
-  delta ledger under a lost beacon and under two tabs open at once; (3) whether the
-  "user can see everything sent" promise survives the transport's own headers (User-Agent,
-  Origin, Referer); (4) abuse of an open endpoint; (5) R16 moves under two tabs, the back button and a
-  restored page, and whether a rare declared pair on a quiet day is a small cell R13 fully covers.
-- Next deliverable: Pass 2 findings folded in. Done when the Review Log has a
-  `Pass 2: Independent review` entry and no BLOCKER stands.
+- Locked decisions: R1–R16 and R18–R22. R3 and R10–R16 are owner decisions (O1–O7, O9); O8 fixed the order. R17 waits on O11.
+- Open items: O11 (BLOCKING, M0 D6) and O12 (PHASE-GATED, M5/M6).
+- Risk targets for Pass 3: (1) the Pass 2 additions are the least reviewed text — R17–R22
+  and the M1/M2/M3 scope lines; (2) each milestone's wiring test must be one that fails
+  against a stub (M2's "no route returns totals", M1's two-tab test); (3) the look-back
+  window, the name cap and the abuse bound are still "set in D6" — confirm each is a
+  discovery output with a success criterion, not a hedge; (4) M1's scope has grown; check it
+  is still one milestone or flag the split to the owner.
+- Next deliverable: Pass 3 quality gates. Done when the Review Log has a
+  `Pass 3: Quality Gates` entry and O11 is answered.
