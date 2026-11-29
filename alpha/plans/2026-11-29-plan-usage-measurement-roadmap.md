@@ -95,6 +95,7 @@ re-links reports. The address is used in memory for rate limiting and is gone wh
 request ends.
 
 **R3. Geography is a counter the user can read, not something derived from the connection.**
+*(Owner decision, 2026-11-29, O1.)*
 The client reads the browser's time zone, keeps only its first segment (`Europe`, `America`,
 `Asia`, …) and once per day bumps `active_day__europe`. *Why:* it travels in the visible
 report, so the "nothing sent that you cannot see" promise holds; a server-side lookup from
@@ -352,7 +353,7 @@ Walked one per message per the skill; each answer is written here before the nex
 
 | # | Question | Recommendation | Tag |
 |---|---|---|---|
-| O1 | Geography: a hashed IP, or a region counter the client declares? | Region counter (R3); no IP in any form | BLOCKING (M0 D6) |
+| O1 | ~~Geography: a hashed IP, or a region counter the client declares?~~ | **RESOLVED 2026-11-29 (owner): the region counter.** The app keeps the first segment of the browser time zone and bumps one `active_day__<region>` counter a day; no IP in any form, no server-side lookup. R3 is now a locked decision | resolved → R3 |
 | O2 | Time grain on the wire: month or day? | Day. Totals-only (R1) removes the stored-report risk that made month the safe choice | BLOCKING (M0 D6) |
 | O3 | Is sending off until the user turns it on, or on with a notice and an off switch? | Owner's values call; see the walk | PHASE-GATED (M4) |
 | O4 | Are the totals public, or readable only by the owner? | Public JSON: nothing in it is about a person, and it needs no login to build | PHASE-GATED (M2) |
