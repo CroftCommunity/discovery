@@ -3,7 +3,7 @@
 **Status:** Pass 1 drafted 2026-11-29 (inventory, milestones, gap analysis). Owner decisions
 O1–O10 are answered. Pass 2 (independent review) ran 2026-11-29: findings folded in as R17–R22 and
 in-place corrections; it raised two new owner questions, both answered (R17, R23).
-Pass 3 has not run. No milestone has started.
+Pass 3 (quality gates) ran 2026-11-29: ready for execution, starting at M0. No milestone has started.
 
 Serves backlog row **E60** (usage-measurement kit). This is a **parent roadmap**: it fixes
 the design, the order and the gates across four repos. Each milestone is delivered by its own
@@ -384,7 +384,7 @@ phrases still finds them. The exact new wording is the owner's to approve in eac
 ### Assumptions
 
 - Traffic is small. At arecipe's modelled "small" profile (641 sessions a month) the proof
-  found nearest-ten rounding destroys the dead-feature signal (§E8), which drives O5.
+  found nearest-ten rounding destroys the dead-feature signal (§E8), which drives R13.
 - `sendBeacon` loses reports: about 82% delivery at hide/unload per the E61 fact-check, with
   no way for the page to know which. R17 does not use it.
 - The legal reading of "consent-exempt audience measurement" (CNIL) is the owner's to take;
@@ -407,6 +407,14 @@ phrases still finds them. The exact new wording is the owner's to approve in eac
 | Identities 640–647 are taken | `ansible/roles/identity/defaults/main.yml` | 2026-11-29 |
 | Off-box backup is not active | `croft-stack/docs/RUNBOOK.md` says of `ciss`: "rendered but not activated (R2 set aside)". Read as box-wide; **not observed live** — confirm on the box in M3 | 2026-11-29 |
 | Proof numbers (f1 0.989 → 0.008; 7.6% isolable; rounding threshold 1,600–3,200) | Read `arecipe/RUN-MEASURE-01-SUMMARY.md` §E3, §E8. Synthetic corpus, not field data | 2026-11-29 |
+
+Added by Pass 3:
+| Claim | How verified | Date |
+|---|---|---|
+| The package installs from a pinned commit, builds on install and resolves its export | Scratch project, Node 22.23.2: `npm install github:CroftCommunity/croft-pwa#6005f12` → `lib/` present; `import('croft-pwa/pds-walker')` → ok. Lockfile `resolved` is `git+ssh://git@github.com/…`. **Local only; CI not observed** (D4) | 2026-11-29 |
+| Every gate command the plan names exists | croft-pwa and arecipe `npm run test`, fun `npm run gate` (`package.json` scripts); croft-stack `make check` (`Makefile`, incl. `check-render`, `check-enforcement-matrix`) | 2026-11-29 |
+| Release tag conventions | `git tag` in croft-pwa (`pds-walker-v0.1.0`) and croft-stack (`croft-admit-v*`, `croft-relay-v*`); `release-admit.yml` trigger | 2026-11-29 |
+| The plan's base commits are still current | croft-pwa `39756b4`, arecipe `efec756`, fun `cf29ad7`, croft-stack `6a6de8d`, each equal to its `origin/main`; discovery `origin/main` `df94a99` | 2026-11-29 |
 
 Added by Pass 2, each re-checked by the main session against the file named:
 | Claim | How verified | Date |
@@ -477,11 +485,15 @@ inject it).
 
 ## Concurrency Map
 
-Milestones M1 and M2 may run in parallel after M0: write-sets are in different repos
-(croft-pwa, croft-stack) and they share only the wire contract fixed in M0. Shared-state
-contract: neither edits the contract fixtures after M0 without the other's plan being
-updated; neither touches the shared host. Re-entry check: the fixture file's sha256 recorded
-in both child plans matches. M5 and M6 may run in parallel after M1 (different repos, no
+M2 may run in parallel with M1 **once M1 increment 1.1 has landed** (the fixtures in
+croft-pwa at a commit M2 can pin). Write-sets are in different repos (croft-pwa,
+croft-stack). Shared-state contract, as invariants: neither milestone changes a fixture file
+after 1.1 without the same change to the other repo's pin in the same working session;
+neither invokes anything on the shared host; neither writes outside its own repo's worktree.
+Re-entry checks, one per invariant: the fixture set's sha256 in croft-pwa equals the pin in
+croft-stack's drift test; `.coordination/claims/` holds no host claim from either; `git
+status --porcelain` is empty in the other repo's shared checkout. These are separate repos,
+so each lands by its own PR; there is no shared feature branch to merge back into. M5 and M6 may run in parallel after M1 (different repos, no
 shared state). Everything else is sequential: M3 needs M2's binary, M4 needs M1 and M3, M7
 needs data from M4.
 
@@ -490,6 +502,38 @@ needs data from M4.
 Each milestone below names its goal, owner repo, gate and the evidence that closes it. The
 call chain, wiring test and write-set for each increment are written in that milestone's
 child plan, where the three-file rule applies.
+
+**Test discipline every child plan inherits** (Pass 3). A child plan that omits one of these
+is incomplete:
+- **Test first, through the entry point.** Each increment starts with a failing test driven
+  from the surface a user or operator touches — a page in a browser, the built binary over
+  HTTP, the subcommand's output — not from a module imported alone.
+- **A test must fail against a stub.** For each named test the child plan says what it shows
+  when the feature is missing. Two that are easy to get wrong: "no route returns totals" must
+  enumerate the router's routes and fail if one is added, not probe one guessed path; "the
+  database holds no address or time" must read the real file's schema, not the code's types.
+- **Expected values come from the hand-written fixtures (D6)**, never from running the code
+  under test.
+- **Fakes refuse what the real thing refuses.** croft-pwa's hermetic tests use a fake
+  receiver driven by the same fixtures: it drops and refuses exactly the cases the contract
+  lists, and can be told to withhold a reply or be absent. A fake that accepts everything
+  hides R17 and R19.
+- **Boundaries are named, not sampled.** At minimum: a timing exactly on a bucket edge and
+  one either side; the publishing floor at 0, 1, floor − 1 and floor; a period exactly at
+  the look-back limit and one day past it; names at the cap and one over; a count at the
+  per-report ceiling and one over; the minute either side of UTC midnight; a day in ISO
+  week 53 and in week 1 of the next year when folding to weeks; a region that maps to
+  `other`; a reload, a back-navigation and a return from another site for moves.
+- **Mutation testing closes each logic-heavy increment** — the ledger, the validator, the
+  grain folding, the bucket and region mapping in croft-pwa (`stryker`, already a dev
+  dependency); the validator, the adder and the publisher's floor in croft-stack (`cargo
+  mutants`). Survivors are classed equivalent or real in the child plan's log.
+- **What can be seen when it goes wrong.** Client: the panel shows counts waiting to be
+  sent, the last attempt's outcome and time, and why a period was dropped; console lines
+  carry the `[tally]` tag at debug level except a refused or invalid report, which is a
+  warning. Receiver: one structured log line per report with app, outcome and reason and
+  never an address; `show` prints accepted, dropped, refused, rate-limited and repeated-ticket
+  counts per app, the ticket set's size, and the time since start.
 
 ### M0: Discovery and the wire contract
 
@@ -507,32 +551,51 @@ against it.
 - [x] **D3: Does fun serve any CSP?** Answered in Pass 2: no header on
   `curl -sI https://fun.croft.ing/`, no meta in the page, nothing in the repo. M6 needs no
   CSP change; whether fun should gain one is outside this plan.
-- [ ] **D8: Name the release tags.** croft-pwa tags its export `pds-walker-vX.Y.Z`; a
-  `tally-vX.Y.Z` there would share a name with croft-stack's artifact tag. Probe: read both
-  repos' release workflows and VERSIONING.md. Success: two distinct tag names written into
-  the contract. Disposition: throwaway.
+- [x] **D8: Name the release tags.** Answered in Pass 3 from the repos' own conventions:
+  croft-pwa tags an export by its name (`pds-walker-v0.1.0`), so the library is
+  `tally-vX.Y.Z` there; croft-stack prefixes its artifacts (`croft-admit-v*`,
+  `croft-relay-v*`, and `release-admit.yml` triggers on `croft-admit-v*`), so the server is
+  `croft-tally-vX.Y.Z`. The two names differ.
 - [ ] **D4: Can arecipe and fun install `github:CroftCommunity/croft-pwa#<sha>` and import a
-  second export in CI?** Probe: a scratch branch in each, install, typecheck. Success: a
-  green install with the lockfile's `resolved` line recorded. Disposition: throwaway.
+  second export in CI?** Half answered in Pass 3: in a scratch project on Node 22.23.2,
+  `npm install github:CroftCommunity/croft-pwa#6005f12` ran the package's `prepare`, emitted
+  `lib/`, and `import('croft-pwa/pds-walker')` resolved. The lockfile recorded
+  `git+ssh://git@github.com/CroftCommunity/croft-pwa.git#6005f12c…` — an SSH address, which a
+  CI runner without a key cannot fetch. Remaining probe: a scratch branch in arecipe and in
+  fun with the dependency added, pushed, and the PR's own CI run read. Success: a green
+  `npm ci` in CI, with whatever made it green (an https form of the pin, or a git URL
+  rewrite in the workflow) written into the contract. Disposition: throwaway.
 - [ ] **D5: Write the zone-to-region table.** Partly answered in Pass 2: Node 22 lists 418
   zones under ten first words (Africa 52, America 144, Antarctica 11, Arctic 1, Asia 82,
   Atlantic 10, Australia 11, Europe 58, Indian 11, Pacific 38), and `resolvedOptions()` can
   return a bare `UTC` that the list does not contain. Remaining: the table itself, with an
   `other` bucket, tested against what `resolvedOptions().timeZone` returns in each engine.
   Disposition: keep-as-fixture.
-- [ ] **D7: Which timing entries can a page read in each engine?** Probe: a Playwright script
-  in Chromium, WebKit and Firefox reading navigation, paint and largest-contentful-paint
-  entries on a built croft-pwa page. Success: a table of entry × engine, and from it the
-  common tier's list and one set of bucket edges (R15). Disposition: keep-as-fixture.
-- [ ] **D6: Write the contract.** The `v: 2` shape, the three period grains and the
-  fold-to-declared-grain rule (R10), delivery semantics (R17), UTC days and the look-back
-  window (R18), what is dropped versus refused (R19), the abuse bound as arithmetic (R22), name grammar including the move pattern and the per-app
-  name cap (R16), limits (names per report,
-  count ceiling, body size), the registry JSON an app publishes, accept and refuse cases as
-  golden fixtures. Disposition: promote (croft-pwa owns the fixtures in M1; croft-stack
-  holds a hash-pinned copy with a drift test in M2).
-**Done when:** D1, D2, D4, D5, D7 and D8 are answered in Verified Assumptions with evidence, the contract and
-its fixtures are written, and every BLOCKING question below is resolved.
+- [ ] **D7: Which timing entries, and which privacy signal, can a page read in each engine?**
+  Probe: a Playwright script in Chromium, WebKit and Firefox reading navigation, paint and
+  largest-contentful-paint entries and `navigator.globalPrivacyControl` on a built croft-pwa
+  page. Success: a table of entry × engine; from it the common tier's list and one set of
+  bucket edges (R15), and whether the hermetic tests must inject the privacy signal (R11).
+  Disposition: keep-as-fixture.
+- [ ] **D6: Write the contract.** Runs last; it consumes D1, D2, D4, D5 and D7.
+  - **Probe:** none — this is authoring. Written by hand from the decisions above, never
+    produced by running client or receiver code, so the fixtures are an independent
+    statement of what is right.
+  - **Contents:** the `v: 2` shape with `ticket` (R7, R17); the three period grains and the
+    fold-to-declared-grain rule (R10); UTC days (R18); the name grammar including region,
+    timing-bucket and move patterns (R3, R15, R16); the registry JSON an app publishes; what
+    is dropped versus refused (R19); and these numbers, each stated with its reason:
+    the look-back window in days; the most names one app may declare; the most names in one
+    report; the highest count one name may carry in one report; the largest body; the rate
+    limit per address; and from those the abuse bound of R22 as a worked sum.
+  - **Success criteria:** a contract document plus golden fixture files — at least one
+    accept case and one case per drop reason and per refuse reason — in which no number is
+    left as "to be decided"; and the sha256 of the fixture set recorded here.
+  - **Disposition:** promote. The fixtures land in croft-pwa as M1 increment 1.1; croft-stack
+    holds a hash-pinned copy with a drift test in M2.
+**Done when:** D1, D2, D4, D5 and D7 are answered in Verified Assumptions with evidence (D3
+and D8 already are), and D6 meets its success criteria. D1 needs a shell on the box and is
+read-only; it still takes a claim on the shared host first (DEPLOYMENT.md rule 3).
 
 ### M1: The client becomes a library (croft-pwa)
 
@@ -553,6 +616,18 @@ common timing tier and the start/stop helper for app-declared timings (R15), the
 once-a-day region counter, and declared-move counting with a local-only previous-page
 memory (R16); croft-pwa's own Metrics page
 re-pointed through the export path.
+**Increments, in order, each its own child-plan phase set and PR** (Pass 3: the milestone
+grew in Pass 2 and is too large for one context; this orders work inside it and renumbers
+nothing):
+- **1.1 Contract in the repo.** The D6 document and fixtures, the `v: 2` validator, and the
+  rename to `src/tally/`. Unblocks M2.
+- **1.2 Core.** The factory, the per-period ledger, the two transports with ticket and
+  retry, and the export through `tsconfig.lib.json`. The croft-pwa Metrics page moves onto
+  the export here, still on the console transport.
+- **1.3 Panel and controls.** The exported panel with its own styles, the sharing default
+  and precedence, the off/on rule and the clear control.
+- **1.4 Kinds of counter.** The common timing tier and declared timings, the region table,
+  declared moves.
 **Wiring test (milestone level):** an e2e on croft-pwa's Metrics page that records, flushes,
 records again and asserts the second payload carries only the difference — through the
 package export, not a relative import. Beside it, named because Pass 2 showed the simple
@@ -565,6 +640,7 @@ the right day after it; off-then-on sends nothing counted while off.
 survivor classed equivalent or real.
 **Validation:** moderate — gate plus the built site exercised by hand in a browser.
 **Depends on:** M0.
+**Gate:** `npm run test` in croft-pwa, on Node 22 through `fnm` (the repo's `.nvmrc`).
 
 ### M2: The receiver (croft-stack)
 
@@ -588,7 +664,9 @@ no table other than totals and no column that could hold an address or a timesta
 running binary; `cargo test`, clippy and fmt are green on the pinned toolchain; mutation
 testing has run on the validator.
 **Validation:** broad — gate plus a local run driven by the M0 D2 harness.
-**Depends on:** M0. Parallel with M1.
+**Depends on:** M0 and M1 increment 1.1. Parallel with the rest of M1.
+**Gate:** `make check` plus the Rust gate in `.github/workflows/gate.yml`, with cargo resolved
+through rustup for the pinned toolchain, not Homebrew's.
 
 ### M3: Deploy the receiver (croft-stack, shared host)
 
@@ -602,6 +680,9 @@ hardening profile, the totals database classed `canonical` in the data profile (
 `publish` timer and its output directory, the Caddy vhost serving
 that directory (with whatever D1 shows is needed to keep addresses out
 of the journal), the cgroup limits, the runbook section.
+**Wiring test:** `tests/render.bats` renders `services/tally.toml` and asserts the three
+things the generator could not express before — a static-directory vhost, the publish timer,
+and an output path outside the `0700` state dir — and fails on today's generator.
 **Done when:** built → merged → deployed → observed: a report posted from outside the box
 appears in `show` on the box and, after the timer fires, in the published file fetched
 from outside; a read of the box's journal for that request shows no
@@ -623,8 +704,14 @@ the consent behaviour per R11 (on by default, off switch in settings, Global Pri
 Control honoured); a "last sent" receipt list on the Metrics page; the e2e that
 asserted "no request leaves" replaced by one asserting exactly one request, to exactly one
 host, with exactly the previewed body.
+**Wiring test:** the hermetic e2e drives the deployed-shape build against the fixture-driven
+fake receiver and asserts one request, to one host, whose body equals the panel's preview
+byte for byte; then with sharing off, zero requests. The earlier "no request leaves the
+origin" test is deleted in the same change, not left skipped.
 **Done when:** a real visit to the deployed site moves a number in `show` on the box,
-and with sharing off no request is made.
+with sharing off no request is made, and the panel shows the acknowledgement. One run on the
+registered Android phone (TESTBED.md; claim the device first). No iOS device is registered,
+so iOS behaviour stays unobserved and is said so in the doc.
 **Validation:** broad — hermetic e2e against a local receiver, plus one `:live` run.
 **Depends on:** M1, M3.
 
@@ -637,6 +724,11 @@ settings; the published registry JSON; timings on the pages the proof named.
 **Done when:** the arecipe gate is green and the deployed app's page shows live local
 counts and the exact next report. Sending turns on only after M4 is observed on croft-pwa
 (O8), and in the same change that rewrites arecipe's "no backend" wording (R23).
+**Wiring test:** an e2e that opens a recipe, opens Settings → Usage data, and finds
+`page_recipe` at 1 with its disclosure and in the next-report preview; and a unit test that
+every name arecipe records is declared in its published registry JSON, and the reverse.
+**Validation:** moderate — `npm run test`, plus the built app exercised by hand at 320–390px
+(the mobile-fit and axe gates cover the new page).
 **Depends on:** M1. Parallel with M6.
 
 ### M6: fun (the games)
@@ -648,6 +740,10 @@ files belong to that game.
 **Done when:** the fun gate is green and the settings sheet shows the panel with per-game
 counters. Sending turns on only after M4 is observed (O8), and in the same change that
 rewrites the "no telemetry-home" shelf bar (R23).
+**Wiring test:** an e2e that starts and finishes one game, opens the settings sheet's usage
+panel, and finds that game's opened, started and finished counters at 1; and the same
+declared-equals-recorded unit test as M5, per game.
+**Validation:** moderate — `npm run gate`, plus the panel checked under two skins.
 **Depends on:** M1. Parallel with M5.
 
 ### M7: Reading it
@@ -656,13 +752,17 @@ rewrites the "no telemetry-home" shelf bar (R23).
 **Scope:** `publish` gains an HTML renderer beside its JSON one (R12), showing per app: pages ranked by
 count; declared metrics with zero (the dead list comes from the registry, not the data);
 timing buckets as a distribution; active days by region. Small counts per R13.
+**Wiring test:** run the built binary's `publish` against a fixture database and assert the
+HTML and the JSON carry the same numbers as `show`, apart from the floor; a declared metric
+absent from the data appears as zero; a count of 3 appears as "fewer than 5".
 **Done when:** the published page shows real totals for at least two apps, and `show` prints
 the same numbers.
+**Validation:** broad — the page fetched from outside the box after a real timer run.
 **Depends on:** M4, and M5 or M6 sending.
 
 ### M8: Close-out
 
-Outcome summary; E60 status; SHARED-CODE register rows; the `arecipe/measure-proof` pointer;
+Outcome summary; E60 status (the only doc edit deferred to here, so the row changes once);
 worktree removal; Discoveries, each answering "which pass should have caught this?".
 
 ## Open Questions
@@ -812,30 +912,83 @@ TRACKING.md; that the registry JSON is not an atproto record.
   sending on, per app. M5 and M6 done-when and Documentation Impact updated. No structural
   change. Walk closed with no question open.
 
+### Pass 3: Quality Gates — 2026-11-29
+Run in the session that wrote and reviewed the plan, at the owner's request ("Let's do pass
+3 here"): not a fresh context.
+Deliverable: an owner can open arecipe or a game, read every counter and the exact next
+report, and read published totals per app; observed when a real visit moves a number in
+`show` and the next day's published page. Spot-check: all five repos' HEADs equal the commits
+the plan cites; gate commands exist; no file the plan names has moved.
+**TDD ordering:**
+- Added "Test discipline every child plan inherits" ahead of M0: test first through the
+  entry point, per increment.
+- M3, M4, M5, M6 and M7 had no named wiring test; each now has one that drives the page,
+  the generator or the built binary.
+**Tests that can fail:**
+- Named the two assertions most likely to pass against a stub (no read route; no address
+  column) and how each must be written.
+- Fixtures are hand-written in D6 and are the only source of expected values.
+- croft-pwa's hermetic tests use a fixture-driven fake that refuses, withholds and goes
+  absent; an accept-everything fake is ruled out.
+- Boundary cases listed by name for buckets, floor, look-back, caps, UTC midnight, ISO week
+  53, the `other` region and the three move cases.
+- Mutation testing named per increment, with the tool each repo already has.
+- Dry-run now: `npm install` of the pinned package in a scratch project (worked; SSH
+  lockfile address found); gate commands confirmed to exist. Not dry-run: D1's
+  `journalctl` on the box, which needs a host claim.
+**Observability:**
+- Client panel shows waiting counts, last attempt and outcome, dropped periods; log levels
+  stated. Receiver: one line per report without an address; `show` counters listed.
+**Debugging readiness:**
+- M1 ordered into increments 1.1–1.4, each its own PR, so a failure is attributable; M2 is
+  unblocked by 1.1 alone. Built → merged → deployed → observed kept on M3 and M4.
+**Validation calibration:**
+- M5, M6, M7 given validation lines; M4 gains one run on the registered Android phone; iOS
+  recorded as unobserved. M3 keeps the external-write tier.
+**Concurrency honesty:**
+- The M1 ∥ M2 claim was wrong as written: M2 needs fixtures that M1 creates. Now M2 follows
+  increment 1.1; contract rewritten as invariants with one re-entry check each.
+**Discovery:**
+- Every task has a disposition; D6 (promote) names its follow-up (1.1, M2). D6 gained probe,
+  contents, success criteria and the list of numbers it must fix, which removes the plan's
+  remaining "set in D6" hedges. D8 resolved now from tag conventions. D4 half-resolved now.
+  D7 widened to cover the privacy signal, closing the "from memory" note. D1 needs a claim.
+**Coherence:**
+- Status and the M0 done-when rewritten to match; a stale "drives O5" pointer fixed. No
+  "consider" or "TBD" remains outside D-tasks with success criteria.
+- Scope check against the Problem Statement: moves (R16) and tickets (R17) are beyond the
+  first ask and are owner decisions, recorded as such.
+**Documentation impact:**
+- Each doc is assigned to the milestone that makes it stale; the only deferred edit is E60's
+  status at close-out, deliberately, so the row changes once.
+**Confirmed ready:** yes, to start M0. Nothing BLOCKING. Carried, not gating: R17's ticket
+lifetime is the agent's reading, flagged to the owner and not objected to; the two risks the
+owner carries (consent without a first-visit notice, moves as a fourth event kind).
+
 ## Execution Log
 
 (empty)
 
 ## Next pass
 
-Paste: `/phase-plan pass3 /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
+Paste: `/phase-plan execute /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md` — start at M0.
 
 - Plan path: as above once landed; until then
   `worktrees/usage-measurement/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`.
-- Base: discovery `df94a99`; re-check with `git -C discovery log -1 origin/main`.
+- Base: discovery `df94a99`; croft-pwa `39756b4`, arecipe `efec756`, fun `cf29ad7`,
+  croft-stack `6a6de8d`. Re-check each with `git -C <repo> rev-parse --short origin/main`
+  after a fetch; a moved base means re-reading the files this plan cites in that repo.
 - Branch / worktree: `claude/usage-measurement-roadmap` in `worktrees/usage-measurement/discovery`.
-- Pass file: `~/.claude/coding-agents/skills/phase-plan/pass3.md`.
+  M0 opens `worktrees/usage-measurement/croft-pwa` for the probes that are kept as fixtures.
+- Pass file: `~/.claude/coding-agents/skills/phase-plan/execute.md` (Phase 0 runs under its
+  Discovery Exemption).
 - Commit OK: workspace standing rule — commit on the feature branch, push and open the PR
-  without asking, ask before merging. Covers this plan's doc edits only.
-- Locked decisions: R1–R23. R3, R10–R17 and R23 are owner decisions (O1–O7, O9, O11, O12); O8 fixed the order.
-- Open items: none. All twelve owner questions are answered.
-- Risk targets for Pass 3: (1) the Pass 2 additions are the least reviewed text — R17–R22
-  and the M1/M2/M3 scope lines; (2) each milestone's wiring test must be one that fails
-  against a stub (M2's "no route returns totals", M1's two-tab test); (3) the look-back
-  window, the name cap and the abuse bound are still "set in D6" — confirm each is a
-  discovery output with a success criterion, not a hedge; (4) M1's scope has grown; check it
-  is still one milestone or flag the split to the owner; (5) R17's ticket lifetime (in memory
-  for the look-back window, lost on restart) and whether the acknowledged cross-origin send
-  forces a CORS preflight (D2).
-- Next deliverable: Pass 3 quality gates. Done when the Review Log has a
-  `Pass 3: Quality Gates` entry.
+  without asking, ask before merging. It does not cover the shared host, DNS, or production.
+- Locked decisions: R1–R23. R3, R10–R17 and R23 are owner decisions.
+- Open items: none blocking. D1 needs a host claim and a shell on the box.
+- Risk targets for execution: D2 (does an acknowledged cross-site send need a preflight, and
+  what must the receiver answer); D4 in CI (the SSH lockfile address); D6's numbers.
+- Next deliverable: M0 — D1, D2, D4, D5, D7 answered with evidence and the D6 contract and
+  fixtures written. Then the owner reviews before M1 starts (Phase 0 is a decision point).
+- After M0: one child plan per milestone in its owning repo
+  (`<repo>/plans/YYYY-MM-DD-plan-tally-<slug>.md`), each run through its own three passes.
