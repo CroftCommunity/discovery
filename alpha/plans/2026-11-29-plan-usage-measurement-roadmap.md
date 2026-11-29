@@ -3,7 +3,9 @@
 **Status:** Pass 1 drafted 2026-11-29 (inventory, milestones, gap analysis). Owner decisions
 O1–O10 are answered. Pass 2 (independent review) ran 2026-11-29: findings folded in as R17–R22 and
 in-place corrections; it raised two new owner questions, both answered (R17, R23).
-Pass 3 (quality gates) ran 2026-11-29: ready for execution, starting at M0. No milestone has started.
+Pass 3 (quality gates) ran 2026-11-29. **M0 (discovery) is done, 2026-11-29**: all eight tasks answered,
+the contract drafted; awaiting the owner's review before M1. Two findings changed later milestones
+(see Execution Log).
 
 Serves backlog row **E60** (usage-measurement kit). This is a **parent roadmap**: it fixes
 the design, the order and the gates across four repos. Each milestone is delivered by its own
@@ -408,6 +410,20 @@ phrases still finds them. The exact new wording is the owner's to approve in eac
 | Off-box backup is not active | `croft-stack/docs/RUNBOOK.md` says of `ciss`: "rendered but not activated (R2 set aside)". Read as box-wide; **not observed live** — confirm on the box in M3 | 2026-11-29 |
 | Proof numbers (f1 0.989 → 0.008; 7.6% isolable; rounding threshold 1,600–3,200) | Read `arecipe/RUN-MEASURE-01-SUMMARY.md` §E3, §E8. Synthetic corpus, not field data | 2026-11-29 |
 
+Added by M0 (2026-11-29). Probe scripts, raw results and the contract are in croft-pwa
+`spike/tally-m0/` (branch `claude/tally-m0`):
+| Claim | How verified | Date |
+|---|---|---|
+| **D1.** The box records no visitor address for a proxied request | On the box, read-only, under a host claim: `journalctl -u caddy --since -24h` → 40 lines, all certificate upkeep; 0 lines with an IPv4-shaped value; 0 mentioning `remote_ip`, `remote_addr` or `client_ip`; two marked requests made just before (one 200, one 404) appear nowhere; no `log` directive in `/etc/caddy`. **Not observed live:** what Caddy writes when a proxied service is down — its error log can carry the request, address included. Checked on staging in M3 | 2026-11-29 |
+| **D2.** A cross-site POST with a `text/plain` body is sent with no preflight, and its reply is readable only if the receiver answers `Access-Control-Allow-Origin` | `d2-cross-origin-send.mjs`, Chromium 149, WebKit 26.5, Firefox 151 (Playwright builds): identical in all three. `application/json` costs an extra OPTIONS request. **Without the header the report still arrives and the page cannot read the reply** — so a receiver that omitted it would add reports the client then retries; the ticket (R17) is what stops the double count | 2026-11-29 |
+| **D2.** The page's address travels in `Referer` by default, and can be suppressed | Same probe: `Referer` present on every default request; absent with `referrerPolicy: 'no-referrer'`. No cookies sent in any case | 2026-11-29 |
+| **D4.** `npm ci` in CI fetches the git-pinned package despite the `git+ssh` lockfile address | Draft probe PRs arecipe #113 and fun #98 (closed): arecipe's `preview` job log, "Run npm ci … added 202 packages"; fun's `wasm` and `e2e` jobs passed after their `npm ci` | 2026-11-29 |
+| **D4.** The workspace dependency gate **blocks** the package | fun #98 `security / deps`: `BLOCK licence rung2=production UNKNOWN croft-pwa 0.1.0 … not in the workspace inbound allowlist`. Cause, read in `croft-pwa/.github/scripts/dep_gate.py`: first-party resolution (`is_first_party`) is applied only to `Cargo.lock` entries, and croft-pwa's `package.json` has no `license` field (its `LICENSE` is AGPL-3.0). arecipe #113's same check was already red on main for unrelated advisories | 2026-11-29 |
+| **D5.** Six regions cover every zone | `d5-zone-regions.json`: 418 zones → africa 52, americas 144, asia 82, europe 58, pacific 49, other 33. Engines differ on odd inputs: a `GMT` setting reads back as `+00:00` in Chromium and `UTC` in WebKit; `Asia/Calcutta` as itself in Chromium and `Asia/Kolkata` in WebKit — both land in the same region | 2026-11-29 |
+| **D7.** Navigation timing, first contentful paint and largest contentful paint are readable in all three engines; `first-paint` only in Chromium | `d7-timing-and-signal.mjs` against the built croft-pwa home page. **Playwright's WebKit is not Safari**; older Safari versions lack largest contentful paint, in which case nothing is recorded for it | 2026-11-29 |
+| **D7.** `navigator.globalPrivacyControl` exists in WebKit 26.5 and Firefox 151 and is absent in Chromium 149 | Same probe: property present (value `false`) / absent. Hermetic tests must set it explicitly | 2026-11-29 |
+| **D6.** The contract is written with no number left open | `spike/tally-m0/contract/CONTRACT.md`, `fixtures.json` (36 receiver cases, four tables of client cases), `registry.example.json`. Calendar facts in the fixtures re-derived independently (ISO weeks, day differences). sha256 of `fixtures.json`: `1f894f87a54e1c9c9cedfa49f12ab2918e43c6ce5125f3213293a852b983610e` | 2026-11-29 |
+
 Added by Pass 3:
 | Claim | How verified | Date |
 |---|---|---|
@@ -540,10 +556,10 @@ is incomplete:
 **Goal:** close the unknowns and freeze what a report looks like before two repos build
 against it.
 **Discovery tasks:**
-- [ ] **D1: What does the box record for a proxied request?** Probe: read-only, on the box,
+- [x] **D1: What does the box record for a proxied request?** Probe: read-only, on the box,
   `journalctl -u caddy --since -1h` against a request to an existing tenant; look for a
   remote address. Success: a yes or no with the line quoted. Disposition: throwaway.
-- [ ] **D2: Does a cross-origin `fetch` with a readable response and a `text/plain` body
+- [x] **D2: Does a cross-origin `fetch` with a readable response and a `text/plain` body
   work in Chromium and WebKit, and what does the receiver have to answer (CORS headers,
   preflight or none) for the page to read the acknowledgement?** Probe: a Playwright script against a local listener
   on a second origin. Success: request seen, method and headers recorded per engine.
@@ -556,7 +572,7 @@ against it.
   `tally-vX.Y.Z` there; croft-stack prefixes its artifacts (`croft-admit-v*`,
   `croft-relay-v*`, and `release-admit.yml` triggers on `croft-admit-v*`), so the server is
   `croft-tally-vX.Y.Z`. The two names differ.
-- [ ] **D4: Can arecipe and fun install `github:CroftCommunity/croft-pwa#<sha>` and import a
+- [x] **D4: Can arecipe and fun install `github:CroftCommunity/croft-pwa#<sha>` and import a
   second export in CI?** Half answered in Pass 3: in a scratch project on Node 22.23.2,
   `npm install github:CroftCommunity/croft-pwa#6005f12` ran the package's `prepare`, emitted
   `lib/`, and `import('croft-pwa/pds-walker')` resolved. The lockfile recorded
@@ -565,19 +581,19 @@ against it.
   fun with the dependency added, pushed, and the PR's own CI run read. Success: a green
   `npm ci` in CI, with whatever made it green (an https form of the pin, or a git URL
   rewrite in the workflow) written into the contract. Disposition: throwaway.
-- [ ] **D5: Write the zone-to-region table.** Partly answered in Pass 2: Node 22 lists 418
+- [x] **D5: Write the zone-to-region table.** Partly answered in Pass 2: Node 22 lists 418
   zones under ten first words (Africa 52, America 144, Antarctica 11, Arctic 1, Asia 82,
   Atlantic 10, Australia 11, Europe 58, Indian 11, Pacific 38), and `resolvedOptions()` can
   return a bare `UTC` that the list does not contain. Remaining: the table itself, with an
   `other` bucket, tested against what `resolvedOptions().timeZone` returns in each engine.
   Disposition: keep-as-fixture.
-- [ ] **D7: Which timing entries, and which privacy signal, can a page read in each engine?**
+- [x] **D7: Which timing entries, and which privacy signal, can a page read in each engine?**
   Probe: a Playwright script in Chromium, WebKit and Firefox reading navigation, paint and
   largest-contentful-paint entries and `navigator.globalPrivacyControl` on a built croft-pwa
   page. Success: a table of entry × engine; from it the common tier's list and one set of
   bucket edges (R15), and whether the hermetic tests must inject the privacy signal (R11).
   Disposition: keep-as-fixture.
-- [ ] **D6: Write the contract.** Runs last; it consumes D1, D2, D4, D5 and D7.
+- [x] **D6: Write the contract.** Runs last; it consumes D1, D2, D4, D5 and D7.
   - **Probe:** none — this is authoring. Written by hand from the decisions above, never
     produced by running client or receiver code, so the fixtures are an independent
     statement of what is right.
@@ -607,7 +623,11 @@ app-scoped ledger re-read on every use (R18); `.js` import suffixes and a widene
 `tsconfig.lib.json` so the lib emits; an ISO-week function (only the regex exists); the
 panel as an export that brings its own minimal styles and obeys the 44px tap floor, the axe
 gate and, in fun, the skin rule ("restyles anything, restructures nothing"); the console
-transport forced for PR-preview builds;
+transport forced for PR-preview builds; a `license` field in `package.json` and the
+dependency gate taught that a git pin to this org in a `package-lock.json` is our own code —
+`dep_gate.py` does this for `Cargo.lock` only today, and blocks the package (M0 D4). That is
+enforcement code: it ships with one lockfile it must block and one it must pass, and is
+proved by a real CI run, as increment 1.2;
 registry passed in by the app; `v: 2` payload with `app`; the sent-ledger and
 delta flush; a transport port with two adapters (console, and acknowledged send with ticket and retry per
 R17), console still the default; bounded local history and a clear control; the sharing default flipped to on as a per-app
@@ -676,7 +696,9 @@ static-directory vhost template, a tenant timer template, `tests/render.bats`; a
 `HARDENING-BASELINE.md` entry for an output path Caddy can read, on the existing
 "copy delivered to a known path" pattern, since a `0700` state dir cannot be served;
 `services/tally.toml`, an identity and a port from the registries, the
-hardening profile, the totals database classed `canonical` in the data profile (O10), the
+hardening profile, a staging check of what Caddy writes when the tally unit is stopped (the
+one path M0 D1 could not observe; if it carries an address, the vhost gets a log filter that
+removes it before production), the totals database classed `canonical` in the data profile (O10), the
 `publish` timer and its output directory, the Caddy vhost serving
 that directory (with whatever D1 shows is needed to keep addresses out
 of the journal), the cgroup limits, the runbook section.
@@ -729,7 +751,8 @@ counts and the exact next report. Sending turns on only after M4 is observed on 
 every name arecipe records is declared in its published registry JSON, and the reverse.
 **Validation:** moderate — `npm run test`, plus the built app exercised by hand at 320–390px
 (the mobile-fit and axe gates cover the new page).
-**Depends on:** M1. Parallel with M6.
+**Depends on:** M1, including its dependency-gate change (M0 D4: without it this repo's
+`security / deps` check blocks the install). Parallel with M6.
 
 ### M6: fun (the games)
 
@@ -744,7 +767,7 @@ rewrites the "no telemetry-home" shelf bar (R23).
 panel, and finds that game's opened, started and finished counters at 1; and the same
 declared-equals-recorded unit test as M5, per game.
 **Validation:** moderate — `npm run gate`, plus the panel checked under two skins.
-**Depends on:** M1. Parallel with M5.
+**Depends on:** M1, including its dependency-gate change (M0 D4). Parallel with M5.
 
 ### M7: Reading it
 
@@ -967,28 +990,77 @@ owner carries (consent without a first-visit notice, moves as a fourth event kin
 
 ## Execution Log
 
-(empty)
+### M0: Discovery — done 2026-11-29
+Run in the planning session at the owner's go ("Yes": merge the plan, then start M0). Under
+the Discovery Exemption: no tests written for probe code.
+
+**Answered:** D1, D2, D4, D5, D6, D7 (this run); D3, D8 (during the passes). Evidence is in
+Verified Assumptions § "Added by M0".
+
+**Dispositions honoured:**
+- D1 throwaway: one read-only shell command; host claim filed and removed.
+- D4 throwaway: draft PRs arecipe #113 and fun #98 closed, branches and worktrees removed.
+- D2, D5, D7 keep-as-fixture: scripts and results in croft-pwa `spike/tally-m0/`.
+- D6 promote: `spike/tally-m0/contract/`, flagged as a draft not in force; M1 increment 1.1
+  moves it to its home and puts tests around it.
+
+**What discovery changed in later milestones** (applied above, in place):
+1. **The dependency gate blocks the library** (D4). M1 gains a `license` field and a
+   first-party rule for npm git pins in `dep_gate.py`, with block and pass fixtures, in
+   increment 1.2. M5 and M6 depend on it.
+2. **One failure path on the box is unobserved** (D1). M3 gains a staging check of Caddy's
+   log when the tally unit is down, and a log filter if needed.
+
+**What discovery confirmed without change:** the acknowledged cross-site send works in all
+three engines with one request; the three common timings exist everywhere tested; CI can
+install the pinned package.
+
+**Decided by agent while writing the contract (for override):**
+- One report covers one period; a client with three unconfirmed periods sends three reports.
+  Keeps R7's shape and makes each ticket mean one thing.
+- The client sends at most once every five minutes, plus once per older unconfirmed period.
+  R17 said "on load and on return to view"; without a floor a fast browse would send a
+  report per page and trip the rate limit.
+- Numbers: look-back 35 days; 512 names per app; counts 1–1000; body 65,536 bytes; 30 reports
+  an hour per address; clock slack one day. Reasons are in the contract.
+- A name that fails the grammar refuses the whole report; an undeclared or expired name is
+  dropped and the rest kept.
+- Replies carry a `reason` word; 400/403/410/413 mean "drop and show", 429/5xx/no reply mean
+  "keep and retry".
+- Timing bucket edges 250, 500, 1000, 2000, 4000, 8000 ms; six regions.
+
+**Stated plainly in the contract, and worth the owner's eye:** the rate limit does not protect
+the numbers. One address can add up to 720,000 to one counter in a day. It bounds the
+server's work; inflation is caught by someone reading `show` and removed with `forget`.
+
+**Not established:** real Safari and any iOS device (Playwright's WebKit only); Caddy's
+failure-path logging; whether off-box backup is off for the whole box (still read from the
+runbook).
+
+Which pass should have caught the dependency-gate block? Pass 2's outward-consistency lens:
+it read SUPPLY-CHAIN.md for "a dependency-admission rule" and reported none owed. The rule
+was in the gate's code, not the doc, and only a real CI run showed it.
 
 ## Next pass
 
-Paste: `/phase-plan execute /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md` — start at M0.
+M0 is done. **Owner review comes next** (Phase 0 is a decision point): read the contract at
+croft-pwa `spike/tally-m0/contract/CONTRACT.md` and the "Decided by agent" list in the
+Execution Log. Then:
 
-- Plan path: as above once landed; until then
-  `worktrees/usage-measurement/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`.
-- Base: discovery `df94a99`; croft-pwa `39756b4`, arecipe `efec756`, fun `cf29ad7`,
-  croft-stack `6a6de8d`. Re-check each with `git -C <repo> rev-parse --short origin/main`
-  after a fetch; a moved base means re-reading the files this plan cites in that repo.
-- Branch / worktree: `claude/usage-measurement-roadmap` in `worktrees/usage-measurement/discovery`.
-  M0 opens `worktrees/usage-measurement/croft-pwa` for the probes that are kept as fixtures.
-- Pass file: `~/.claude/coding-agents/skills/phase-plan/execute.md` (Phase 0 runs under its
-  Discovery Exemption).
+Paste: `/phase-plan pass1 tally M1 increment 1.1 in croft-pwa — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
+
+- Plan path: as above (on discovery main).
+- Base: croft-pwa `39756b4` plus the `claude/tally-m0` spike; re-check with
+  `git -C croft-pwa rev-parse --short origin/main`.
+- Worktree: `worktrees/usage-measurement/croft-pwa`. Child plan goes in
+  `croft-pwa/plans/YYYY-MM-DD-plan-tally-contract-and-rename.md`.
 - Commit OK: workspace standing rule — commit on the feature branch, push and open the PR
-  without asking, ask before merging. It does not cover the shared host, DNS, or production.
-- Locked decisions: R1–R23. R3, R10–R17 and R23 are owner decisions.
-- Open items: none blocking. D1 needs a host claim and a shell on the box.
-- Risk targets for execution: D2 (does an acknowledged cross-site send need a preflight, and
-  what must the receiver answer); D4 in CI (the SSH lockfile address); D6's numbers.
-- Next deliverable: M0 — D1, D2, D4, D5, D7 answered with evidence and the D6 contract and
-  fixtures written. Then the owner reviews before M1 starts (Phase 0 is a decision point).
-- After M0: one child plan per milestone in its owning repo
-  (`<repo>/plans/YYYY-MM-DD-plan-tally-<slug>.md`), each run through its own three passes.
+  without asking, ask before merging.
+- Locked decisions: R1–R23, and the contract's numbers unless the owner overrides one.
+- Open items: none blocking.
+- Risk targets: the contract's `too_old` rule against a client whose clock is wrong by
+  weeks; the five-minute send floor on a single-page app such as a game, where "next page
+  load" may be the next visit.
+- Next deliverable: increment 1.1 — the contract and fixtures in their real home, a `v: 2`
+  validator driven by them, and the rename to `src/tally/`. Done when croft-pwa's gate is
+  green and the fixture set's sha256 is recorded for M2 to pin.
