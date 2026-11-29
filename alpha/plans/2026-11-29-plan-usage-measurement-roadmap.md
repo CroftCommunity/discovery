@@ -1,7 +1,7 @@
 # Tally — usage measurement, from a local trial to a collecting service (roadmap)
 
 **Status:** Pass 1 drafted 2026-11-29 (inventory, milestones, gap analysis). Owner decisions
-O1–O7 are answered and O8–O10 are being walked; Pass 2 (independent review) has not run. No milestone has started.
+O1–O8 are answered and O9–O10 are being walked; Pass 2 (independent review) has not run. No milestone has started.
 
 Serves backlog row **E60** (usage-measurement kit). This is a **parent roadmap**: it fixes
 the design, the order and the gates across four repos. Each milestone is delivered by its own
@@ -430,7 +430,8 @@ and with sharing off no request is made.
 YAML list, as a typed module); record calls in the page entries; the panel linked from
 settings; the published registry JSON; timings on the pages the proof named.
 **Done when:** the arecipe gate is green and the deployed app's page shows live local
-counts and the exact next report. Sending turns on when M3 is in production.
+counts and the exact next report. Sending turns on only after M4 is observed on croft-pwa
+(O8).
 **Depends on:** M1. Parallel with M6.
 
 ### M6: fun (the games)
@@ -471,7 +472,7 @@ Walked one per message per the skill; each answer is written here before the nex
 | O5 | ~~Exact counts, nearest-ten rounding, or small-count suppression when shown?~~ | **RESOLVED 2026-11-29 (owner): hide small counts when publishing, as a tunable; default "fewer than 5".** See R13 | resolved → R13 |
 | O6 | ~~The kit's name and the receiver's hostname~~ | **RESOLVED 2026-11-29 (owner): "tally".** Hostname `tally.croft.ing` for now; see R14 | resolved → R14 |
 | O7 | ~~"Performance scaling": page-load timings in buckets, or something else?~~ | **RESOLVED 2026-11-29 (owner): how the app feels — a common set every app gets, plus timings each app declares.** See R15 | resolved → R15 |
-| O8 | Pilot order | croft-pwa, then arecipe and fun together | ADVISORY |
+| O8 | ~~Pilot order~~ | **RESOLVED 2026-11-29 (owner): croft-pwa first, then arecipe and fun together.** The milestone order (M4 before M5/M6 send) already says this; M5 and M6 may ship counting and the panel earlier, and turn sending on only after M4 is observed | resolved → milestone order |
 | O9 | Page-to-page transition counters (`edge`): in or out? | Out of this roadmap; revisit after M7 shows what the totals cannot answer | ADVISORY |
 | O10 | The receiver's totals are not backed up off the box while R2 is set aside. Accept? | Accept: losing them loses history, not anyone's data | PHASE-GATED (M3) |
 
@@ -545,7 +546,7 @@ Paste: `/phase-plan pass2 /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plan
 - Commit OK: workspace standing rule — commit on the feature branch, push and open the PR
   without asking, ask before merging. Covers this plan's doc edits only.
 - Locked decisions: R1–R15. R3 and R10–R15 are owner decisions (O1–O7).
-- Open items: O8–O10 as marked in the table.
+- Open items: O9–O10 as marked in the table.
 - Risk targets for Pass 2: (1) R1's claim that totals-only closes the singling-out residual
   — check small cells in public totals (one device, one day, one rare counter); (2) the
   delta ledger under a lost beacon and under two tabs open at once; (3) whether the
