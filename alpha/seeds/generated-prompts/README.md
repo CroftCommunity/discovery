@@ -66,3 +66,10 @@ and the standing indexes. Status notes whether the prompt has been run.
   are edited after owner approval. **Run** 2026-10-28 → `beta/drystone-spec/proposed-changes-2026-10-implementation-trueup.md`
   (46 proposals; owner walked all 46 on 2026-10-29 and 2026-11-06, decisions in its § Owner decisions, the
   retention thread settled 2026-11-29, T7 still open; the application pass that edits Part 1/2 and the owning repos' TODOs follows).
+- [`async-messaging-plan-independent-review-and-continue-prompt.md`](async-messaging-plan-independent-review-and-continue-prompt.md)
+  — take over the `drystone-apply` feature in a fresh session: an independent review of
+  `alpha/plans/2026-11-29-plan-async-messaging-base-case.md` (DRAFT, #74) and the thinking behind it —
+  gaps and issues, UI/UX and the two apps, a full grounding pass across plans / built / protocol, and
+  whether the testing harness as defined gives the confidence needed — walked with the owner one item
+  at a time; then the gated queue (ACCEPTED flip, T7 wording, the application pass, M0.5 release path,
+  M1 onward). **Not yet run.**
