@@ -6,7 +6,10 @@ in-place corrections; it raised two new owner questions, both answered (R17, R23
 Pass 3 (quality gates) ran 2026-11-29. **M0 (discovery) is done, 2026-11-29**: all eight tasks answered,
 the contract drafted. Two findings changed later milestones (see Execution Log). **The owner
 accepted the contract 2026-11-29. M1 increment 1.1 landed** (croft-pwa #32), which unblocks
-M2. **Increment 1.2 (the client core) is built** (croft-pwa #33, awaiting the owner's merge).
+M2. **Increment 1.2 (the client core) landed** (croft-pwa #33) and is observed on the deployed site.
+The dependency-gate fix landed and is observed live (croft-pwa #34). **M2 (the receiver) is in
+progress** in croft-stack: plan reviewed, contract clarified (croft-pwa #35, 88 cases),
+Phases 0–3 built on a branch.
 
 Serves backlog row **E60** (usage-measurement kit). This is a **parent roadmap**: it fixes
 the design, the order and the gates across four repos. Each milestone is delivered by its own
@@ -1124,30 +1127,71 @@ file is AGPL-3.0: "only" or "or later"?). Needed by "1.2b".
 **Not established:** the HTTP transport in a real browser against a real receiver (M4);
 real Safari and iOS (unchanged).
 
+### After increment 1.2 — 2026-11-29: observed, the gate fix, and M2 under way
+
+**Increment 1.2 observed (croft-pwa #33, merged `6950351`).** On the deployed site, in a real
+browser: the new Metrics page is served; with sharing on, one report is written to the
+console and marked sent; storage holds `tally:croft-pwa:counts`, `tally:croft-pwa:sends` and
+the sharing choice; no request goes to any other host.
+
+**"1.2b" landed and observed (croft-pwa #34, plan
+`croft-pwa/plans/2026-11-29-plan-tally-dep-gate.md`).** The dependency gate reads where a
+package in a `package-lock.json` came from; a production git pin to this org is our own
+code. Owner chose the licence identifier: `AGPL-3.0-or-later`. Live proof: arecipe probe
+#114 (closed unmerged), run 46319377830 — a production pin of croft-pwa not reported, the one
+pre-existing advisory still blocking. M0's D4 block is cleared; M5 and M6 are no longer
+waiting on it. Rule text: CroftC #87.
+
+**M2, the receiver (croft-stack branch `claude/usage-measurement-receiver`, plan
+`croft-stack/plans/2026-11-29-plan-tally-receiver.md`).** Pass 1, a reduced Pass 2 (one
+independent reviewer, fourteen findings folded in) and Pass 3 done. Phases 0–3 built: the
+crate `croft-tally` (binary `tally`), the contract's vocabulary and decision table in Rust
+with all 88 cases passing, and the store (two tables, asserted against the real file).
+Remaining: memory (rate limit, tickets), `serve` with the wire tests, `send`/`show`/`forget`,
+`publish`, the release workflow, mutation testing.
+
+**What the receiver review changed in this plan's own rules:**
+- **No log line per report.** "Test discipline every child plan inherits" asks for "one
+  structured log line per report with app, outcome and reason". A timestamped line is an
+  arrival-time record, which contract § 6 forbids; the counters carry the same facts without
+  time. That bullet is superseded for the receiver. M3's journal check should now expect
+  **nothing** per report, not "a line without an address".
+- **M2's wiring test said "no table other than totals".** The contract, accepted later,
+  keeps counters on disk too. Two tables; the test asserts exactly those.
+- **R8 said "a `tally` crate".** The package is `croft-tally` (binary `tally`): a package
+  named `tally` shares its name with an unrelated public crate, and the scanner matches by
+  name and version. It also has its own version (0.1.0), not the workspace's.
+- **R22's arithmetic needed a bound it did not state**: the address table and the ticket
+  memory are both capped, and a spent rate-limit bucket cannot be evicted and reborn full.
+- **`publish` has a minimum interval (20 hours).** Two publications close together differ
+  by exactly the late reports between them (R12 already said "once a day").
+
+**Contract additions (croft-pwa #35, 88 cases, sha256 `0d3596c5…6d37`):** period shape and
+years 0000–0099; an app known only by its own registry; a ticket is one report under any
+period; the body is UTF-8 JSON text and nothing else; a repeated key takes its last value;
+the size limit to the byte; 503 when a report cannot be stored. Two bugs in the TypeScript
+checker were found by the new cases and fixed.
+
+**Owner decision recorded:** croft-stack's Rust crates declare `AGPL-3.0-or-later`
+(they said `MIT OR Apache-2.0`); corrected on the receiver branch.
+
+**Still the owner's:** the four scanner exceptions in croft-stack
+`relay/source/osv-scanner.toml` expire 2026-11-29; `security / deps` may be red on the
+receiver's PR for that reason alone.
+
 ## Next pass
 
-Increment 1.2 is built and waits on the owner's merge of croft-pwa #33. After it lands, any of
-these can start, each with its own plan; the first two are in different repos and can run
-side by side:
+M2 is mid-execution in this session. To resume it:
+`/phase-plan execute /Users/cpettet/git/chasemp/CroftC/worktrees/usage-measurement/croft-stack/plans/2026-11-29-plan-tally-receiver.md`
+— branch `claude/usage-measurement-receiver`, next phase 4.
 
-Paste for the receiver: `/phase-plan pass1 tally M2 the receiver in croft-stack — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
+After M2's PR: M3 (deploy; needs a host claim, the owner's DNS record, and a first
+`croft-tally-v0.1.0` tag), and in croft-pwa increment 1.3:
+`/phase-plan pass1 tally M1 increment 1.3 in croft-pwa — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
 
-Paste for the client: `/phase-plan pass1 tally M1 increment 1.3 in croft-pwa — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
-
-- Plan path: as above (on discovery main).
-- Base: croft-pwa `origin/main` after #33; re-check with
-  `git -C croft-pwa rev-parse --short origin/main`, and re-take the cases-file hashes.
-- Worktree: `worktrees/usage-measurement/croft-pwa`; add `…/croft-stack` for M2.
-- Commit OK: workspace standing rule — commit on the feature branch, push and open the PR
-  without asking, ask before merging.
-- Locked decisions: R1–R23 and the contract as it stands in croft-pwa
-  `docs/TALLY-CONTRACT.md`.
-- Open items: the licence identifier ("1.2b").
-- Risk targets for M2: every reply, refusals included, carries
-  `Access-Control-Allow-Origin: *`; tickets in memory only and what a restart costs; how
-  croft-stack takes the cases file (a pinned copy with a register row, SHARED-CODE.md); "no
-  route returns totals" enumerates the router. For 1.3: the default flips to on — the
-  existing `croft-measure-consent` key holds explicit choices that must win; the privacy
-  signal is absent in Chromium; the panel must pass the axe and 44px gates in a consumer.
-- Next deliverable (M2): the `tally` crate — `serve`, `show`, `publish`, `send`, `forget` —
-  passing all 65 cases through the built binary over HTTP.
+- Locked decisions: R1–R23 as amended above, and croft-pwa `docs/TALLY-CONTRACT.md` at `bfa64fa`.
+- Branch names start with `claude/usage-measurement` (the worktree directory names the
+  feature; the workspace audit flags anything else).
+- Risk targets for 1.3: the default flips to on — explicit choices already stored under
+  `croft-measure-consent` must win; the privacy signal is absent in Chromium; the panel must
+  pass the axe and 44px gates in a consumer.
