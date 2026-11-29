@@ -157,6 +157,24 @@ reading page (M7) can only compare two apps at the coarser of their grains; and 
 changes its dial leaves totals at both grains side by side, which the page rolls up and
 never rewrites.
 
+**R11. Sending is on by default; the disclosure lives in settings, not in a pop-up.** *(Owner
+decision, 2026-11-29, O3.)* Owner's words: "transparency is the goal. That doesn't necessarily
+mean that we need to burden the user with that transparency from the get go." A first-time
+visitor is not interrupted. The app's settings carry a plainly named "Usage data" entry that
+opens the panel: what is counted, the exact next report, what has been sent, and a one-tap
+off switch that stops sending at once. The browser's Global Privacy Control signal is read as
+"off" (carried over from the option the owner chose; agent's inclusion, listed for override).
+*This reverses the shipped croft-pwa behaviour* (`consent.ts` defaults to off, and
+`docs/TELEMETRY.md` says "Default is off — nothing is shared until the user opts in"); M1
+changes the default and M4 rewrites that doc. *Why not off by default:* at these audience
+sizes opt-in yields too few reports to tell a dead page from an unlucky sample (§E8 puts the
+threshold near 3,200 reporting visits a month). *Risk the owner carries:* European rules
+generally require consent for analytics unless it qualifies as anonymous audience
+measurement; with no first-visit notice that argument rests entirely on the design (totals
+only, no address, no identifier). This plan does not assert that it qualifies.
+Decided by agent: the default is a per-app setting in the library (so one app can ship "off"
+without a fork), because R10 set the precedent and it costs one option.
+
 ### Assumptions
 
 - Traffic is small. At arecipe's modelled "small" profile (641 sessions a month) the proof
@@ -272,7 +290,8 @@ its fixtures are written, and every BLOCKING question below is resolved.
 defects.
 **Scope:** registry passed in by the app; `v: 2` payload with `app`; the sent-ledger and
 delta flush; a transport port with two adapters (console, beacon), console still the
-default; bounded local history and a clear control; the panel renderer exported; the
+default; bounded local history and a clear control; the sharing default flipped to on as a per-app
+setting (R11); the panel renderer exported; the
 `timing` bucket helper and the once-a-day region counter; croft-pwa's own Metrics page
 re-pointed through the export path.
 **Wiring test (milestone level):** an e2e on croft-pwa's Metrics page that records, flushes,
@@ -319,13 +338,14 @@ address. Staging first; production on the owner's go.
 **Goal:** croft-pwa, the reference app, really sends, and its Metrics page shows what was
 sent and when.
 **Scope:** beacon transport enabled by build setting; CSP `connect-src` gains the receiver;
-the consent behaviour per O3; a "last sent" receipt list on the Metrics page; the e2e that
+the consent behaviour per R11 (on by default, off switch in settings, Global Privacy
+Control honoured); a "last sent" receipt list on the Metrics page; the e2e that
 asserted "no request leaves" replaced by one asserting exactly one request, to exactly one
 host, with exactly the previewed body.
 **Done when:** a real visit to the deployed site moves a number in the receiver's totals,
 and with sharing off no request is made.
 **Validation:** broad — hermetic e2e against a local receiver, plus one `:live` run.
-**Depends on:** M1, M3, O3.
+**Depends on:** M1, M3.
 
 ### M5: arecipe
 
@@ -369,7 +389,7 @@ Walked one per message per the skill; each answer is written here before the nex
 |---|---|---|---|
 | O1 | ~~Geography: a hashed IP, or a region counter the client declares?~~ | **RESOLVED 2026-11-29 (owner): the region counter.** The app keeps the first segment of the browser time zone and bumps one `active_day__<region>` counter a day; no IP in any form, no server-side lookup. R3 is now a locked decision | resolved → R3 |
 | O2 | ~~Time grain on the wire: month or day?~~ | **RESOLVED 2026-11-29 (owner): a per-app dial, default day.** See R10 | resolved → R10 |
-| O3 | Is sending off until the user turns it on, or on with a notice and an off switch? | Owner's values call; see the walk | PHASE-GATED (M4) |
+| O3 | ~~Is sending off until the user turns it on, or on with a notice and an off switch?~~ | **RESOLVED 2026-11-29 (owner): on by default, no pop-up; the disclosure and the off switch live in settings.** See R11 | resolved → R11 |
 | O4 | Are the totals public, or readable only by the owner? | Public JSON: nothing in it is about a person, and it needs no login to build | PHASE-GATED (M2) |
 | O5 | Exact counts, nearest-ten rounding, or small-count suppression when shown? | Store exact; show "<5" for small cells. Rounding destroys the dead-feature signal below ~3,200 sessions a month (§E8) | PHASE-GATED (M7) |
 | O6 | The kit's name and the receiver's hostname | "measure", `measure.croft.ing` | PHASE-GATED (M3) |
