@@ -1,7 +1,7 @@
-# Usage measurement: from a local trial to a collecting service (roadmap)
+# Tally — usage measurement, from a local trial to a collecting service (roadmap)
 
 **Status:** Pass 1 drafted 2026-11-29 (inventory, milestones, gap analysis). Owner decisions
-O1–O10 are being walked; Pass 2 (independent review) has not run. No milestone has started.
+O1–O6 are answered and O7–O10 are being walked; Pass 2 (independent review) has not run. No milestone has started.
 
 Serves backlog row **E60** (usage-measurement kit). This is a **parent roadmap**: it fixes
 the design, the order and the gates across four repos. Each milestone is delivered by its own
@@ -110,7 +110,7 @@ clock setting is taken at its word.
 needed. The proof's registry already declares timings this way ("coarse buckets").
 
 **R5. The client code becomes one library in croft-pwa, consumed by pinned commit.** croft-pwa
-exports `croft-pwa/measure`; arecipe and fun install it at a commit. *Why:* SHARED-CODE.md
+exports `croft-pwa/tally`; arecipe and fun install it at a commit. *Why:* SHARED-CODE.md
 rules 1, 2 and 4 — a copy is registered debt, and croft-pwa is already the workspace's
 reference-and-library repo with one export shipped that way. *Rejected:* porting the files
 into each app (the eighth-copy-of-OAuth outcome); promoting the arecipe proof (it is larger,
@@ -127,7 +127,7 @@ what a successful send has already covered, and sends the difference. *Why delta
 "latest total per device":* a latest-total scheme needs the receiver to know which device a
 report came from, which is the identifier R2 forbids.
 
-**R8. The receiver is a Rust service inside croft-stack.** `croft-stack/measure/`, axum plus
+**R8. The receiver is a Rust service inside croft-stack.** `croft-stack/tally/`, axum plus
 SQLite, one manifest in `services/`, deployed by the existing Ansible roles. *Why Rust:*
 croft-stack's language rule puts anything operational and internet-facing in Rust and
 utilities in Python (`alpha/plans/croft-stack/README.md` § Languages); the broker beside it is
@@ -211,6 +211,19 @@ tuning is safe:* it changes only how files are rendered; nothing stored is alter
 next run of `publish` applies a new value to all history. Decided by agent: one number, not a
 choice of blurring methods; rounding can be added as a second mode if a reason appears.
 
+**R14. The name is "tally".** *(Owner decision, 2026-11-29, O6: "let's just go with tally for
+now".)* The library export is `croft-pwa/tally`, the server program and its folder are
+`croft-stack/tally/`, the tenant is `tally`, and the address is `tally.croft.ing`. *Why not
+"telemetry":* croft-stack already uses that word for the cgroup reader that watches the box's
+own services. *Why not "measure":* the owner preferred a product word that says what the
+design does — it only adds up. The owner also floated `use.croft.ing` as the address; the
+hostname is one value in the tenant manifest and the apps' build settings, no DNS record
+exists yet, so it can change any time before M3 without touching code. *What gets renamed:*
+croft-pwa's `src/measure/` and its `croft-measure-*` storage keys, in M1 (the trial has no
+receiver, so no stored data is worth migrating; pre-1.0, no compatibility layer).
+`arecipe/measure-proof/` keeps its name: it is the dated experiment record and is cited by
+filename from landed history.
+
 ### Assumptions
 
 - Traffic is small. At arecipe's modelled "small" profile (641 sessions a month) the proof
@@ -247,7 +260,7 @@ package cleanly in CI; what the box's journal actually records for a proxied req
 - `croft-pwa/docs/TELEMETRY.md` — rewritten from "local trial" to the library and wire
   contract (M1), then the live transport (M4).
 - `croft-pwa/README.md`, `CHANGELOG.md` — new export (M1).
-- `CroftC/.claude/SHARED-CODE.md` — library register gains the `croft-pwa/measure` export
+- `CroftC/.claude/SHARED-CODE.md` — library register gains the `croft-pwa/tally` export
   and its consumers (M1, M5, M6).
 - `CroftC/.claude/DECISIONS.md` — one row for the measurement posture (M1).
 - `CroftC/.claude/ARCHITECTURE.md` — the client → receiver edge (M3).
@@ -322,9 +335,10 @@ its fixtures are written, and every BLOCKING question below is resolved.
 
 ### M1: The client becomes a library (croft-pwa)
 
-**Goal:** `croft-pwa/measure` is an export another app can install, and it fixes the four
+**Goal:** `croft-pwa/tally` is an export another app can install, and it fixes the four
 defects.
-**Scope:** registry passed in by the app; `v: 2` payload with `app`; the sent-ledger and
+**Scope:** `src/measure/` renamed to `src/tally/` with its tests, storage keys and docs (R14);
+registry passed in by the app; `v: 2` payload with `app`; the sent-ledger and
 delta flush; a transport port with two adapters (console, beacon), console still the
 default; bounded local history and a clear control; the sharing default flipped to on as a per-app
 setting (R11); the panel renderer exported; the
@@ -362,7 +376,7 @@ testing has run on the validator.
 ### M3: Deploy the receiver (croft-stack, shared host)
 
 **Goal:** the receiver answers on its hostname on staging, then production.
-**Scope:** `services/<name>.toml`, an identity and a port from the registries, the
+**Scope:** `services/tally.toml`, an identity and a port from the registries, the
 hardening profile, the `publish` timer and its output directory, the Caddy vhost serving
 that directory (with whatever D1 shows is needed to keep addresses out
 of the journal), the cgroup limits, the runbook section.
@@ -371,7 +385,7 @@ appears in `show` on the box and, after the timer fires, in the published file f
 from outside; and a read of the box's journal for that request shows no
 address. Staging first; production on the owner's go.
 **Validation:** external write — dry run (`--check`), one supervised converge, read-back.
-**Depends on:** M2; a claim on the shared host; O6 (name) and O10 (backup).
+**Depends on:** M2; a claim on the shared host; the owner adding the DNS record (R14); O10 (backup).
 
 ### M4: Close the loop on croft-pwa
 
@@ -433,7 +447,7 @@ Walked one per message per the skill; each answer is written here before the nex
 | O3 | ~~Is sending off until the user turns it on, or on with a notice and an off switch?~~ | **RESOLVED 2026-11-29 (owner): on by default, no pop-up; the disclosure and the off switch live in settings.** See R11 | resolved → R11 |
 | O4 | ~~Are the totals public, or readable only by the owner?~~ | **RESOLVED 2026-11-29 (owner): public, but as periodically generated static files, not a live read API.** See R12 | resolved → R12 |
 | O5 | ~~Exact counts, nearest-ten rounding, or small-count suppression when shown?~~ | **RESOLVED 2026-11-29 (owner): hide small counts when publishing, as a tunable; default "fewer than 5".** See R13 | resolved → R13 |
-| O6 | The kit's name and the receiver's hostname | "measure", `measure.croft.ing` | PHASE-GATED (M3) |
+| O6 | ~~The kit's name and the receiver's hostname~~ | **RESOLVED 2026-11-29 (owner): "tally".** Hostname `tally.croft.ing` for now; see R14 | resolved → R14 |
 | O7 | "Performance scaling": page-load timings in buckets, or something else? | Page-load timing buckets (R4); the server's own load is already covered by croft-stack's cgroup reader | BLOCKING (M0 D6) |
 | O8 | Pilot order | croft-pwa, then arecipe and fun together | ADVISORY |
 | O9 | Page-to-page transition counters (`edge`): in or out? | Out of this roadmap; revisit after M7 shows what the totals cannot answer | ADVISORY |
@@ -478,6 +492,21 @@ in-repo Rust services from its own releases; arecipe's CSP needs no change; iden
 ports have free values after 647 and 8401 (to be re-read at M3, since both are registries
 other sessions write to).
 
+### Owner walk, late changes — 2026-11-29
+O1–O6 answered in conversation; each written as it was given (R3, R10–R14). Changes that
+reshaped phases, re-checked against the code:
+- **R12 removed the read route and added three subcommands and a timer.** M2, M3, M4 and M7
+  text updated in place. Adds a new write path on the box (the publish directory), so Pass 2
+  must cover it.
+- **R11 reverses a shipped default** (`croft-pwa/src/measure/consent.ts`, off) and a sentence
+  in `croft-pwa/docs/TELEMETRY.md`; both are in M1/M4 scope and Documentation Impact.
+- **R14 rename.** Reverse search for `tally` as a whole word, same scope as Pass 1:
+  croft-stack 0 files, croft-pwa 0, `.claude` 0; fun 19, discovery 45, forage 11, arecipe 4,
+  CISS 4 — ordinary prose and game-score uses, no package, service, host or export by that
+  name. `tally.croft.ing` and `use.croft.ing`: 0 hits. The Pass 1 entry above still names
+  the terms searched at the time (`croft-pwa/measure`, `measure.croft.ing`) and is left as
+  the record.
+
 ## Execution Log
 
 (empty)
@@ -493,8 +522,8 @@ Paste: `/phase-plan pass2 /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plan
 - Pass file: `~/.claude/coding-agents/skills/phase-plan/pass2.md`.
 - Commit OK: workspace standing rule — commit on the feature branch, push and open the PR
   without asking, ask before merging. Covers this plan's doc edits only.
-- Locked decisions: R1–R9 unless an O-answer reverses one.
-- Open items: O1–O10 as marked in the table.
+- Locked decisions: R1–R14. R3 and R10–R14 are owner decisions (O1–O6).
+- Open items: O7–O10 as marked in the table.
 - Risk targets for Pass 2: (1) R1's claim that totals-only closes the singling-out residual
   — check small cells in public totals (one device, one day, one rare counter); (2) the
   delta ledger under a lost beacon and under two tabs open at once; (3) whether the
