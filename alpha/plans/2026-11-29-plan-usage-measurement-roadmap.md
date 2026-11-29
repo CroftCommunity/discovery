@@ -1,0 +1,428 @@
+# Usage measurement: from a local trial to a collecting service (roadmap)
+
+**Status:** Pass 1 drafted 2026-11-29 (inventory, milestones, gap analysis). Owner decisions
+O1–O10 are being walked; Pass 2 (independent review) has not run. No milestone has started.
+
+Serves backlog row **E60** (usage-measurement kit). This is a **parent roadmap**: it fixes
+the design, the order and the gates across four repos. Each milestone is delivered by its own
+child phase-plan in the repo that owns the code, sized under the three-file rule there.
+
+## Problem Statement
+
+The owner wants to open arecipe or a game on fun and see exactly what usage data the app
+records and sends, and wants a small server that adds those reports up so the questions
+"which pages are popular, which are dead, how fast do they load, roughly where is the
+audience" have answers. The measurement must describe **activity, never a person**: no
+identity, no cross-visit tracking, nothing sent that the user cannot read on their own screen.
+
+Today the work stops half way (inventory below). A client that counts and displays is live in
+croft-pwa, but its "send" step only writes to the browser console, no server exists, and
+neither arecipe nor fun records anything. The design decisions the 2026-07-23 proof left open
+(name, rounding, pilot, the fourth event type) were never taken, so nothing downstream could
+start.
+
+Constraints: static sites on three different origins (`arecipe.app`, `fun.croft.ing`,
+croft-pwa on GitHub Pages) reporting to one shared host; the shared host is governed by
+croft-stack's rules (one manifest per tenant, Ansible only, staging before production,
+production owner-gated); no iOS device is registered, so iOS behaviour cannot be measured.
+
+## Inventory (what exists, 2026-11-29)
+
+Read at: croft-pwa `39756b4`, arecipe `efec756`, fun `cf29ad7`, croft-stack `6a6de8d`,
+discovery `origin/main` `df94a99`.
+
+| Piece | Where | State |
+|---|---|---|
+| Design proof | `arecipe/measure-proof/` (arecipe PR #58, merged 2026-07-23) | An experiment, excluded from arecipe's own gate. 1,815 lines of TS, 48 unit + 4 e2e. Not imported by the arecipe app. |
+| YAML registry + generator | `arecipe/measure-proof/registry/metrics.yaml`, `src/registry/` | Four metric types declared: `page`, `feature`, `timing`, `edge`. Generates typed calls, panel data, fixtures. |
+| Re-linkage attack harness | `arecipe/measure-proof/src/attack/` | Ran against a synthetic corpus. Findings pinned in `findings/e3-attacks.json`. Not ported anywhere. |
+| Flush chunker | `arecipe/measure-proof/src/client/flush.ts` | Splits a bag over 64 KiB. Proof only. |
+| Receiver | `arecipe/measure-proof/src/infra/receiver.ts` | A 50-line in-memory model for a restore drill. Not a server. |
+| Working client | `croft-pwa/src/measure/{registry,store,expiry,consent,measure}.ts` (498 lines, commit `022cc94`) | On main and deployed. Counts into `localStorage`, month bucket. |
+| Metrics page | `croft-pwa/metrics.html`, `src/pages/metrics.ts` | Shows the sharing toggle, each metric's disclosure and expiry, local counts, the last 10 events, and the exact payload. |
+| Wire shape | `croft-pwa/src/measure/store.ts` `serialiseFlush`, `validateWirePayload` | `{ v: 1, period, counts }` and nothing else; validator rejects extras. |
+| Transmission | `croft-pwa/src/measure/measure.ts` `logFlush` | `console.info` only. No `sendBeacon`, no `fetch`. An e2e asserts no request leaves the origin. |
+| Metrics recorded | croft-pwa registry | Nine page views and one feature (theme toggle). `timing` and `edge` are in the type and unused. |
+| Package export | `croft-pwa/package.json` `exports` | Only `./pds-walker`. The measure module is not exported. |
+| arecipe app | `arecipe/src/` | Records nothing. Has `settings.html`. CSP `connect-src` already ends in `https:`. |
+| fun | `fun/src/` | Records nothing. Has a settings sheet. No Content-Security-Policy found in the repo. |
+| Server-side "telemetry" | `croft-stack/telemetry/` | Unrelated: a cgroup resource reader for the box's own services. |
+| Backlog | E60, E61 in `alpha/ROADMAP_TODO.md` | E60 still reads "PR #58 OPEN" (it merged). Owner call recorded there: bounded local history plus a visible clear control. |
+
+**Defects in the working client that a real receiver would expose** (found reading the code
+for this plan, not previously recorded):
+
+1. **Every flush re-sends the whole month.** `logFlush` serialises the cumulative counter bag
+   each time the page hides. A receiver that adds reports together would count the first page
+   view once per later flush. The client needs a ledger of what has been sent.
+2. **A report cannot say which app it came from.** The payload has no app field, and three
+   apps will share one receiver.
+3. **The registry is croft-pwa's own.** `measure.ts` imports `META` directly, so another app
+   cannot supply its own metric list.
+4. **No clear control.** Events are capped at 50; the owner-decided "visible clear control"
+   was not built.
+
+## Reasoning
+
+### The story the design has to make true
+
+Alice opens a recipe on arecipe. Her browser adds one to a counter named `page_recipe` in its
+own storage. On the app's "Usage data" page she can read every counter, what each one means
+in plain words, and the exact text of the next report. When she puts the app away, her
+browser posts that text to the receiver. The receiver adds her numbers to running totals —
+"arecipe, 29 November, `page_recipe`: 412" — and throws the report away. It keeps no row for
+Alice's report, and never writes down her address or the time it arrived. Later the owner
+reads the totals and sees that the meal planner was opened 9 times and the timers page never.
+
+### Decisions this plan makes, and why
+
+**R1. The receiver keeps totals, not reports.** Each accepted report is added into
+`(app, period, name) → count` and dropped. *Why:* the proof's attack run (RUN-MEASURE-01 §E3)
+found that even after every mitigation about 7.6% of stored reports could be singled out by a
+combination of coarse geography and a rare counter. That attack needs stored reports. With
+totals only there is no report to single out, so the residual the proof could not close
+disappears by construction. *Cost:* no per-visit analysis, ever — no "people who opened X
+also opened Y". That is the trade the owner asked for.
+
+**R2. The receiver never writes the sender's address, and the client never sends one.**
+The proof measured this directly: stored source IP re-links one device's reports at f1 0.989;
+dropping it collapses that to 0.008, and nothing else moves it. *Rejected: hashing the IP at
+the client* (the owner's suggestion, O1). Three reasons. A page cannot read its own public
+address without asking a third-party service, which hands that service the address. An IPv4
+address has only 2^32 values, so a hash of one is reversed by trying them all. And a hash
+that is stable is a per-device identifier under another name — the exact thing §E3 shows
+re-links reports. The address is used in memory for rate limiting and is gone when the
+request ends.
+
+**R3. Geography is a counter the user can read, not something derived from the connection.**
+The client reads the browser's time zone, keeps only its first segment (`Europe`, `America`,
+`Asia`, …) and once per day bumps `active_day__europe`. *Why:* it travels in the visible
+report, so the "nothing sent that you cannot see" promise holds; a server-side lookup from
+the IP would be a fact about the user that never appears on their screen. It is a separate
+counter and not a dimension on every other counter, so the totals answer "roughly where is
+the audience" and cannot answer "which pages are popular in Europe" — that cross-tabulation
+is what makes small cells identifying. *Cost:* continent-level only, and a VPN or a wrong
+clock setting is taken at its word.
+
+**R4. Timings are bucket counters.** A page load of 840 ms bumps `time_recipe_load__le_1000`.
+*Why:* the report stays a bag of name → integer, so R1 still applies and no new wire shape is
+needed. The proof's registry already declares timings this way ("coarse buckets").
+
+**R5. The client code becomes one library in croft-pwa, consumed by pinned commit.** croft-pwa
+exports `croft-pwa/measure`; arecipe and fun install it at a commit. *Why:* SHARED-CODE.md
+rules 1, 2 and 4 — a copy is registered debt, and croft-pwa is already the workspace's
+reference-and-library repo with one export shipped that way. *Rejected:* porting the files
+into each app (the eighth-copy-of-OAuth outcome); promoting the arecipe proof (it is larger,
+YAML-plus-codegen, and was written as an experiment).
+
+**R6. Each app owns its registry; the library owns the boundary.** The app passes its metric
+list in; the library provides the store, the serialiser, the validator, expiry, consent, the
+sent-ledger, the transport and the panel renderer. *Why:* what is measured is a product
+decision per app; what may leave the device must be identical everywhere.
+
+**R7. The wire shape becomes `{ v: 2, app, period, counts }`, and counts are deltas.** `app`
+fixes defect 2; deltas fix defect 1. The client keeps, per period, what it has recorded and
+what a successful send has already covered, and sends the difference. *Why deltas and not
+"latest total per device":* a latest-total scheme needs the receiver to know which device a
+report came from, which is the identifier R2 forbids.
+
+**R8. The receiver is a Rust service inside croft-stack.** `croft-stack/measure/`, axum plus
+SQLite, one manifest in `services/`, deployed by the existing Ansible roles. *Why Rust:*
+croft-stack's language rule puts anything operational and internet-facing in Rust and
+utilities in Python (`alpha/plans/croft-stack/README.md` § Languages); the broker beside it is
+already axum 0.7. *Why in croft-stack:* DEPLOYMENT.md rule 1, and the broker and admit
+services already ship from that repo's releases. *Rejected:* Umami or another packaged
+analytics product (stores per-visit rows and a visitor hash — the opposite of R1); a
+serverless function (a second deploy tool on a second platform, against rule 1).
+
+**R9. The receiver only accepts names an app has declared.** Each app publishes its registry
+as a static JSON file at its own origin; that file is also the public disclosure. The
+receiver holds a pinned copy per app and rejects unknown or expired names. *Why:* the
+endpoint is open to the internet, and without a list anyone can make it store arbitrary
+strings. *Accepted limit:* anyone can still inflate a declared counter. No design that
+refuses to identify senders can stop that; rate limits and a per-report ceiling bound it,
+and the totals are read as indicative.
+
+### Assumptions
+
+- Traffic is small. At arecipe's modelled "small" profile (641 sessions a month) the proof
+  found nearest-ten rounding destroys the dead-feature signal (§E8), which drives O5.
+- `sendBeacon` loses reports: about 82% delivery at unload per the E61 fact-check. Deltas
+  that stay in the ledger until a send is queued are the mitigation; totals remain a floor.
+- The legal reading of "consent-exempt audience measurement" (CNIL) is the owner's to take;
+  this plan does not assert compliance.
+
+## Verified Assumptions
+
+| Claim | How verified | Date |
+|---|---|---|
+| croft-pwa's flush is console-only | Read `src/measure/measure.ts` `logFlush` at `39756b4`; `grep -rn 'sendBeacon\|fetch(' src/measure/` → 0 hits | 2026-11-29 |
+| Flush serialises cumulative counts | Read `buildFlush` → `serialiseFlush(store, period)` → `store.countsOnly()`; no sent-state key among the five `localStorage` keys | 2026-11-29 |
+| Only `./pds-walker` is exported | Read `croft-pwa/package.json` `exports` | 2026-11-29 |
+| arecipe app does not import the proof | `grep -rIl 'measure-proof\|/measure/' arecipe/src arecipe/package.json` → 0 hits | 2026-11-29 |
+| fun has no measurement code | `grep -rIil telemetry fun` (excluding build output) → 0 hits | 2026-11-29 |
+| arecipe CSP allows any https connect | `arecipe/scripts/build.mjs:264` `connect-src … https:` | 2026-11-29 |
+| fun ships no CSP | `grep -rli content-security-policy fun` over `.mjs/.html/.ts` → 0 hits. **Sample of file types, not the deployed headers** | 2026-11-29 |
+| croft-pwa CSP is an allowlist that must gain the receiver | `croft-pwa/build.mjs` `cspFor`, `connect-src 'self' …` | 2026-11-29 |
+| Caddy on the box has no access log configured | Read `ansible/roles/caddy/templates/Caddyfile.j2` (no `log`), `grep` of `scripts/render.py` for a `log` directive → 0. **Not observed live**; Caddy error logs can still carry a remote address — M0 D1 | 2026-11-29 |
+| Tenants are one manifest each; ports in use 8100, 8101, 8111, 8301, 8302, 8401 | `grep -hE '^(port\|name) ' croft-stack/services/*.toml` | 2026-11-29 |
+| Identities 640–647 are taken | `ansible/roles/identity/defaults/main.yml` | 2026-11-29 |
+| Off-box backup is not active | `croft-stack/docs/RUNBOOK.md` "rendered but not activated (R2 set aside)" | 2026-11-29 |
+| Proof numbers (f1 0.989 → 0.008; 7.6% isolable; rounding threshold 1,600–3,200) | Read `arecipe/RUN-MEASURE-01-SUMMARY.md` §E3, §E8. Synthetic corpus, not field data | 2026-11-29 |
+
+Unverified and carried to M0: cross-origin `sendBeacon` behaviour with a `text/plain` body
+(no preflight) in Chromium and WebKit; whether arecipe and fun can install a git-pinned
+package cleanly in CI; what the box's journal actually records for a proxied request.
+
+## Documentation Impact
+
+- `croft-pwa/docs/TELEMETRY.md` — rewritten from "local trial" to the library and wire
+  contract (M1), then the live transport (M4).
+- `croft-pwa/README.md`, `CHANGELOG.md` — new export (M1).
+- `CroftC/.claude/SHARED-CODE.md` — library register gains the `croft-pwa/measure` export
+  and its consumers (M1, M5, M6).
+- `CroftC/.claude/DECISIONS.md` — one row for the measurement posture (M1).
+- `CroftC/.claude/ARCHITECTURE.md` — the client → receiver edge (M3).
+- `croft-stack/README.md`, `HARDENING-BASELINE.md` identity table, `docs/RUNBOOK.md`,
+  `docs/ENFORCEMENT-SCENARIOS.md` — new tenant and what it refuses (M2, M3).
+- `arecipe/CLAUDE.md`, `arecipe/measure-proof/README.md` — pointer to the library; the proof
+  stays as the experiment record (M5).
+- `fun/CLAUDE.md` — measurement and the per-game bundle rule (M6).
+- `discovery/alpha/ROADMAP_TODO.md` E60 — pointer to this plan (this PR); status at close-out.
+- Reverse search for stale references is in the Review Log.
+
+## Delivery shape
+
+- **PRs:** this plan is one discovery PR. Each milestone is one or more PRs in its owning
+  repo, each from a worktree under `worktrees/usage-measurement/<repo>`, landed by merge
+  commit after the owner's OK (COORDINATION.md rule 2; saved preference "landing via PR, ask
+  to merge").
+- **Gates:** each repo's declared gate — croft-pwa `npm run test`; arecipe `npm run test`;
+  fun `npm run gate`; croft-stack `make check` plus the Rust gate.
+- **Deploy:** M3 is the only shared-host change. It needs a claim in
+  `.coordination/claims/`, a staging rehearsal, and the owner's go for production
+  (DEPLOYMENT.md rules 3 and 4). DNS for the receiver host is a manual owner step.
+- **Rollback:** client side, the transport is a build-time setting; setting it back to
+  console stops all sending. Server side, stop the unit; the apps' sends fail and the deltas
+  stay in each browser's ledger.
+- **Calendar:** none. M5 and M6 do not need M3 to be in production; they can ship recording
+  and display first.
+
+## Concurrency Map
+
+Milestones M1 and M2 may run in parallel after M0: write-sets are in different repos
+(croft-pwa, croft-stack) and they share only the wire contract fixed in M0. Shared-state
+contract: neither edits the contract fixtures after M0 without the other's plan being
+updated; neither touches the shared host. Re-entry check: the fixture file's sha256 recorded
+in both child plans matches. M5 and M6 may run in parallel after M1 (different repos, no
+shared state). Everything else is sequential: M3 needs M2's binary, M4 needs M1 and M3, M7
+needs data from M4.
+
+## Phases (milestones)
+
+Each milestone below names its goal, owner repo, gate and the evidence that closes it. The
+call chain, wiring test and write-set for each increment are written in that milestone's
+child plan, where the three-file rule applies.
+
+### M0: Discovery and the wire contract
+
+**Goal:** close the unknowns and freeze what a report looks like before two repos build
+against it.
+**Discovery tasks:**
+- [ ] **D1: What does the box record for a proxied request?** Probe: read-only, on the box,
+  `journalctl -u caddy --since -1h` against a request to an existing tenant; look for a
+  remote address. Success: a yes or no with the line quoted. Disposition: throwaway.
+- [ ] **D2: Does a cross-origin `sendBeacon` with a `text/plain` body arrive without a
+  preflight, in Chromium and WebKit?** Probe: a Playwright script against a local listener
+  on a second origin. Success: request seen, method and headers recorded per engine.
+  Disposition: keep-as-fixture (becomes the transport's e2e harness in M4).
+- [ ] **D3: Does fun serve any CSP?** Probe: `curl -sI https://fun.croft.ing/` and a `meta`
+  check on the built page. Success: the header or its absence. Disposition: throwaway.
+- [ ] **D4: Can arecipe and fun install `github:CroftCommunity/croft-pwa#<sha>` and import a
+  second export in CI?** Probe: a scratch branch in each, install, typecheck. Success: a
+  green install with the lockfile's `resolved` line recorded. Disposition: throwaway.
+- [ ] **D5: What first segments do real time zones produce?** Probe: enumerate
+  `Intl.supportedValuesOf('timeZone')`. Success: the closed list of region counters,
+  including where `Etc/UTC` goes. Disposition: keep-as-fixture.
+- [ ] **D6: Write the contract.** The `v: 2` shape, name grammar, limits (names per report,
+  count ceiling, body size), the registry JSON an app publishes, accept and refuse cases as
+  golden fixtures. Disposition: promote (croft-pwa owns the fixtures in M1; croft-stack
+  holds a hash-pinned copy with a drift test in M2).
+**Done when:** D1–D5 are answered in Verified Assumptions with evidence, the contract and
+its fixtures are written, and every BLOCKING question below is resolved.
+
+### M1: The client becomes a library (croft-pwa)
+
+**Goal:** `croft-pwa/measure` is an export another app can install, and it fixes the four
+defects.
+**Scope:** registry passed in by the app; `v: 2` payload with `app`; the sent-ledger and
+delta flush; a transport port with two adapters (console, beacon), console still the
+default; bounded local history and a clear control; the panel renderer exported; the
+`timing` bucket helper and the once-a-day region counter; croft-pwa's own Metrics page
+re-pointed through the export path.
+**Wiring test (milestone level):** an e2e on croft-pwa's Metrics page that records, flushes,
+records again and asserts the second payload carries only the difference — through the
+package export, not a relative import.
+**Done when:** a scratch consumer installs the export at a commit and renders the panel;
+`npm run test` is green; mutation testing has run on the ledger and the validator with each
+survivor classed equivalent or real.
+**Validation:** moderate — gate plus the built site exercised by hand in a browser.
+**Depends on:** M0.
+
+### M2: The receiver (croft-stack)
+
+**Goal:** a binary that accepts a valid report, adds it into totals, and refuses everything
+else.
+**Scope:** `POST /v1/report`; contract validation against the pinned fixtures; per-app
+origin and declared-name checks; totals in SQLite keyed `(app, period, name)`; no report
+rows, no address, no arrival time written; in-memory rate limit; `GET /v1/totals` (shape
+per O4); `/healthz`; structured logs that carry counts and refusal reasons and never an
+address; the refusal matrix registered per ENFORCEMENT.md.
+**Wiring test (milestone level):** start the built binary, post each golden fixture over
+HTTP, read the totals back over HTTP; then open the database file and assert it contains
+no table other than totals and no column that could hold an address or a timestamp.
+**Done when:** every accept and refuse fixture behaves as the contract says through the
+running binary; `cargo test`, clippy and fmt are green on the pinned toolchain; mutation
+testing has run on the validator.
+**Validation:** broad — gate plus a local run driven by the M0 D2 harness.
+**Depends on:** M0. Parallel with M1.
+
+### M3: Deploy the receiver (croft-stack, shared host)
+
+**Goal:** the receiver answers on its hostname on staging, then production.
+**Scope:** `services/<name>.toml`, an identity and a port from the registries, the
+hardening profile, the Caddy vhost (with whatever D1 shows is needed to keep addresses out
+of the journal), the cgroup limits, the runbook section.
+**Done when:** built → merged → deployed → observed: a report posted from outside the box
+appears in `GET /v1/totals`, and a read of the box's journal for that request shows no
+address. Staging first; production on the owner's go.
+**Validation:** external write — dry run (`--check`), one supervised converge, read-back.
+**Depends on:** M2; a claim on the shared host; O6 (name) and O10 (backup).
+
+### M4: Close the loop on croft-pwa
+
+**Goal:** croft-pwa, the reference app, really sends, and its Metrics page shows what was
+sent and when.
+**Scope:** beacon transport enabled by build setting; CSP `connect-src` gains the receiver;
+the consent behaviour per O3; a "last sent" receipt list on the Metrics page; the e2e that
+asserted "no request leaves" replaced by one asserting exactly one request, to exactly one
+host, with exactly the previewed body.
+**Done when:** a real visit to the deployed site moves a number in the receiver's totals,
+and with sharing off no request is made.
+**Validation:** broad — hermetic e2e against a local receiver, plus one `:live` run.
+**Depends on:** M1, M3, O3.
+
+### M5: arecipe
+
+**Goal:** arecipe records its own pages and features and shows them on a "Usage data" page.
+**Scope:** install the library at a commit; arecipe's registry (starting from the proof's
+YAML list, as a typed module); record calls in the page entries; the panel linked from
+settings; the published registry JSON; timings on the pages the proof named.
+**Done when:** the arecipe gate is green and the deployed app's page shows live local
+counts and the exact next report. Sending turns on when M3 is in production.
+**Depends on:** M1. Parallel with M6.
+
+### M6: fun (the games)
+
+**Goal:** each game reports that it was opened, started and finished; the shelf shows the
+same panel.
+**Scope:** as M5, with one registry section per game, honouring fun's rule that a game's
+files belong to that game.
+**Done when:** the fun gate is green and the settings sheet shows the panel with per-game
+counters.
+**Depends on:** M1. Parallel with M5.
+
+### M7: Reading it
+
+**Goal:** the owner can answer the four questions from a page.
+**Scope:** a static page that reads `GET /v1/totals` and shows, per app: pages ranked by
+count; declared metrics with zero (the dead list comes from the registry, not the data);
+timing buckets as a distribution; active days by region. Rounding or suppression per O5.
+**Done when:** the page renders real totals for at least two apps.
+**Depends on:** M4, and M5 or M6 sending.
+
+### M8: Close-out
+
+Outcome summary; E60 status; SHARED-CODE register rows; the `arecipe/measure-proof` pointer;
+worktree removal; Discoveries, each answering "which pass should have caught this?".
+
+## Open Questions
+
+Walked one per message per the skill; each answer is written here before the next.
+
+| # | Question | Recommendation | Tag |
+|---|---|---|---|
+| O1 | Geography: a hashed IP, or a region counter the client declares? | Region counter (R3); no IP in any form | BLOCKING (M0 D6) |
+| O2 | Time grain on the wire: month or day? | Day. Totals-only (R1) removes the stored-report risk that made month the safe choice | BLOCKING (M0 D6) |
+| O3 | Is sending off until the user turns it on, or on with a notice and an off switch? | Owner's values call; see the walk | PHASE-GATED (M4) |
+| O4 | Are the totals public, or readable only by the owner? | Public JSON: nothing in it is about a person, and it needs no login to build | PHASE-GATED (M2) |
+| O5 | Exact counts, nearest-ten rounding, or small-count suppression when shown? | Store exact; show "<5" for small cells. Rounding destroys the dead-feature signal below ~3,200 sessions a month (§E8) | PHASE-GATED (M7) |
+| O6 | The kit's name and the receiver's hostname | "measure", `measure.croft.ing` | PHASE-GATED (M3) |
+| O7 | "Performance scaling": page-load timings in buckets, or something else? | Page-load timing buckets (R4); the server's own load is already covered by croft-stack's cgroup reader | BLOCKING (M0 D6) |
+| O8 | Pilot order | croft-pwa, then arecipe and fun together | ADVISORY |
+| O9 | Page-to-page transition counters (`edge`): in or out? | Out of this roadmap; revisit after M7 shows what the totals cannot answer | ADVISORY |
+| O10 | The receiver's totals are not backed up off the box while R2 is set aside. Accept? | Accept: losing them loses history, not anyone's data | PHASE-GATED (M3) |
+
+Decided by agent (listed for override):
+- Receiver in Rust inside croft-stack (R8), because of the repo's language rule and DEPLOYMENT.md rule 1.
+- Library home is croft-pwa (R5), because SHARED-CODE.md already names it the reference-and-library repo.
+- Typed TS registry per app, no YAML generator, because croft-pwa's trial already showed the typed module removes the drift the generator existed to catch.
+- Contract fixtures owned by croft-pwa, hash-pinned in croft-stack with a drift test, because two hand-kept copies of a contract drift silently.
+- The arecipe proof stays in place as the experiment record; it is not deleted or promoted.
+- This plan lives in `discovery/alpha/plans/` because it spans four repos and serves a discovery backlog row.
+
+## Review Log
+
+### Pass 1: Gap-analysis step — 2026-11-29
+Same session as the draft (not a fresh context). Base: discovery `origin/main` `df94a99`.
+Reverse search terms, across every repo under `CroftC/` and `worktrees/`, excluding build
+output: `telemetry` (croft-pwa 13 files, arecipe 0 app files, fun 0, croft-stack: the
+unrelated cgroup reader), `measure-proof` (arecipe, discovery E60/E61, croft-pwa docs),
+`croft-pwa/measure` (0 — the export name is free), `measure.croft.ing` (0),
+`active_day__` (0), `/v1/report` (0), `sendBeacon` under `croft-pwa/src/measure` (0).
+**Found:**
+- The working client re-sends cumulative counts on every flush; harmless while the sink is
+  the console, a double-count against a summing receiver. Added as defect 1 and R7.
+- No app field on the wire. Added as defect 2 and R7.
+- croft-stack already has a directory and a role named `telemetry` meaning something else.
+  The receiver must not reuse the word; O6 proposes "measure".
+- The proof's unresolved 7.6% singling-out residual assumed stored reports. R1 removes the
+  precondition, which also changes the month-versus-day trade (O2).
+- "No access log configured" is a reading of templates, not of the box. Carried as D1.
+- E60 still says PR #58 is open. Pointer added in this PR; the status text is left for
+  close-out so the row changes once.
+- Neighbours: `worktrees/session-state/croft`, `worktrees/drystone-apply/discovery`,
+  `worktrees/wbsync/arecipe` — none touches measurement. No claim files present. The
+  drystone-apply worktree is in discovery; this PR touches one new plan file and one
+  backlog row there.
+**Concurrency:** M1 ∥ M2 and M5 ∥ M6 declared, with the fixture hash as the re-entry check.
+**Changed:** defects list, R1, R7, R9, D1, D6 and O2 were added or reshaped by this step.
+**Confirmed:** croft-pwa is a package with a working export path; croft-stack ships
+in-repo Rust services from its own releases; arecipe's CSP needs no change; identities and
+ports have free values after 647 and 8401 (to be re-read at M3, since both are registries
+other sessions write to).
+
+## Execution Log
+
+(empty)
+
+## Next pass
+
+Paste: `/phase-plan pass2 /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
+
+- Plan path: as above once landed; until then
+  `worktrees/usage-measurement/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`.
+- Base: discovery `df94a99`; re-check with `git -C discovery log -1 origin/main`.
+- Branch / worktree: `claude/usage-measurement-roadmap` in `worktrees/usage-measurement/discovery`.
+- Pass file: `~/.claude/coding-agents/skills/phase-plan/pass2.md`.
+- Commit OK: workspace standing rule — commit on the feature branch, push and open the PR
+  without asking, ask before merging. Covers this plan's doc edits only.
+- Locked decisions: R1–R9 unless an O-answer reverses one.
+- Open items: O1–O10 as marked in the table.
+- Risk targets for Pass 2: (1) R1's claim that totals-only closes the singling-out residual
+  — check small cells in public totals (one device, one day, one rare counter); (2) the
+  delta ledger under a lost beacon and under two tabs open at once; (3) whether the
+  "user can see everything sent" promise survives the transport's own headers (User-Agent,
+  Origin, Referer); (4) abuse of an open endpoint.
+- Next deliverable: Pass 2 findings folded in. Done when the Review Log has a
+  `Pass 2: Independent review` entry and no BLOCKER stands.
