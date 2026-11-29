@@ -4,8 +4,8 @@
 decisions are in § Owner decisions below and supersede every per-item "Decision" line. Part 1 and
 Part 2 are still untouched: the application pass that edits them, the companions and the owning
 repos' TODOs follows this document and lands separately, each accepted item as a changelog entry
-(house style: "§X, done. <what> (evidence)"). Two threads are held open for discussion before
-their items are applied (retention, T7). Brief:
+(house style: "§X, done. <what> (evidence)"). The retention thread (item 27) was settled on
+2026-11-29; T7 (item 39) is still held open before its items are applied. Brief:
 alpha/seeds/generated-prompts/drystone-implementation-trueup-prompt.md.`
 
 `Source of every claim below: the code, tests, runbooks, session files and experiment results in
@@ -105,7 +105,7 @@ the spec (identity flows from the persona; the public regime past the confidenti
 24. **T-6-10** → (a) §6.8.4 fifth class **session control** (real-time, never durable, loss visible); the "one stream ≠ one lane" note.
 25. **T-6-11** → (a) §6.2.2: the exporter is used for the outer-seal key and the per-epoch queue name.
 26. **T-6-12** → (a) dedup on the outermost sealed bytes MUST precede MLS; croft gap filed.
-27. **T-6-13** → (b) the retention sentence and the CISS gap; **held open for discussion** (*"yes I think this needs more discussion"*): must the meer be able to erase; who ends holding; what the user is told about sealed bytes still held where they cannot reach.
+27. **T-6-13** → (b) reshaped, **settled 2026-11-29** after being held open (*"yes I think this needs more discussion"*). Frame first: the meer is an **optional helper extension** of the protocol, and the text must keep the line between protocol conformance and our reference implementation (*"we have to separate … what's possible to be conformant with the protocol [from] our reference implementation and really keep that dividing line clear"*). Four calls. **(1) Erasure is a MUST of the meer role:** a conforming meer MUST stop *holding* at the declared window, not merely stop serving; a store that cannot reclaim is not a conforming meer. **(2) Two mechanisms, both specified:** owner-declared retention on the `queue` chain kind, signed once at enrolment and enforced by the server with no owner online, is the MUST the meer honours (the Group's governance value, ≥ its liveness window, for a group queue; the recipient's for a personal inbox; never shortened below what was declared); manifest release, a new signed manifest without the entry, is the MAY for early erasure (*"one must honor and one is may"*). **(3) Telling a returning member what they missed is NOT a MUST.** "Nothing disappears silently" was being over-read: it means the hold duration is *declared and readable*, so a client knows to check back within N, not that every aged-out message leaves a trace (*"it's explicit … you can see what the hold duration is for the group or a user … I need to check back in every N"*; *"a provider [may] say groups have a week to claim their stuff … private messages are this other duration … that's not silently failing in terms of the protocol, we're defining the behavior"*). Watermark count-and-range (A), digests in the clear (B), recipient-sealed digests (C) and nothing (D) are **declared service levels**; the spec defines how each behaves and how a server declares it, and which one applies depends on why the helper is used (*"A, B, or C could be valid … dependent on the level of service the provider has declared"*). **(4) Presence on dial-home is binary:** there or not there. No "no longer served" versus "gone from this meer" strings, because a meer cannot honestly state historical status (*"you can't reliably declare what the historical status was. Was it ever served? … much better to say just is there something or is there nothing"*). All four are to be fully baked into the CISS reference implementation (*"fully bake this in the CISS server reference implementation"*).
 28. **T-6-14** → (a) with A.9 tags on every claim: the two-target shape `Measured` (spike, loopback); "meer = CISS custodian-queue mode" `Design`; profile Deployment row corrected.
 29. **T-6-15** → reshaped into a requirement/realization split (*"the history range consolidation helper is more or less the same ends through different realization here so maybe both modes have their place"*): §6.8.5 states the requirement, then names the G-hist mirror group (`Design`/`Synthesis`), the PDS-repo store (`Modeled`) and the CISS consumer (`Design`) as realizations served through §6.8.1; the profile declares which.
 30. **T-7-1** → (b) fold §7.6.11 into §7.6.2 with per-experiment grades and **delete §7.6.11**; fix the map and cross-references.
@@ -130,10 +130,12 @@ the spec (identity flows from the persona; the public regime past the confidenti
 
 **Open threads, to take up before the application pass touches their items.**
 
-- *Retention (item 27).* Must the meer be able to erase; who ends holding (sender, recipient, Group policy, operator); what the user is told about sealed bytes still held on a store they cannot reach.
+- *Retention (item 27).* **Settled 2026-11-29**; the four calls are in item 27 above. The §6.6.2 text the application pass writes is the T-6-13 diff as reshaped below.
 - *T7 wall-clock (item 39).* Draft for discussion: "Not require a wall-clock shared or compared between nodes for any decision that bears on Group standing, ordering, or the validity of a fact (Part 1 §2.0.1). A node MAY use its own clock as a private input to the mechanics of exchange (leases, timeouts, freshness windows, retry); such uses MUST be few, declared on the profile, and able to affect only whether and when a node is heard, never the authority or validity of what it says. The fabric plane MAY compare clocks across helpers for reachability leases (§6.5.2), never for a Group act."
 
-**New work the walk created, by home.** Discovery: the plan "identity flows from the persona" (item 42); the §6.9.3 published-record subsection and the §11.9.1 rewrite (application pass); harness backlog rows for the re-earn (22), the closure (35) and the stall's liveness (44). Croft: `DeviceId` rename (10); dag-cbor migration at the freeze (11); persona root and signed client credentials (12, 13); swarm-empty surfacing check (21); dedup before MLS (26); fork projection check (33); conflicted-subgraph closure (35); the protected archive, high priority (42); plus the §5 rows unchanged. Croft-stack: the §8 row withdrawn; the T7 row held. CISS: retention and erasure, pending item 27. Connect and CroftC: adopt "published record" (38).
+**Direction, 2026-11-29.** Closing the retention thread, the owner placed this whole document relative to the kernel: the meer, its retention and the other helpers are *"a type of queuing helper"*, two or three layers out from the core, and the next spec-and-build work returns to that core. Verbatim intent: *"get back to … non-centralized authority from a messaging perspective first and then work up to … real time exchanges"*; *"think back to the base case, two clients in a room … local Wi-Fi or even one phone acting as a hotspot … the app has to have the ability to store and forward locally itself and have rules there, regardless of a [CISS] server … try and retry"*; *"two clients and a client in a client group. What is the centerless, local-authority core functionality here? Let's spec that out and build that"*; *"built on top of a relational graph between clients and personas"*; *"credibility is derived from a human and it doesn't rely on any kind of … big tech broker, either to work in the base case or to judge provenance"*. This document and its application pass stand as the record of *"the first two, three layers we want to build on after it"*; they do not reorder that priority.
+
+**New work the walk created, by home.** Discovery: the plan "identity flows from the persona" (item 42); the §6.9.3 published-record subsection and the §11.9.1 rewrite (application pass); harness backlog rows for the re-earn (22), the closure (35) and the stall's liveness (44). Croft: `DeviceId` rename (10); dag-cbor migration at the freeze (11); persona root and signed client credentials (12, 13); swarm-empty surfacing check (21); dedup before MLS (26); fork projection check (33); conflicted-subgraph closure (35); the protected archive, high priority (42); plus the §5 rows unchanged. Croft-stack: the §8 row withdrawn; the T7 row held. CISS: owner-declared retention on the `queue` kind (MUST), manifest release (MAY), binary presence on dial-home, and the declared service level for missed mail (A–D), all per item 27. Connect and CroftC: adopt "published record" (38).
 
 ## How to read this
 
@@ -799,10 +801,17 @@ for the second only.
   recipient's undelivered bytes only until they drain on dial-home"*; profile line 85: "retention
   ≥ the liveness window".
 - **Class:** clarity.
-- **Diff:** "Retention is **≥ the liveness window** (§11.6) and delivery-acknowledged within it;
-  a sweep ends *serving*, not necessarily *holding* — a store without erasure keeps the sealed
-  bytes past the window, which is a forward-secrecy fact (§8.1), not a breach." **Evidence:** S5,
-  S15; `meer-queue/TEST-LOG.md:478-558`. **Decision:** ready.
+- **Diff (as reshaped by owner decision 27, 2026-11-29):** "The meer is an optional helper; the
+  protocol needs no store outside the clients. A conforming meer MUST erase a queue's contents at
+  the window its owner declared at enrolment — for a group queue the Group's governance value,
+  ≥ its liveness window (§11.6); for a personal inbox the recipient's — and MAY erase earlier
+  when the owner's manifest releases an entry. Holding sealed bytes past the window is no
+  forward-secrecy cost (§8.1); it is a storage, harvest-later and metadata cost, which is why
+  erasure is a MUST of the role. On dial-home the meer answers with what it holds and states no
+  history: a message is there or it is not. Whether a returning member is told what aged out is
+  a declared service level of the meer (count and range, digests, recipient-sealed digests, or
+  nothing); the hold duration itself MUST be readable by the client." **Evidence:** S5, S15;
+  `meer-queue/TEST-LOG.md:478-558, 950-970`. **Decision:** settled (item 27).
 
 #### T-6-14 — §6.6.2 / §10: the meer the workspace decided on
 
@@ -1229,7 +1238,7 @@ clause's scope is itself a needs-call (T-8-1, T-10-1), the row waits on the call
 | croft | §7.3.2 fork, not verdict | `CONTESTED` held; fork posture "product-defaulted, defaults unchecked" | check whether the fork is projected as two followable lineages, with local follow policy (owner decision 33) |
 | croft | §7.3.9 / A12 **high priority** | `KeyCustody` seam "named but not designed"; BIP39 round-trip unwired | a protected archive: export, store away, reimport — root + signed identity mappings (owner decision 42) |
 | croft-stack | profile "Mode 1 (relay + meer)" | no meer service in the converge | T-C-1 |
-| CISS | §6.6.2 D-meer realization (as decided: the custodian-queue mode) | custodial write refused 403 (S12); no object DELETE or retention (S5, E95); no queue kind; no `GroupInfo` channel (E105); history-convergence consumer not started | the DRAFT plan (`docs/plans/2026-08-24-1-plan-meer-custodian-queue.md`) |
+| CISS | §6.6.2 D-meer realization (as decided: the custodian-queue mode) | custodial write refused 403 (S12); no object DELETE or retention (S5, E95; erasure at the declared window is a MUST of the role, owner decision 27); no queue kind; no `GroupInfo` channel (E105); history-convergence consumer not started | the DRAFT plan (`docs/plans/2026-08-24-1-plan-meer-custodian-queue.md`) |
 | connect | the interop surface (T-9-1) | lexicons unpublished: no `_lexicon.croft.ing` TXT, no `com.atproto.lexicon.schema` records | E161 |
 | discovery | EVIDENCE-MAP rows; RESULTS.md sentence; the round-1–3 crates | ten files with no map row; "no production fold" true only of the origin repo; the mls-rs crates behind four `Verified` tags are not retained | T-E-1, T-6-8 |
 | discovery | ROADMAP E113 status drift | `ROADMAP_TODO.md:244` says "RESOLVED 2026-08-20"; the ACCEPTED plan closes it differently (D3(c)); `croft/TODO.md` still lists a WorkManager design the plan rejects | a one-line reconciliation |
@@ -1257,7 +1266,7 @@ Read dial by dial against DEPLOYED.md, the relay config and the lockfiles.
 | Refusal verbosity | loud (provisional) | fabric: loud and enumerated; Group: unbuilt | split into two rows (T-8-2) |
 | **Deployment mode** | **Mode 1 (relay + meer; relay.croft.ing)** | relay live; **no meer** deployed or implemented | **mismatch** → "Mode 1: relay live; meer designed, not deployed" |
 | Liveness window / hot-N | dynamic, ~1500 | no liveness, hot-N or dormancy code | not implemented — say so |
-| Retention | ≥ window | nothing in core; CISS compaction is the only lever | not implemented |
+| Retention | ≥ window | nothing in core; CISS compaction is the only lever | not implemented → declared per queue at enrolment, MUST erase at the window (owner decision 27) |
 | PCS posture | strict <250 / 24 h | no PCS cadence code | not implemented |
 | Signature | Ed25519 | ciphersuite `…_Ed25519`; admit key PKCS#8 ed25519; two `ed25519-dalek` majors co-resident in croft's lock | match (note the two majors) |
 | **Hash** | **BLAKE3 committed; "running on the SHA-256-proven §4"** | **BLAKE3 throughout** `social-tree-core`; vectors not re-run; CISS's address of record is SHA-256 | wording false → T-4-1 |
