@@ -1,7 +1,7 @@
 # Tally — usage measurement, from a local trial to a collecting service (roadmap)
 
 **Status:** Pass 1 drafted 2026-11-29 (inventory, milestones, gap analysis). Owner decisions
-O1–O6 are answered and O7–O10 are being walked; Pass 2 (independent review) has not run. No milestone has started.
+O1–O7 are answered and O8–O10 are being walked; Pass 2 (independent review) has not run. No milestone has started.
 
 Serves backlog row **E60** (usage-measurement kit). This is a **parent roadmap**: it fixes
 the design, the order and the gates across four repos. Each milestone is delivered by its own
@@ -224,6 +224,23 @@ receiver, so no stored data is worth migrating; pre-1.0, no compatibility layer)
 `arecipe/measure-proof/` keeps its name: it is the dated experiment record and is cited by
 filename from landed history.
 
+**R15. Timings come in two tiers: a common set from the library, and actions each app
+declares.** *(Owner decision, 2026-11-29, O7.)* Owner's words: "how does the performance
+feel, like time to first paint … some things that apply to basically every site project we
+build and some that are specific to each, especially for something like games or the calling
+reference page." Both tiers are bucket counters under R4.
+- **Common tier** — the library records these for any app that turns timings on, with the
+  same names and the same bucket edges everywhere, so two apps can be compared: page load
+  and first paint at minimum. Which browser timing entries are available in each engine is
+  not verified; M0 D7 settles the list.
+- **App tier** — an app declares a named action in its registry ("search returned", "game
+  ready to play", "call connected") and calls start and stop around it. The library does the
+  bucketing; the app never invents bucket edges.
+*Why one fixed set of bucket edges in the contract:* totals from different apps, or from one
+app before and after a change, are only comparable if the ranges are the same; an edge that
+moves makes history unreadable. The server's own load is a different question and stays
+with croft-stack's existing cgroup reader.
+
 ### Assumptions
 
 - Traffic is small. At arecipe's modelled "small" profile (641 sessions a month) the proof
@@ -325,12 +342,16 @@ against it.
 - [ ] **D5: What first segments do real time zones produce?** Probe: enumerate
   `Intl.supportedValuesOf('timeZone')`. Success: the closed list of region counters,
   including where `Etc/UTC` goes. Disposition: keep-as-fixture.
+- [ ] **D7: Which timing entries can a page read in each engine?** Probe: a Playwright script
+  in Chromium, WebKit and Firefox reading navigation, paint and largest-contentful-paint
+  entries on a built croft-pwa page. Success: a table of entry × engine, and from it the
+  common tier's list and one set of bucket edges (R15). Disposition: keep-as-fixture.
 - [ ] **D6: Write the contract.** The `v: 2` shape, the three period grains and the
   refuse-if-finer rule (R10), name grammar, limits (names per report,
   count ceiling, body size), the registry JSON an app publishes, accept and refuse cases as
   golden fixtures. Disposition: promote (croft-pwa owns the fixtures in M1; croft-stack
   holds a hash-pinned copy with a drift test in M2).
-**Done when:** D1–D5 are answered in Verified Assumptions with evidence, the contract and
+**Done when:** D1–D5 and D7 are answered in Verified Assumptions with evidence, the contract and
 its fixtures are written, and every BLOCKING question below is resolved.
 
 ### M1: The client becomes a library (croft-pwa)
@@ -342,7 +363,8 @@ registry passed in by the app; `v: 2` payload with `app`; the sent-ledger and
 delta flush; a transport port with two adapters (console, beacon), console still the
 default; bounded local history and a clear control; the sharing default flipped to on as a per-app
 setting (R11); the panel renderer exported; the
-`timing` bucket helper and the once-a-day region counter; croft-pwa's own Metrics page
+common timing tier and the start/stop helper for app-declared timings (R15), and the
+once-a-day region counter; croft-pwa's own Metrics page
 re-pointed through the export path.
 **Wiring test (milestone level):** an e2e on croft-pwa's Metrics page that records, flushes,
 records again and asserts the second payload carries only the difference — through the
@@ -448,7 +470,7 @@ Walked one per message per the skill; each answer is written here before the nex
 | O4 | ~~Are the totals public, or readable only by the owner?~~ | **RESOLVED 2026-11-29 (owner): public, but as periodically generated static files, not a live read API.** See R12 | resolved → R12 |
 | O5 | ~~Exact counts, nearest-ten rounding, or small-count suppression when shown?~~ | **RESOLVED 2026-11-29 (owner): hide small counts when publishing, as a tunable; default "fewer than 5".** See R13 | resolved → R13 |
 | O6 | ~~The kit's name and the receiver's hostname~~ | **RESOLVED 2026-11-29 (owner): "tally".** Hostname `tally.croft.ing` for now; see R14 | resolved → R14 |
-| O7 | "Performance scaling": page-load timings in buckets, or something else? | Page-load timing buckets (R4); the server's own load is already covered by croft-stack's cgroup reader | BLOCKING (M0 D6) |
+| O7 | ~~"Performance scaling": page-load timings in buckets, or something else?~~ | **RESOLVED 2026-11-29 (owner): how the app feels — a common set every app gets, plus timings each app declares.** See R15 | resolved → R15 |
 | O8 | Pilot order | croft-pwa, then arecipe and fun together | ADVISORY |
 | O9 | Page-to-page transition counters (`edge`): in or out? | Out of this roadmap; revisit after M7 shows what the totals cannot answer | ADVISORY |
 | O10 | The receiver's totals are not backed up off the box while R2 is set aside. Accept? | Accept: losing them loses history, not anyone's data | PHASE-GATED (M3) |
@@ -522,8 +544,8 @@ Paste: `/phase-plan pass2 /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plan
 - Pass file: `~/.claude/coding-agents/skills/phase-plan/pass2.md`.
 - Commit OK: workspace standing rule — commit on the feature branch, push and open the PR
   without asking, ask before merging. Covers this plan's doc edits only.
-- Locked decisions: R1–R14. R3 and R10–R14 are owner decisions (O1–O6).
-- Open items: O7–O10 as marked in the table.
+- Locked decisions: R1–R15. R3 and R10–R15 are owner decisions (O1–O7).
+- Open items: O8–O10 as marked in the table.
 - Risk targets for Pass 2: (1) R1's claim that totals-only closes the singling-out residual
   — check small cells in public totals (one device, one day, one rare counter); (2) the
   delta ledger under a lost beacon and under two tabs open at once; (3) whether the
