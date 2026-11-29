@@ -200,6 +200,17 @@ closed, because a day's total that is still growing invites reading a partial nu
 final, and the owner's live view is `show`. A fourth subcommand, `send`, posts a report from
 the terminal, because the deploy read-back and the refusal matrix need a non-browser sender.
 
+**R13. Stored exact, published with a tunable small-count floor (default 5).** *(Owner
+decision, 2026-11-29, O5.)* The database and `show` always hold exact counts. `publish` takes
+a floor: a count from 1 up to floor − 1 is written as "fewer than <floor>"; zero is always
+written as zero, so "dead" and "barely used" stay distinguishable. The floor is a setting of
+the publisher with a per-app override; a floor of 1 publishes exact numbers. *Why a floor and
+not nearest-ten rounding:* §E8 measured that rounding makes a lightly used feature
+indistinguishable from an unused one below roughly 3,200 reporting visits a month. *Why
+tuning is safe:* it changes only how files are rendered; nothing stored is altered, so the
+next run of `publish` applies a new value to all history. Decided by agent: one number, not a
+choice of blurring methods; rounding can be added as a second mode if a reason appears.
+
 ### Assumptions
 
 - Traffic is small. At arecipe's modelled "small" profile (641 sessions a month) the proof
@@ -336,7 +347,7 @@ else.
 origin and declared-name checks; totals in SQLite keyed `(app, period, name)`; no report
 rows, no address, no arrival time written; in-memory rate limit; `/healthz`; no read route
 (R12); the `show`, `publish` (static JSON only at this milestone) and `send` subcommands
-over one query layer; structured logs that carry counts and refusal reasons and never an
+over one query layer; the small-count floor applied by `publish` and never by `show` (R13); structured logs that carry counts and refusal reasons and never an
 address; the refusal matrix registered per ENFORCEMENT.md.
 **Wiring test (milestone level):** start the built binary, post each golden fixture over
 HTTP with `send`, read the totals back with `show` and from the file `publish` writes, and
@@ -401,7 +412,7 @@ counters.
 **Goal:** the owner can answer the four questions from a page.
 **Scope:** `publish` gains an HTML renderer beside its JSON one (R12), showing per app: pages ranked by
 count; declared metrics with zero (the dead list comes from the registry, not the data);
-timing buckets as a distribution; active days by region. Rounding or suppression per O5.
+timing buckets as a distribution; active days by region. Small counts per R13.
 **Done when:** the published page shows real totals for at least two apps, and `show` prints
 the same numbers.
 **Depends on:** M4, and M5 or M6 sending.
@@ -421,7 +432,7 @@ Walked one per message per the skill; each answer is written here before the nex
 | O2 | ~~Time grain on the wire: month or day?~~ | **RESOLVED 2026-11-29 (owner): a per-app dial, default day.** See R10 | resolved → R10 |
 | O3 | ~~Is sending off until the user turns it on, or on with a notice and an off switch?~~ | **RESOLVED 2026-11-29 (owner): on by default, no pop-up; the disclosure and the off switch live in settings.** See R11 | resolved → R11 |
 | O4 | ~~Are the totals public, or readable only by the owner?~~ | **RESOLVED 2026-11-29 (owner): public, but as periodically generated static files, not a live read API.** See R12 | resolved → R12 |
-| O5 | Exact counts, nearest-ten rounding, or small-count suppression when shown? | Store exact; show "<5" for small cells. Rounding destroys the dead-feature signal below ~3,200 sessions a month (§E8) | PHASE-GATED (M7) |
+| O5 | ~~Exact counts, nearest-ten rounding, or small-count suppression when shown?~~ | **RESOLVED 2026-11-29 (owner): hide small counts when publishing, as a tunable; default "fewer than 5".** See R13 | resolved → R13 |
 | O6 | The kit's name and the receiver's hostname | "measure", `measure.croft.ing` | PHASE-GATED (M3) |
 | O7 | "Performance scaling": page-load timings in buckets, or something else? | Page-load timing buckets (R4); the server's own load is already covered by croft-stack's cgroup reader | BLOCKING (M0 D6) |
 | O8 | Pilot order | croft-pwa, then arecipe and fun together | ADVISORY |
