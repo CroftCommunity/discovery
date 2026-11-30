@@ -1179,13 +1179,36 @@ checker were found by the new cases and fixed.
 `relay/source/osv-scanner.toml` expire 2026-11-29; `security / deps` may be red on the
 receiver's PR for that reason alone.
 
+### M2: the receiver — built 2026-11-30 (croft-stack #49, not yet merged)
+
+Child plan, with its own review and execution log:
+croft-stack `plans/2026-11-29-plan-tally-receiver.md`. Summary only here.
+
+- **Built:** `tally` (crate `croft-tally` 0.1.0): `serve`, `show`, `publish`, `send`,
+  `forget`. Totals and outcome counters in one SQLite file; rate limit and ticket memory in
+  memory, bounded; no log line per request.
+- **The milestone's checks:** all 88 contract cases through the built binary; an empty and
+  a loaded server answer 336 requests identically; nothing identifying in the output or the
+  database bytes; "post with `send`, read with `show`" holds; `show` and `publish` agree on
+  every count at or above the floor; croft-pwa's real sender met the real receiver on
+  localhost.
+- **Mutation testing:** 359 mutants; 25 survived the first run — 21 real gaps closed with
+  tests, 1 redundant branch removed, 3 equivalent.
+- **Changed from this roadmap:** `publish` refuses a `--today` later than the real day;
+  `send` has `--origin`; `forget` exits 1 when nothing matched. The intermittent failure
+  logged above against the wire sweep was the test's HTTP library on macOS, not the
+  receiver; the test client is now a plain socket.
+- **Not proven, carried to M3:** the release workflow's first run (musl build); what the
+  web server in front sends as `X-Forwarded-For`; `send` from the Linux host.
+- **Also landed:** CroftC #87 (supply-chain rule paragraph) and discovery #79 (this log's
+  previous entry). CroftC #89 (decision row, prior-art entry, copy register) is open and
+  waits on croft-stack #49.
+
 ## Next pass
 
-M2 is mid-execution in this session. To resume it:
-`/phase-plan execute /Users/cpettet/git/chasemp/CroftC/worktrees/usage-measurement/croft-stack/plans/2026-11-29-plan-tally-receiver.md`
-— branch `claude/usage-measurement-receiver`, next phase 4.
+M2 is built and waits on the owner's merge of croft-stack #49 (then CroftC #89).
 
-After M2's PR: M3 (deploy; needs a host claim, the owner's DNS record, and a first
+After that: M3 (deploy; needs a host claim, the owner's DNS record, and a first
 `croft-tally-v0.1.0` tag), and in croft-pwa increment 1.3:
 `/phase-plan pass1 tally M1 increment 1.3 in croft-pwa — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
 
