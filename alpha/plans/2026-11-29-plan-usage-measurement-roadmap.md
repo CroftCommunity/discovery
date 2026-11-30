@@ -1179,7 +1179,7 @@ checker were found by the new cases and fixed.
 `relay/source/osv-scanner.toml` expire 2026-11-29; `security / deps` may be red on the
 receiver's PR for that reason alone.
 
-### M2: the receiver — built 2026-11-30 (croft-stack #49, not yet merged)
+### M2: the receiver — built 2026-11-30 (croft-stack #49, merged `f546f65`)
 
 Child plan, with its own review and execution log:
 croft-stack `plans/2026-11-29-plan-tally-receiver.md`. Summary only here.
@@ -1204,12 +1204,37 @@ croft-stack `plans/2026-11-29-plan-tally-receiver.md`. Summary only here.
   previous entry). CroftC #89 (decision row, prior-art entry, copy register) is open and
   waits on croft-stack #49.
 
+### After M2 — 2026-11-30: merged, and a local loop to test with
+
+**Merged on the owner's word ("merge at will"):** croft-stack #49 (`f546f65`), CroftC #89,
+discovery #80. Merging in this feature no longer waits on an ask; deploys still do.
+
+**A slice of M4 pulled forward (croft-pwa #36)** so the loop can be tried before M3: the
+`TALLY_ENDPOINT` build setting chooses the HTTP transport, adds the receiver's one origin to
+`connect-src`, and the Metrics page's send button names the host. Unset, the build is
+unchanged. `node tools/tally-local.mjs <tally binary>` runs the real receiver and the pointed
+site on one machine.
+
+**Observed by hand (Chromium, real receiver, localhost):** three page counts arrived and
+`show` listed them; counts made while sharing was off were not sent; a report cut off by
+leaving the page was retried with its ticket and added once (the receiver answered
+`repeat`). This is the first run of the HTTP transport in a browser against the real
+receiver, which increment 1.2 listed as not established.
+
+**Still M4's:** no gated test builds with the setting on; the consent default, the receipt
+list, and replacing the "no request leaves" test.
+
+**Correction to this log:** `security / deps` on croft-stack reports 31 blocking advisories
+in crates already in the lockfiles, not only the four expired exceptions. One touches the
+receiver: `RUSTSEC-2026-0459` in the bundled SQLite. M3 gains a deploy condition from it:
+the state directory is writable by the service identity only. Detail in the child plan.
+
 ## Next pass
 
-M2 is built and waits on the owner's merge of croft-stack #49 (then CroftC #89).
+M2 is merged. A local loop exists (croft-pwa #36).
 
-After that: M3 (deploy; needs a host claim, the owner's DNS record, and a first
-`croft-tally-v0.1.0` tag), and in croft-pwa increment 1.3:
+Next: M3 (deploy; needs a host claim, a registered port and identity, the owner's DNS
+record, and a first `croft-tally-v0.1.0` tag), and in croft-pwa increment 1.3:
 `/phase-plan pass1 tally M1 increment 1.3 in croft-pwa — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
 
 - Locked decisions: R1–R23 as amended above, and croft-pwa `docs/TALLY-CONTRACT.md` at `bfa64fa`.
