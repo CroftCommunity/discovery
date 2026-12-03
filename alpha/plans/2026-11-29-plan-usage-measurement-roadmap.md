@@ -1229,13 +1229,49 @@ in crates already in the lockfiles, not only the four expired exceptions. One to
 receiver: `RUSTSEC-2026-0459` in the bundled SQLite. M3 gains a deploy condition from it:
 the state directory is writable by the service identity only. Detail in the child plan.
 
+### M3 (first half) and the live loop — 2026-12-03
+
+Owner decisions, 2026-12-03: the name `tally.croft.ing`, identity `tally` (648), state
+`/var/lib/tally`, loopback port 8402, and **no staging pass** ("we'll just do it live, no
+users yet"). Child plan: croft-stack `plans/2026-12-03-plan-tally-deploy.md`; trail:
+croft-stack `sessions/2026-12-03-tally-first-deploy.md`.
+
+- **Released:** `croft-tally-v0.1.0`; the release workflow's first run was green.
+- **Deployed:** croft-stack #50 and #51, two converges. The receiver answers at
+  `https://tally.croft.ing/v1/report`. Config and the app registry are delivered from the
+  repo, not typed on the host.
+- **Observed, built → merged → deployed → observed:** from outside, an accepted report, a
+  wrong-origin refusal, an undeclared name dropped, an unknown app and a malformed body
+  refused, each visible by reason in `show`. `send` ran on the Linux host.
+- **The outage check failed first, then passed.** With the service stopped, Caddy logged
+  the caller's address for each failed report. Fixed in the vhost (#51) before any app
+  sent; re-checked on the real vhost: nothing logged. This is the M0 D1 path that could
+  not be observed earlier.
+- **The published croft-pwa site sends (croft-pwa #37):** a real browser on the deployed
+  site, sharing off: no request. Sharing turned on: one report per period to
+  `tally.croft.ing`, 200, and the counts appeared in `show` on the host. No policy
+  violation in the page. This is M4's "a real visit moves a number", ahead of the rest of
+  M4.
+
+**Not done from M3:** the `publish` timer, its readable output directory and the
+static-file vhost, so no totals are public; the published file on the external pinger. The
+`X-Forwarded-For` value Caddy sends was not captured.
+**Not done from M4:** sharing on by default, the privacy signal, the receipt list, a gated
+test of the pointed build, the run on the registered Android phone.
+**Side effects of the first converge, existing playbook behaviour:** Caddy upgraded
+2.11.4 → 2.11.9, every tenant restarted once, the broker rebuilt.
+**A dependency this creates:** the receiver holds a copy of each app's registry and drops
+names it does not know. A new counter in an app must be copied to croft-stack and deployed
+before the site that sends it.
+
 ## Next pass
 
-M2 is merged. A local loop exists (croft-pwa #36).
+The loop is live for croft-pwa with sharing off by default.
 
-Next: M3 (deploy; needs a host claim, a registered port and identity, the owner's DNS
-record, and a first `croft-tally-v0.1.0` tag), and in croft-pwa increment 1.3:
+Next, in croft-pwa, increment 1.3 (sharing on by default, the privacy signal, the clear
+control, the panel as an export):
 `/phase-plan pass1 tally M1 increment 1.3 in croft-pwa — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
+Then the second half of M3 in croft-stack (the `publish` timer and public files).
 
 - Locked decisions: R1–R23 as amended above, and croft-pwa `docs/TALLY-CONTRACT.md` at `bfa64fa`.
 - Branch names start with `claude/usage-measurement` (the worktree directory names the
