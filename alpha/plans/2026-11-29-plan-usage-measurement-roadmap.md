@@ -307,6 +307,9 @@ matters more now that sending is on by default (R11). That is a risk the owner c
 page restored from the back/forward cache; a reload counts no move; and a move counts only
 when the page was reached from the same site, so returning from elsewhere in the same tab
 does not pair with a stale page. Each is a named test in M1.
+*Amended 2026-12-04 (increment 1.4):* a back or forward step counts no move, because it
+can follow another site and the client cannot tell; only a link followed from one of the
+app's own pages counts. Execution log, increment 1.4.
 Decided by agent: the contract caps the number of names one app may declare, so a registry
 cannot quietly grow to every possible pair (ten pages allow ninety); the cap's value is set
 in M0 D6.
@@ -1302,19 +1305,82 @@ panel's paragraphs, which arecipe and fun will inherit. No mock was drawn.
 
 **Not established:** the panel under another app's stylesheet or fun's skins (M5, M6).
 
+### M3 (second half): the totals are public — 2026-12-04 (croft-stack #53, merged `17a5382`)
+
+Child plan: croft-stack `plans/2026-12-03-plan-tally-deploy.md` § "The published totals".
+Trail: croft-stack `sessions/2026-12-04-tally-public-totals.md`.
+
+- `tally-publish.timer` runs `tally publish` daily at 00:20 UTC into `/srv/tally`, and
+  tally's vhost serves that directory read-only at
+  `https://tally.croft.ing/totals/<app>.json` with `Access-Control-Allow-Origin: *`. Only
+  the scheduled job can write there; the collector cannot (R12).
+- Two manifest features carry it, usable by any tenant: `[static]` and `[[jobs]]`.
+- **Observed on the host:** the file is served (one finished day, both counts "fewer than
+  5"), a missing file is 404, and with the receiver stopped the published file is still
+  served, a report gets 502, and Caddy's journal holds no line at all.
+- **Known consequence:** the file was first published by hand at 18:46Z, so the timer's
+  first run (00:20Z, 2026-12-05) is inside the 20-hour interval and refuses; the run after
+  it succeeds. 4 December's counts appear a day late. The guard was left alone.
+- **Not done:** the published file on the external pinger (R21).
+
+### M1 increment 1.4: timings, a once-a-day region, declared moves — 2026-12-04 (croft-pwa #39, merged `239982e`)
+
+Child plan: croft-pwa `plans/2026-12-04-plan-tally-kinds-of-counter.md`. Evidence:
+croft-pwa `RUN-TALLY-04-SUMMARY.md`. Receiver side: croft-stack #55 (`7479d6a`), trail
+`sessions/2026-12-04-tally-registry-kinds.md`.
+
+- The library gains `time`, `timer` and `arrive`, the pure rules `timingBucket`, `regionOf`
+  and `moveFor`, and browser helpers (`browserArrival`, `watchPage`, `commonTimings`).
+  croft-pwa declares the three common timings, the region and two moves: 14 wire names
+  became 43. **M1 is complete.**
+- **R16 amended by what the build found.** Pass 2 wrote "the previous page is updated on
+  `pageshow`, including a page restored from the back/forward cache" and left open whether
+  a back step counts. An independent review showed a back step can follow another site
+  (guide, another site, home by its address, back twice), which the client cannot tell
+  from a back step inside the app. **A back or forward step now counts no move.** Only a
+  link followed from one of the app's own pages does. The contract (§ 2) carries the table.
+- Five more defects from the same review, all fixed test-first: a page that is not counted
+  left the remembered page stale; first contentful paint recorded a visitor's absence; the
+  region was never sent on the day sharing was turned on; `watchPage` accepted any name;
+  tab storage that takes no writes paired every later page with one stale page.
+- **The deploy order held:** the receiver's copy was converged at 19:28Z, croft-pwa landed
+  after. **Observed, 19:36Z:** a clean-profile visit to the published site (home, the
+  guide by its link, Metrics, Send now) posted two reports, both 200 with nothing dropped,
+  carrying `active_day__europe`, `time_load`, `time_fcp` and `time_lcp` buckets and
+  `nav_home__to__guide`; `tally show` on the host lists each; no content-policy error.
+  This is also largest contentful paint observed in a real browser, which the gate does
+  not establish.
+- **Cost of the converge:** the tenants role restarts every tenant when one changes, so
+  canary, ciss, ciss-admit and croft-admit restarted too (owner's go, shown the dry run).
+  Filed in croft-stack `TODO.md` with the shape of the fix.
+- **Written into the contract and left as they are:** clearing lets the region count again
+  that day; at a week or month grain a device's report carries how many days it was used;
+  a link opened in a new tab counts no move.
+- **Found, not fixed:** a PR preview of croft-pwa is served under the published site's
+  directory on the same origin, so it shares the site's stored counts, and the published
+  site's next report sends a preview visit. Filed as croft-pwa `TODO.md` § 4.
+- **Decided by the agent, for the owner to override:** the two declared moves (home to
+  guide, home to standards); a restored page counts as a page view; no timing for a page
+  that starts hidden; the wording of the six new disclosures.
+
 ## Next pass
 
-Sharing is on by default on the published croft-pwa site and the receiver is collecting.
+M0 to M3 are done and the first half of M4 (a real visit moves a number on the box) is
+observed. The receiver collects, publishes daily, and croft-pwa sends every kind of
+counter.
 
-Next, either order:
-- croft-pwa increment 1.4 (kinds of counter: the timing tier, the region table, declared
-  moves): `/phase-plan pass1 tally M1 increment 1.4 in croft-pwa — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
-- croft-stack, the second half of M3 (the `publish` timer, a readable output directory, a
-  static vhost), so the totals are public.
+Next, in order:
+- M5, arecipe: install `croft-pwa/tally` at a commit, its registry, the panel under
+  arecipe's stylesheet, and the timings the proof named:
+  `/phase-plan pass1 tally M5 arecipe — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
+- The rest of M4: the receipt list, a gated test of the build pointed at a receiver, and
+  an Android run.
+- Small and open, any time: croft-pwa `TODO.md` § 4 (previews share stored counts);
+  croft-stack `TODO.md` (one tenant's change restarts every tenant).
 
 - Locked decisions: R1–R23 as amended above, and croft-pwa `docs/TALLY-CONTRACT.md` at `bfa64fa`.
 - Branch names start with `claude/usage-measurement` (the worktree directory names the
   feature; the workspace audit flags anything else).
-- Rule that binds 1.4: a new counter name reaches the receiver's copy of the registry
+- Rule that binds every app: a new counter name reaches the receiver's copy of the registry
   (croft-stack `tally/deploy/registries/`) and is converged BEFORE the site that sends it
   deploys; the receiver drops names it does not know.
