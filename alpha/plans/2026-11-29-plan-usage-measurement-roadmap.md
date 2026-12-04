@@ -1264,18 +1264,57 @@ test of the pointed build, the run on the registered Android phone.
 names it does not know. A new counter in an app must be copied to croft-stack and deployed
 before the site that sends it.
 
+### M1 increment 1.3: the sharing choice, clear, the panel as an export — 2026-12-04 (croft-pwa #38, merged `a85fabb`)
+
+Child plan: croft-pwa `plans/2026-12-04-plan-tally-panel-and-controls.md` (Pass 1, a reduced
+Pass 2 with one independent reviewer, Pass 3). Evidence: croft-pwa `RUN-TALLY-03-SUMMARY.md`.
+
+**Delivered:** `createSharing` (R11's precedence: the visitor's stored choice, then Global
+Privacy Control, then the app's default, which is on; and which of the three is in force);
+`tally.clear()`; `renderPanel` with `croft-pwa/tally/panel.css`; croft-pwa's Metrics page
+is that panel, Settings has the "Usage data" entry, and a choice made with the earlier
+switch is carried over. Gate green (632 unit, 132 e2e). Mutation testing on the sharing
+module and the core, each survivor classed.
+
+**Observed on the published site, clean browser profiles (2026-12-04):** no stored choice:
+"on by default", one report to `tally.croft.ing`, 200, and the count in `show` on the host.
+With the privacy signal: the page says so and no request is made. No policy violation.
+**This completes M4's consent behaviour** (on by default, off switch reached from settings,
+the privacy signal honoured) ahead of the rest of M4.
+
+**What the independent review and testing changed, against this roadmap's rules:**
+- **R11 "turning sharing off marks everything counted so far as not-to-be-sent" is now
+  enforced by the library for any cause of off**, not only the switch: the privacy signal
+  appearing, or another tab choosing off, would otherwise have left counts waiting to be
+  sent later.
+- **"Clear" removes everything stored for the app except the choice**, wider than R11's
+  "local history and any unsent counts": the unsent counts are the difference between what
+  was counted and what was confirmed, so one cannot be removed without the other. Contract
+  § 5 now says so.
+- **Defect found in increment 1.2:** a period past the look-back was removed only when it
+  held unsent counts; fixed.
+- **One race accepted and pinned by a test:** a clear in the same instant another tab is
+  recording can bring cleared counts back, and they are sent twice. Closing it needs a
+  stored generation number.
+
+**For the owner's eye:** the wording of the sharing sentences (`sharingSentence`) and the
+panel's paragraphs, which arecipe and fun will inherit. No mock was drawn.
+
+**Not established:** the panel under another app's stylesheet or fun's skins (M5, M6).
+
 ## Next pass
 
-The loop is live for croft-pwa with sharing off by default.
+Sharing is on by default on the published croft-pwa site and the receiver is collecting.
 
-Next, in croft-pwa, increment 1.3 (sharing on by default, the privacy signal, the clear
-control, the panel as an export):
-`/phase-plan pass1 tally M1 increment 1.3 in croft-pwa — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
-Then the second half of M3 in croft-stack (the `publish` timer and public files).
+Next, either order:
+- croft-pwa increment 1.4 (kinds of counter: the timing tier, the region table, declared
+  moves): `/phase-plan pass1 tally M1 increment 1.4 in croft-pwa — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
+- croft-stack, the second half of M3 (the `publish` timer, a readable output directory, a
+  static vhost), so the totals are public.
 
 - Locked decisions: R1–R23 as amended above, and croft-pwa `docs/TALLY-CONTRACT.md` at `bfa64fa`.
 - Branch names start with `claude/usage-measurement` (the worktree directory names the
   feature; the workspace audit flags anything else).
-- Risk targets for 1.3: the default flips to on — explicit choices already stored under
-  `croft-measure-consent` must win; the privacy signal is absent in Chromium; the panel must
-  pass the axe and 44px gates in a consumer.
+- Rule that binds 1.4: a new counter name reaches the receiver's copy of the registry
+  (croft-stack `tally/deploy/registries/`) and is converged BEFORE the site that sends it
+  deploys; the receiver drops names it does not know.
