@@ -744,6 +744,9 @@ Owner-owned, to be walked one per message:
     default until identity lands. No recommendation is recorded here until D1's table exists.
     The identity-and-pairing plan does not mention a primary device and needs a cross-reference
     either way.
+    *Main session, 2026-12-21:* the same question is question 13 of the persona-identity plan
+    (`alpha/plans/2026-12-21-plan-identity-flows-from-the-persona.md`, task IF.4), written the same
+    day at the owner's direction; it is walked there first and the answer is carried here.
 11. **PHASE-GATED (M0.1). What does the sender see for the two send states the eight words do
     not name?** True-up owner decision 21 (accepted) has three: refused or failed; accepted with
     a neighbour (`offered`); and swarm empty, which the sender "MUST treat … as not sent
