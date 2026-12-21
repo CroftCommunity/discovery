@@ -1395,18 +1395,17 @@ croft-pwa `RUN-TALLY-04-SUMMARY.md`. Receiver side: croft-stack #55 (`7479d6a`),
 
 ## Next pass
 
-M0 to M3 are done and the first half of M4 (a real visit moves a number on the box) is
-observed. The receiver collects, publishes daily, and croft-pwa sends every kind of
-counter.
+M0 to M3 and M5 are done, and M4's two observations (a desktop visit and the Android run)
+are made. Two apps send; the receiver publishes daily; exact counts are on a gated page.
 
 Next, in order:
-- M5, arecipe: install `croft-pwa/tally` at a commit, its registry, the panel under
-  arecipe's stylesheet, and the timings the proof named:
-  `/phase-plan pass1 tally M5 arecipe — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
-- The rest of M4: the receipt list, a gated test of the build pointed at a receiver, and
-  an Android run.
-- Small and open, any time: croft-pwa `TODO.md` § 4 (previews share stored counts);
-  croft-stack `TODO.md` (one tenant's change restarts every tenant).
+- M6, fun: install `croft-pwa/tally` at a commit, its registry and panel, as arecipe did
+  (arecipe `plans/2026-12-04-plan-usage-counts.md` is the worked example):
+  `/phase-plan pass1 tally M6 fun — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
+- The rest of M4: the receipt list and the observation period.
+- M7 re-read against the gated overview before it is planned.
+- Small and open, any time: croft-pwa `TODO.md` § 4; croft-stack `TODO.md` ("The broker,
+  after the apps change"; the gate does not run the root bats suites).
 
 - Locked decisions: R1–R23 as amended above, and croft-pwa `docs/TALLY-CONTRACT.md` at `bfa64fa`.
 - Branch names start with `claude/usage-measurement` (the worktree directory names the
