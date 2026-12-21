@@ -2,7 +2,9 @@
 
 date: 2026-12-21
 **Status: DRAFT.** Pass 1 and its gap-analysis step done 2026-12-21, the owner's Pass 1 walk
-answers applied the same day, and Pass 2 done 2026-12-21; next Pass 3. Nothing below is started. The messaging family is
+answers applied the same day, Pass 2 done 2026-12-21, and Pass 3 done 2026-12-21: confirmed
+ready, with every owner question PHASE-GATED or ADVISORY and none BLOCKING. Next is execution
+(§ Next pass), which waits on the parent ACCEPTED. Nothing below is started. The messaging family is
 twelve plans (the parent, nine children, the people plan and this one); this one was written on
 2026-12-21 at the owner's direction (ledger item P1-3, answered "8": write the design plan the
 spec true-up named, as its own plan, now). It is DESIGN ONLY: its tasks produce sections of one design note, each walked with
@@ -42,13 +44,15 @@ Three things follow from its absence.
 
 1. The third milestone cannot start. The identity-and-pairing plan's first task (the persona
    root and the signed client credential) is gated on this plan's draft, and that plan carries
-   twelve open questions, of which eight (its 2 to 7, 9 and 11) are design questions with no
+   sixteen open questions, of which eight (its 2 to 7, 9 and 11) are design questions with no
    design behind them: how a second device joins a persona, which key signs an invitation, what
    makes an invitation stale, what the credential type is if a bare one cannot carry the proof,
    who owns the card's format, whether a release may add devices with no way to revoke one, who
    carries the rename of `DeviceId`, and whether the restore run or the ring run comes first. A
    ninth, its question 12 (which device of a ring is the primary one), is recorded there as
-   living here.
+   living here. Two more that its second pass added are sent here by that plan: its question 13
+   (what a restore gives back inside a group; question 22 here) and its question 14 (which key
+   signs the card's chat section; a cell of IF.3's table, asked with question 8).
 2. Work before the third milestone is deciding identity by accident. The delivery-engine plan
    needs "a persona's own devices" (the ring) and a primary device in the first milestone, and
    the spec-proposals plan proposes a signed primary-device statement, while who signs anything
@@ -164,7 +168,12 @@ and V19, and added V23 to V31 (V5, V13, V15, V16, V21 and V22 stand as Pass 1 an
 reviewer read them), the same day, at discovery
 worktree HEAD `2e7dbea` and croft worktree HEAD `5f4a25a` (origin/main still `1c3be6b` and
 `a5a154f`). Parent rows are cited by row number, not by line, because the parent's lines move
-with every walk. Anything not listed is unverified.
+with every walk. Pass 3 re-read, the same day, at discovery worktree HEAD `0b2478b` and croft
+worktree HEAD `4dd0435` (origin/main still `1c3be6b` and `a5a154f`): every quote of § Decided
+already and of the three pairs against its source file; V5, V14, V19, V20, V22 and V27 by the
+command or lines each names; and V28 to V30, which are now cited by task id and question
+number because the sibling plans' lines moved while this pass ran (their own third passes were
+being written). It added V32 to V36. Anything not listed is unverified.
 
 | # | Fact | Evidence |
 |---|---|---|
@@ -193,18 +202,23 @@ with every walk. Anything not listed is unverified.
 | V23 | Decisions of 2026-07-09 on loss and recovery (labelled A2 and A12). The register says of its entries "The user walked the open gates and made these calls"; the wording is the register's, not the owner's verbatim words. Three cases: a lost device with others remaining is the two-phase ban of the lost client; all devices lost with a backup is recover, rotate the lineage forward, rejoin as the same principal; no backup is a social vouch of a new lineage. Also: the meer is always blind; recovery is a separate custodial role; the A10 rotation key folds into that custody; a recovery group and a ladder of recovery paths | `beta/DECISIONS.md:34-36, 41-72` (read in full, 186 lines); the Section 2 row for A2 (`:142`); two-phase revocation `:97-111`; carried into the spec at `P2:1162-1176` |
 | V24 | Decisions A9 and A10 of 2026-07-09: a stable logical address plus a portable, self-held offline proof of prior identity, "buildable on the did:webvh SCID + pre-rotation chain + the `alsoKnownAs` ladder"; rotation-key custody pluggable with a safe default. The reasoning home has the link asserted from both ends | `beta/DECISIONS.md:76-82, 134-135`; `beta/cairn/cross-platform-identity-provenance.md:129-132, 233-251` (280 lines; the alpha note of the same name is 269 lines and does not record A9 and A10 as decided) |
 | V25 | The 2026-06-20 note draws the root as a did:webvh identity itself ("ROOT = did:webvh", "Root: did:webvh on a domain you operate"), with key lineage as attestation, not derivation | `alpha/thinking/cross-platform-identity-provenance.md:48, 67, 94-103` |
-| V26 | The site build gates a note under `alpha/thinking/`. Each such file is loaded as an `exploratory` page with fallbacks Part 2 then Part 1 (`site/build.py:289-294`). A bare section sign followed by a number is resolved against the note's own headings, then Part 2, then Part 1 (`site/resolver.py:255-273`); one that resolves nowhere fails the build unless its `(doc_id, ref)` pair is in `COMPANION_ALLOWLIST`, and a listed pair that stops firing fails it too (`site/build.py:91, 644-645, 672-686`). A mermaid block that does not render fails the build (`:636-640`). Section signs inside code spans are skipped (`site/resolver.py:358, 387-392`). The doubled-word gate covers Part 1 and Part 2 only (`site/build.py:77, 701-703`). The job `build + broken-ref gate` runs on pull requests to main (`.github/workflows/pages.yml:18-22, 34`). Part 2 has a heading 10.1 (`P2:1700`), so a bare numeric reference meant for another note links to Part 2 without failing | files as cited, read 2026-12-21; `python3 site/build.py --check` exists (`site/build.py:13, 743`) and was not run |
+| V26 | The site build gates a note under `alpha/thinking/`. Each such file is loaded as an `exploratory` page with fallbacks Part 2 then Part 1 (`site/build.py:289-294`). A bare section sign followed by a number is resolved against the note's own headings, then Part 2, then Part 1 (`site/resolver.py:255-273`); one that resolves nowhere fails the build unless its `(doc_id, ref)` pair is in `COMPANION_ALLOWLIST`, and a listed pair that stops firing fails it too (`site/build.py:91, 644-645, 672-686`). A mermaid block that does not render fails the build (`:636-640`). Section signs inside code spans are skipped (`site/resolver.py:358, 387-392`). The doubled-word gate covers Part 1 and Part 2 only (`site/build.py:77, 701-703`). The job `build + broken-ref gate` runs on pull requests to main (`.github/workflows/pages.yml:18-22, 34`). Part 2 has a heading 10.1 (`P2:1700`), so a bare numeric reference meant for another note links to Part 2 without failing | files as cited, read 2026-12-21; `python3 site/build.py --check` exists (`site/build.py:13, 743`). Pass 3 tried it and could not run it: `import markdown` fails under each `python3` on this machine (the one on PATH, `/opt/homebrew/bin/python3`, `/usr/bin/python3`), there is no virtual environment under `site/` or the repository root, and `site/node_modules` is absent; nothing was installed. Its one dependency is `markdown==3.8.1` (`site/requirements.txt`; the docstring at `site/build.py:16` still says 3.7). The rules above were confirmed by reading instead: a reference is the section sign followed by a digit (`site/resolver.py:214`, `:358`), so a sign followed by a word is never matched; a numbered heading of the note itself is registered and is tried before Part 2 (`site/resolver.py:133-170, 255-272`); the form `Part 2 §N` names the document outright (`site/resolver.py:18, 230`). Observed in output: not observed |
 | V27 | A second plan owns the account-to-persona binding. croft `plans/2026-08-25-1-plan-product-shell-adoption.md`: passes complete, S3 not started (`:3-5`); phase S3, "the E120 binding fact: DID ↔ persona as a recorded human act", is "Design first, ADR before code", and its write-set is an ADR, the fact type in `core/social-tree-core`, the wire register and `docs/proposals/connect-contract-v3-group-grants.md` (`:804-830`); the owner decided there on 2026-08-26 that the ADR decides the fact shape and that the proposal lives in croft (`:840-852`). connect expects that proposal (connect `TODO.md:40-45`, read in the shared checkout, read-only). `croft:docs/adr/` holds 0001 to 0004 and 0004 is the call-transport port, so the ADR number S3's write-set names is taken; `croft:docs/proposals/` does not exist | files as cited; `ls croft:docs/adr croft:docs/proposals` |
-| V28 | The identity-and-pairing plan: twelve open questions; "Questions 2 to 7, 9 and 11 below are the same questions as ones the persona-identity plan now asks"; its question 12 points at questions 12 and 13 here; its out-of-scope paragraph names four items with this plan's question numbers (5, 6, 9, 8) and says a build task an answer calls for "is added to this plan by its IF.7a, with full fields"; its Documentation Impact says of the design note "its IF.1 creates it"; M3.1a depends on IF.1 WALKED and on "open question 3 only if D1 says no" | croft `plans/2026-12-21-plan-identity-and-pairing.md:1065-1068, 1070-1148, 1026-1032, 122-123, 366-368` |
-| V29 | Sibling questions that name questions here as their home: people open question 7 (question 6 here) and 8 (question 15 here), besides its 6. The social-app plan cites only question 4 here and records "no change for this plan"; its A0 study lists onboarding as flow 2. Helpers open question 1 asks how a social-app user is admitted by the enforcing relay, names the persona root, and says this plan "asks nothing about relay admission" | croft `plans/2026-12-21-plan-people.md:459-468`; `plans/2026-12-21-plan-social-app.md:98, 559-562, 871-873`; `plans/2026-12-21-plan-helpers.md:427-435` |
-| V30 | What the sibling probes are. Identity-and-pairing D1 is a read of openmls sources and then a scratch-crate build, which gives the yes or no on "identity bytes can carry the proof"; that plan's agent decision 14 runs the build there "before M3.1a". Its D5 reads AndroidX and Android Keystore documentation and asks how "to wrap a software Ed25519 key with a hardware-backed key that cannot leave the phone"; it does not ask whether a hardware-backed key can be exported. Delivery-engine D8 reads the credential resolver path "and the applied M0.1 text"; the primary-device part of M0.1 waits on question 13 here | croft `plans/2026-12-21-plan-identity-and-pairing.md:246-258, 285-295, 1187-1189`; `plans/2026-12-21-plan-delivery-engine.md:294-300`; `alpha/plans/2026-12-21-plan-messaging-spec-proposals.md:736-749` |
+| V28 | The identity-and-pairing plan, as it read during Pass 3 (after its own second pass): sixteen open questions; "Questions 2 to 7, 9 and 11 below are the same questions as ones the persona-identity plan now asks"; its question 12 points at questions 12 and 13 here; its question 13 (what a restore gives back inside a group) says the design of its option (b) "belongs to the persona-identity plan's IF.2" and that "no question there asks this one yet"; its question 14 (which key signs the card's chat section) says "No numbered question there asks it by name. Walked there."; its question 15 names question 3 here as one of its options; its out-of-scope paragraph names four items with this plan's question numbers (5, 6, 9, 8) and says a build task an answer calls for "is added to this plan by its IF.7a, with full fields"; its Documentation Impact says of the design note "its IF.1 creates it"; M3.1a depends on IF.1 WALKED and on its open question 3 only if the D1 build finds a bound | croft `plans/2026-12-21-plan-identity-and-pairing.md`, § Open Questions (items 1 to 16), the paragraph headed "Out of scope here", § Documentation Impact, and M3.1a's Depends-on; cited by heading because another session was editing the file during this read |
+| V29 | Sibling questions that name questions here as their home. People open questions 7 (question 6 here) and 8 (question 15 here) are ADVISORY there, and its 6 waits on questions 14, 16 and 17 here; that plan, which has passed its third pass, records "Decided by agent (Pass 2): no PP task waits on the persona-identity plan's questions 6, 15 or 17, or on IF.5", for the owner's override, and says the answers "arrive as later edits (IF.7a)". The social-app plan cites question 4 here in its open question 8 (the second-device screen has no builder until that question is answered); its open question 9 asks whether any milestone gains a first-run screen and does not cite question 3 here; its A0 study lists onboarding as flow 2. Helpers open question 1 asks how a social-app user is admitted by the enforcing relay, names the persona root, and says this plan "asks nothing about relay admission" | croft `plans/2026-12-21-plan-people.md` (header "Does not wait on the persona-identity plan", open questions 6 to 8, the agent decision quoted) at HEAD `4dd0435`; `plans/2026-12-21-plan-social-app.md` open questions 8 and 9; `plans/2026-12-21-plan-helpers.md` open question 1 |
+| V30 | What the sibling probes are, as they read during Pass 3. Identity-and-pairing D1: its first question is "Answered, by citation": "identity bytes can carry the proof under openmls 0.8.1" (the June proof, V32); what is left is a scratch-crate build with four results (the byte length and whether openmls bounds it; a refusal at each site that seats a credential; which bytes the root's signature covers so that both the MLS leaf key and the device key are bound, "or two shapes that both work, stated as a question for the persona-identity plan's IF.3 table"; the same against openmls 0.10.0-rc.3). That plan's agent decision 22 runs the build "once the parent is ACCEPTED, without waiting for the delivery engine", before this plan's IF.3 walk. Its D5 reads AndroidX and Android Keystore documentation, asks how "to wrap a software Ed25519 key with a hardware-backed key that cannot leave the phone", and since its second pass also asks whether the root's bytes cross the FFI into Kotlin under each medium and what the loader can tell apart when a wrapped root cannot be opened; it does not ask whether a hardware-backed key can be exported. Delivery-engine D8 reads the credential resolver path "and the applied M0.1 text"; the primary-device part of M0.1 waits on question 13 here | croft `plans/2026-12-21-plan-identity-and-pairing.md`, Phase 0 (D1, D5) and agent decisions 14 and 22; `plans/2026-12-21-plan-delivery-engine.md`, D8; `alpha/plans/2026-12-21-plan-messaging-spec-proposals.md`, open question 10 |
 | V31 | The first-joined fallback of parent row 16 "was the reviewer's addition inside option (a), accepted with it" | ledger `ROADMAP-DECISIONS.md:310-323` |
+| V32 | A root-signed lineage claim rode on an openmls 0.8.1 leaf on 2026-06-16. "A `LineageClaim { lineage_id, device_did, lineage_sig }` rides on the leaf, is read off another member's leaf, and verifies against the lineage root's public key from signed data alone. A claim naming a lineage it was not signed by is rejected." The check is the application's: "MLS treats the identity bytes as opaque". Not established there: whether a second member's client accepts a custom credential type through add and commit validation; a byte length; any bound; openmls 0.10. In openmls 0.8.1 the credential's content is a `VLBytes` field with no bound declared at the type; a bound applied elsewhere is not shown by those lines | `alpha/Proofs/lineage-groups/T1_LINEAGE_CREDENTIAL_FINDINGS.md` (64 lines, read in full; the "Result: GO" and "Honesty boundary" sections); `~/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/openmls-0.8.1/src/credentials/mod.rs:219-222, 232-245` |
+| V33 | croft's types can already say "this device acts for that principal", and nothing uses them to put two devices under one principal. The port is `CredentialResolver::resolve(device, principal)`; its one implementation, `RegistryCredentialResolver`, is an in-memory map from a device to a set of principals, filled by `register(device, principal)`; the fold checks the pair (`author_device`, `author_principal`) of every envelope against it. Every `register` call in the session passes the same 32 bytes for both, except the one at ingest, which registers whatever pair the incoming envelope claims before the fold checks it. The registry is rebuilt at open and is not stored. So the type that carries the fact exists; what is missing is a source for the pairing other than the envelope's own claim | `croft:core/social-tree-core/src/ports/mod.rs:100-102`; `croft:core/social-tree-core/src/ports/ed25519.rs:96-140`; `croft:ports/store-redb/src/fold_derived.rs:285-290`; `croft:ffi/src/session.rs:137-144, 384-396, 716-728, 922-932` |
+| V34 | What the spec's two-phase revocation section fixes, and what it does not. Fixed: phase 1, "The moment a ban fact crosses the governance threshold and folds, every honest client MUST auto-filter the revoked party"; phase 2, the revoked party loses new content "only when the enforcing commit rolls the epoch to a fresh key it does not hold"; a group "MAY at any time force an immediate epoch roll"; between the phases the party "can still decrypt new content in that window", which "UX and governance MUST state explicitly"; a client "MUST NOT present phase 1 as cryptographic exclusion". All tagged `Design`. The section is written for a ban fact in a Group. It does not say which key authors the ban of a persona's own lost client, nor whether one act covers every Group the client is in | `P2:1507-1513` (§7.6.12, three paragraphs, read in full) |
+| V35 | The 2026-07-09 recovery experiments plan, read in full (670 lines). It is a plan of proofs, none run. It repeats the register's calls (V23) and adds, as "confirmed 2026-07-09 with the maintainer": for a lost device, the two-phase ban is reused, "reuse that mechanism, do not build a second one"; the Case 2 backup target "is pluggable" (a QR or printed sheet, a file export, a blind encrypted vault on the person's PDS), under three invariants (the store holds ciphertext only and never a decryptor; a target an attacker can copy must resist offline guessing; the backup is portable). It records one lean as "the user's stated instinct": recovery shares default to the person's own devices first, a social recovery group only on opt-in. Every other choice in it is headed "Proposal (for review)" and marked "the maintainer's call to accept or adjust"; those are proposals, not decisions. It has no case for a root that is stolen and not lost; its must-reject list covers a recovery fired "while the holder is in fact fine" and an impostor vouch | `alpha/plans/2026-07-09-proof-experiments-a11-and-recovery.md:233-274, 276-311, 345-366, 445-451, 487-536`; the spec carries the targets and invariants at `P2:1164, 1172` |
+| V36 | Three more owner answers on record that bear on questions here and decide none of them. Parent row 8, on clocks: "a device … has to consider its own local time as authoritative for its own operations … every n I want to retry this thing, that doesn't violate the principle"; the spec's clock rule itself is "held open for discussion" (`TU:120`), and the lifetime of a persona-issued capability "waits on T7" (`TU:122`). Parent row 39: the eighteen minors were "agreed", "including M0.1/M0.4 through a walked proposals document". Parent row 46: the social app is "designed as the eventual single Croft app", and the calling app retires when the one-stream plan lands calling in it | parent Decision log rows 8, 39 and 46 (`grep -n '^\| <row> \|'`); `TU:120, 122` |
 
-Not verified, and carried as discovery tasks: what openmls 0.8.1 lets an application check on a
-credential; where a key can rest on Android and whether it can be exported from there; what the
-did:webvh method requires; what connect's contract says about a persona; the full text of the
-2026-07-09 recovery experiments plan and of the two identity notes beyond the lines cited in V23
-to V25. None is assumed below.
+Not verified, and carried as discovery tasks: where a key can rest on Android and whether it
+can be exported from there; what the did:webvh method requires; what connect's contract says
+about a persona; the full text of the two identity notes beyond the lines cited in V23 to V25;
+the byte length of a root-signed credential and whether anything bounds it (the build half of
+identity-and-pairing D1). None is assumed below.
 
 ## Decided already (stated, not reopened)
 
@@ -212,7 +226,8 @@ Each is the owner's decision. Where the owner's words are on record they are quo
 record holds only a register's, the true-up's or a reviewer's wording, the item says so. The
 design note opens with this list and with the pairs shown side by side after it. Items 9 to 12
 were added by Pass 2: they were decided on 2026-07-09 and an earlier draft of this plan asked
-them again as open questions.
+them again as open questions. Item 13 was added by Pass 3 from the same day's record, which
+Pass 2 had not read in full.
 
 1. **Identity starts with a self-signed persona root.** *"the directory binding to me seems like
    a consequence of the broader client to persona assertion, and is rooted in a persona have root
@@ -256,7 +271,10 @@ them again as open questions.
    (`beta/DECISIONS.md:49`). The spec carries it: the lost client "is revoked by ordinary
    two-phase expulsion (an immediate local ignore on the folded ban, then cryptographic
    exclusion at the epoch roll), and the persona continues through its remaining clients"
-   (`P2:1164`). Two-phase revocation is a decision of the same day (`beta/DECISIONS.md:97-111`).
+   (`P2:1164`). Two-phase revocation is a decision of the same day (`beta/DECISIONS.md:97-111`),
+   and the recovery plan of that day records, as confirmed with the owner, that the lost-device
+   case uses it and nothing new: "reuse that mechanism, do not build a second one"
+   (`alpha/plans/2026-07-09-proof-experiments-a11-and-recovery.md:237-240`; V35).
    No later decision speaks against it. Question 5 does not ask it again.
 10. **Losing everything with no backup is settled socially, and may mean a new persona.** The
     same entry (`beta/DECISIONS.md:53-55`; the register's bold removed): "Case 3 (parent key
@@ -275,6 +293,18 @@ them again as open questions.
     available sovereignty option; both persist long-term." The A2 entry adds: "The A10 rotation
     key folds into this custody" (`:46-47`). Question 14 does not ask it again. Whether the
     archive of item 3 carries that key is not said by `TU:123` and is a fact for IF.D1 to find.
+    What the earlier record does say: the recovery group's key "unlocks the Case-2 backup, and
+    with it the `did:plc` rotation key and the MLS re-provision material" (`P2:1168`).
+13. **Where a backup may be kept is the person's choice among kinds, under three rules.** The
+    same entry of 2026-07-09 (`beta/DECISIONS.md:51-53`; bold removed): "the backup lives in a
+    pluggable target — QR/printed-sheet (air-gapped), a file export, or the PDS
+    encrypted-blob-vault (the provider-recovery analog, blind: ciphertext-only) — unlocked by
+    passphrase and/or quorum." The spec carries the three rules for whichever target holds it:
+    the store holds ciphertext only and never something that can decrypt it; a target an
+    attacker can copy must resist offline guessing; the backup must be portable (`P2:1172`,
+    `Design`; V35). This is about where the sealed backup is kept. It does not say where the
+    root rests on a phone between uses, which is question 2, and question 2 does not ask where
+    a backup may be kept.
 
 **Shown side by side, not reconciled.** Three pairs of decisions on record may be one design or
 two. The plan does not choose a reading. Each is put to the owner, in the question named, as
@@ -282,10 +312,14 @@ two. The plan does not choose a reading. Each is put to the owner, in the questi
 
 - **Pair 1 (question 1).** 2026-06-16: logical binding for the live path, "with an optional HD
   seed (b) reserved *purely* as a lose-all-devices backup" (`alpha/thinking/multi-device.md:165-170`).
+  The same decision names two things: a root key that signs in the live path ("Each child
+  carries a lineage-proving credential **signed by the lineage root key**", `:176-178`) and a
+  seed that is "backup-only — held offline, never used in live ops" (`:180-182`).
   Beside it, 2026-10-29 and 2026-11-06: "the persona root is a user-generated keypair and the
   one backup; **the root signs each client credential**" (`TU:94`). The two agree on signing
-  over derivation. Whether the root of the later decision is the backup-only secret of the
-  earlier one, or a key in daily use, is question 1.
+  over derivation. Whether the root of the later decision is the signing root key of the
+  earlier one, its backup-only seed, or both in one key, and so whether it is in daily use, is
+  question 1.
 - **Pair 2 (question 6, part a).** 2026-07-09: "Case 2 (lose all devices, backup exists) =
   recover the backup → rotate the lineage forward → rejoin as the same principal", with the
   reason given as "recovery is *rotate the lineage forward*, not reconstruct an old key — which
@@ -315,7 +349,11 @@ Those counts are Pass 1's. Pass 2 added two searches: `product-shell` and `E137`
 (0 lines before this pass, though that plan's phase S3 owns part of IF.5's ground, V27); and
 `IF-` followed by a digit, the answer-id form, over the eight croft plans of the family, the
 connections plan and the spec-proposals plan (0 lines in each, so every check below that greps
-for an answer id can fail today).
+for an answer id can fail today). Pass 3 re-ran the answer-id search at discovery HEAD
+`0b2478b` and croft HEAD `4dd0435`, over ten files (the nine consumer files IF.7 names and the
+parent): `grep -c 'IF-[0-9]'` returns 0 in each. `alpha/README.md` draws a partial tree of
+`alpha/thinking/` (16 of its 44 notes); no entry is owed there for a new note, and none is
+added.
 
 - `alpha/thinking/identity-flows-from-the-persona.md` — NEW. Created by IF.4, which is walked
   first; one section added by each of IF.4, IF.1a, IF.2, IF.3, IF.5a and IF.6.
@@ -365,7 +403,7 @@ for an answer id can fail today).
   answer it cites by id (`IF-a.n`) is ANSWERED in the note on discovery's main. A sibling gate
   that reads "IF.4 walked (its question 12)" is met by that question's answer; a gate that
   names a whole section is met when every question of the section is ANSWERED or DEFERRED by
-  the owner. Decided by agent (agent decision 10).
+  the owner (or, for question 10 alone, NOT ASKED on the D1 build's result). Decided by agent (agent decision 10).
 - **Gates.** discovery's CI: `build + broken-ref gate`, `test + clippy` per experiment,
   `security`. The site build does not read `alpha/plans/`, so its green says nothing about this
   file. It does gate the design note (V26), and the job runs on every pull request to main:
@@ -377,10 +415,22 @@ for an answer id can fail today).
   3. Section signs inside code spans are skipped, and a section sign followed by a word is not
      a reference.
   So the note writes a Part 1 or Part 2 section as a bare sign and number only when it means
-  the spec, and writes every other section reference in words or in a code span. No entry is
+  the spec, and writes every other section reference in words or in a code span. One more
+  rule follows from rule 1: the note's own six section headings are numbered 1 to 6 and it has
+  no heading with a dotted number, so a bare sign with a whole number 1 to 6 would link to the
+  note itself. A whole chapter of the spec is therefore written `Part 2 §N` or `Part 1 §N`,
+  the form that names the document (V26), and a dotted reference such as the spec's 7.3.9
+  stays bare. No entry is
   added to `COMPANION_ALLOWLIST` for the note. Each section's task runs
   `python3 site/build.py --check` before opening its pull request (read-only; it writes
-  nothing); the pull request's `build + broken-ref gate` job is the run that binds. The gate
+  nothing); the pull request's `build + broken-ref gate` job is the run that binds. The local
+  run needs `markdown==3.8.1` (`site/requirements.txt`), and the pinned mermaid tool under
+  `site/node_modules` if the note carries a diagram; neither is on this machine today (V26).
+  The task installs them as `site/README.md:109-110` says (`pip install -r
+  site/requirements.txt`, in a virtual environment outside the repository; `npm ci --prefix
+  site` only if there is a diagram), or, if it cannot, says so in the pull request's
+  description in those words and does not claim a local run; it never reports the check as
+  passed without its output. The gate
   does not check the note's content: the checks that bind that are the hand-run wiring checks
   in each task, and the consuming plans' own gates on an answer.
 - **The owner's words.** The walk ledger beside the worktree's `FEATURE.md` is working state and
@@ -393,8 +443,12 @@ for an answer id can fail today).
 - **When an answer is superseded, or a probe result arrives late.** One rule for every section:
   the superseding item is added to the note with its own id; IF.7 is re-run for every consumer
   the old answer's question names in its "gates" line (found by `grep -n '<old id>'` over the
-  consumer files); a consumer that has already built from the old answer gets a row in its
-  repository's `TODO.md` naming both ids, written by that IF.7 run. If a superseding answer
+  consumer files); a consumer that has already built from the old answer gets a row naming
+  both ids, written by that IF.7 run. For a croft consumer the row goes in croft `TODO.md`,
+  and it is written by the IF.7b part of the run, whose write-set already holds that file, so
+  IF.7a and IF.7c stay at three files each. For the one discovery consumer (the
+  spec-proposals plan) the row is a line in that plan's own open questions, which IF.7b
+  already writes. If a superseding answer
   would change a locked row (a parent decision, or a true-up owner decision), that is said to
   the owner in the same walk, as IF.4's Risks already require for parent decision 40. A probe
   result that arrives after its question was answered is handled the same way: the answer
@@ -445,6 +499,24 @@ branches stated.
     in tension is listed as a "which stands" question in the task it belongs to; no decision
     the table finds is left in § Open Questions as an open question. A decision found here that
     this file still asks is a defect of this file, fixed before the walk it belongs to.
+  - **Check that can fail:** every quote in the table is found, word for word (line breaks
+    and bold markers aside), in the file and at the lines its row cites; a quote not found
+    fails the task, and so does a row with no quote that is not labelled as a paraphrase.
+    Pass 3 ran this check on this file's own quotes: 55 of 56 strings were found in their
+    sources, and the one miss was a paraphrase written inside quotation marks in V28, now
+    reworded. The table is checked the same way before IF.4 opens its pull request.
+  - **Read already, with results above (Pass 3, 2026-12-21):** item 2 in full (V23); of
+    item 3, `P2` §7.3.9, §7.6.12 and the recovery experiments plan in full (V11, V34, V35);
+    the 2026-06-16 decision of item 4 (`alpha/thinking/multi-device.md:165-200`). Those reads
+    moved one decision into § Decided already (item 13), added the reuse rule to item 9 and
+    the second half of the 2026-06-16 decision to pair 1, and found no further decision that
+    § Open Questions still asks. They are not repeated; their rows go into the table as they
+    stand.
+  - **Still to read at execution:** item 1; the rest of item 4 (both copies of the identity
+    note and `plc-identity-resilience.md` beyond the lines V24 and V25 cite, and rows E12 and
+    E64); item 5. Questions 2, 6 part b and 17 are the ones a decision in those files would
+    most plausibly touch (where a root rests; a stolen root; a persona with no external
+    identity), so each is re-checked against the finished table before its walk.
   - **Disposition:** keep-as-fixture (it becomes the note's first section).
 - [ ] **IF.D2: What do the libraries and the platform allow?** Three facts bound the options of
   IF.1, IF.3 and IF.4, and each is a probe a sibling plan already defines (V30). This task runs
@@ -452,22 +524,48 @@ branches stated.
   - **Probe, in three parts:**
     - **(a) Before IF.3 (questions 8 and 10): the read half of identity-and-pairing D1.** The
       openmls 0.8.1 sources that plan names: where an application can refuse a credential, and
-      whether the library bounds the length of a credential's identity bytes. D1's yes or no on
-      "identity bytes can carry the proof" comes from its scratch-crate build, which is not a
-      read and is not run by this task; see IF.3, Depends on.
+      whether the library bounds the length of a credential's identity bytes. **Read in Pass 3,
+      result in V32:** the June proof (which that plan's second pass named, and this plan had
+      not read) already answers "identity bytes can carry the proof" with yes on openmls
+      0.8.1, checked by the application and not by the library; the credential's content is a
+      variable-length byte field with no bound declared at the type. Where croft reads or skips
+      a credential today was read by that plan's own second pass and is recorded there (its
+      Verified Assumptions, cited from its D1); it is cited from there and not read again.
+      What a read cannot give, and this task does not run: the byte length of a real
+      root-signed credential and whether anything else bounds it; a refusal at each site that
+      seats a credential; which bytes the root's signature covers; and the same on openmls
+      0.10. Those are the four results of D1's scratch-crate build; see IF.3, Depends on.
+      Left for execution in this part: a re-read of V32's two sources for drift, and nothing
+      else unless the D1 build has changed its list.
     - **(b) Before IF.1 (question 2): identity-and-pairing D5, in that plan's words.** Read the
       AndroidX `security-crypto` and Android Keystore documentation: whether
       `EncryptedSharedPreferences` is still supported, and the supported way to wrap a software
-      Ed25519 key with a hardware-backed key that cannot leave the phone. D5 does not ask
+      Ed25519 key with a hardware-backed key that cannot leave the phone. Since that plan's
+      second pass D5 also asks whether the root's bytes cross the FFI into Kotlin under each
+      medium, and what the loader can tell apart when a wrapped root cannot be opened; this
+      task answers the first from the documentation and from `croft:ffi/src/session.rs`, and
+      records the second as "not answerable by reading" if the documentation does not say.
+      D5 does not ask
       whether a hardware-backed key can itself be exported. Question 2's hardware option needs
       that, so this task adds one question to the same read, as this plan's addition: can key
       material held in the Android Keystore be exported, and from which Android version can the
       Keystore hold an Ed25519 key. Reading the platform's published documentation is D5's
       probe as written and is allowed here (agent decision 12); nothing is run on a phone.
+      The official documentation is an accepted source of truth under the global rules for
+      external interfaces; each fact is recorded with the page's address and the date read,
+      and a fact the page does not state is recorded as not stated, never inferred. Not read
+      in Pass 3: it is a read of the web, left to execution.
     - **(c) Before IF.4 (question 12): the code half of delivery-engine D8.** The credential
       resolver path that plan names (`croft:ports/store-redb/src/fold_derived.rs:285-290`) and
       `croft:ffi/src/session.rs:127-138`: whether today's types can say "these clients are one
-      persona", and the type named. D8 also reads "the applied M0.1 text". The primary-device
+      persona", and the type named. **Read in Pass 3, result in V33:** yes for the type, no
+      for a source. The port `CredentialResolver` and its registry already check a (device,
+      principal) pair on every envelope and can hold several devices under one principal; no
+      call puts two different values in the pair except the one that registers whatever an
+      incoming envelope claims. So the check of the fact has a type today. Whether a ring
+      before signed credentials needs a new stored fact that says which devices are one
+      persona is what question 12 asks, and this result is its first fact. At execution this
+      part re-reads the four cited places for drift and does nothing else. D8 also reads "the applied M0.1 text". The primary-device
       part of M0.1 waits on question 13, which is walked in IF.4, which waits on this task, so
       that half is recorded as "waits on IF.4" and is not read here.
   - **Success criteria:** each part answered with evidence (source lines, or the documentation
@@ -508,14 +606,59 @@ the connection that lives in a consumer's file is IF.7's check, not the walking 
 **Site check**, for every task that writes under `alpha/thinking/`: the rules of § Delivery
 shape, Gates, and `python3 site/build.py --check` before the pull request.
 
+Added by Pass 3, common to every design task and to IF.7 and IF.8:
+
+- **Check first, then write.** There is no code here, so the test-first rule falls on the
+  wiring check. Each task runs its wiring check before it writes anything and records what it
+  returned, then writes, then runs it again. A check that already passes before the writing
+  proves nothing: the task stops and rewrites the check, and says so in the Execution Log.
+  What each check returns today is recorded in the task (Pass 3 ran each one on 2026-12-21).
+  A grep over the design note returns no count while the note is missing: it exits 2 with
+  "No such file or directory". That is a failure, not a zero.
+- **The lines the checks read.** So that a grep means what it says, the note is written to
+  one small format. Its six section headings are `## 1.` to `## 6.` in subject order (the
+  walk order differs, so section 4 is written first). The line under each heading is
+  `Status: DRAFT` or `Status: WALKED`. Each question has one entry that opens with a line of
+  the form `Question <n> | <answer id or none> | <OPEN, ANSWERED or DEFERRED>`, followed by the
+  owner's words in quotation marks and the date. One entry may read `NOT ASKED` in place of a
+  state: question 10, and only when the D1 build says yes (IF.3). An answer id is written only on an ANSWERED
+  entry, in § 6's table, and where a later entry cites it. Decided by agent (agent decision
+  19).
+- **Counting ids.** Where a check counts answer ids it counts distinct ids, with
+  `grep -oE 'IF-<a>\.[0-9]+' <note> | sort -u | wc -l`, never matching lines: one id cited on
+  three lines is one answer.
+- **A status word is not an answer.** No check is met by a section that says WALKED over
+  entries with no words in them. Each walking task therefore ends with a read-through by
+  set, not by count: the answer ids in the walk ledger for that section and the ANSWERED ids
+  in the note's section are the same set, and each entry's quoted words are the ledger's,
+  character for character. A difference in either direction fails the task.
+- **The record, in place of logging.** A document has no log lines. What lets a later reader
+  find which task went wrong is three records written in the same pull request as the
+  section: the section's `Status:` line and its per-question lines; the parent's new row
+  numbers; and one Execution Log line in this plan naming the task, the answer ids, the pull
+  request and, once merged, the merge commit. An IF.7 run's line names the ids it carried and
+  the files it touched. A task with no Execution Log line has not run.
+- **Checkpoints.** Three, each a point where the next task does not start until the check is
+  read: (1) after Phase 0, IF.D1's table is compared with § Decided already and § Open
+  Questions, and any decision this file still asks is fixed here first (the skill's Phase 0
+  decision point; the owner sees the table as the opening of IF.4's walk); (2) after each
+  section merges, its IF.7 run and that run's grep per id; (3) before IF.6, the set of
+  ANSWERED ids in sections 1 to 5.
+- **Mutation testing: none.** No task here writes logic. The nearest thing is a check that
+  could pass on the wrong file; each check below names the file and what it returns today.
+
 - [ ] **IF.1 The root: what it is for, and where it rests.**
   **Goal:** settle the root's job day to day, so every later section knows who holds it.
   - **IF.1a The walk.**
     **Changes:** add section 1 to the design note that IF.4 created; walk questions 1 to 3 of
     § Open Questions. Question 1 is put as pair 1 of § Decided already: which stands.
-    **Wiring check:** `grep -c 'IF-1\.[0-9]' alpha/thinking/identity-flows-from-the-persona.md`
-    is at least 3, one id per answered question, and section 1's status line reads WALKED (the
-    note does not exist today, so the check can fail).
+    **Wiring check:** the count of distinct ids matching `IF-1\.[0-9]+` in
+    `alpha/thinking/identity-flows-from-the-persona.md` equals the number of questions 1 to 3
+    whose entry reads ANSWERED (3 when all are; a DEFERRED one is named in the pull request
+    with the plan it was deferred to), each of questions 1, 2 and 3 has an entry line, and the
+    line under `## 1.` reads `Status: WALKED`. What it shows if the work is missing or wrong:
+    no file, exit 2; a section with a status and no answers, a count of 0 against three
+    entries. Today (Pass 3): exit 2, the note does not exist.
     **Depends on:** IF.4 (the note exists; walk order); IF.D1; IF.D2 part (b).
     **Write-set:** `alpha/thinking/identity-flows-from-the-persona.md`; the parent plan (rows);
     this plan (Execution Log).
@@ -528,7 +671,8 @@ shape, Gates, and `python3 site/build.py --check` before the pull request.
     the answer to question 1.
     **Call chain:** a reader of `multi-device.md` → the pointer line → section 1.
     **Wiring check:** `grep -c 'identity-flows-from-the-persona' alpha/thinking/multi-device.md`
-    is 1 (0 today).
+    is 1 (0 today, run in Pass 3), and `grep -n` shows that line inside the block headed
+    "10.1 The key-hierarchy fork" (the heading is `:165` today), not elsewhere in the file.
     **Depends on:** IF.1a merged.
     **Write-set:** `alpha/thinking/multi-device.md`.
     **Risks:** a numeric section sign in the pointer would be resolved by the site build
@@ -540,18 +684,29 @@ shape, Gates, and `python3 site/build.py --check` before the pull request.
 - [ ] **IF.2 Devices: how one joins a persona, leaves it, and is lost.**
   **Goal:** settle adding a second device, removing one, a stolen one, and a restored one, on
   top of what is already decided (§ Decided already, items 9 and 10).
-  **Changes:** section 2; walk questions 4 to 7. Question 4 is the owner's walk item P1-4,
+  **Changes:** section 2; walk questions 4 to 7, then question 22 (what a restore gives back
+  inside a group, sent here by the identity-and-pairing plan's open question 13; it is put
+  after question 6 because its facts are question 4's and question 6's answers). Question 4
+  is the owner's walk item P1-4,
   moved here by the main session (ledger, 2026-12-21). Question 6 part a is put as pair 2:
   which stands. When question 4 is answered, the parent's open question 19 bullet for P1-4 is
-  marked answered with the answer id.
-  **Wiring check:** section 2 or section 3 of the note carries each of these four strings, each
-  on a line that also carries a state word, so that
+  marked answered with the answer id. Section 2 ends with a small table headed "Items other
+  plans sent here": one row per item below, with the question that covers it, its state and
+  its answer id. The table is what makes the check below a plain grep.
+  **Wiring check:** that table carries each of these strings as a row label, on a row that
+  also carries a state word, so that
   `grep -cE '<string>.*(OPEN|ANSWERED|DEFERRED)'` over the note is at least 1 for each:
   `revoking one client credential`, `root compromise or rotation`,
   `invite expiry and replay`, `whether the root signs invites` (the four items the
-  identity-and-pairing plan lists as out of scope and as questions 5, 6, 9 and 8 here, V28).
-  The same for `identity-and-pairing question 4`, `question 9` and `question 11`. All are 0
-  today.
+  identity-and-pairing plan lists as out of scope and as questions 5, 6, 9 and 8 here, V28;
+  the last two are answered in section 3, and their rows here say OPEN with "section 3"
+  until then), and `identity-and-pairing question 4`, `identity-and-pairing question 9`,
+  `identity-and-pairing question 11` and `identity-and-pairing question 13`. Also: the count
+  of distinct ids matching `IF-2\.[0-9]+` equals the number of questions 4 to 7 and 22 that
+  read ANSWERED, and no row of the table reads ANSWERED without an id. What it shows if the
+  work is wrong: a section that answers question 4 and never says what became of a stolen
+  phone's credential has no row for the first string, and the grep returns 0. Today (Pass 3):
+  exit 2 for each, the note does not exist.
   **Depends on:** IF.1a (who holds the root bounds every option here).
   **Write-set:** the design note; the parent plan; this plan.
   **Risks:** pair 2 may be one design or two, and a walk that assumes either reading decides it
@@ -566,16 +721,35 @@ shape, Gates, and `python3 site/build.py --check` before the pull request.
   `TU:122`): its issuer is decided (item 5); which of the persona's keys that is, is asked with
   question 8. How a social-app user is admitted by the enforcing relay stays the helpers
   plan's open question 1; this section gives it the fact it says it needs and no more.
+  Two rows carry more than a signer. The row "the card's chat section" is the
+  identity-and-pairing plan's open question 14, which that plan sends here and which gates
+  its M3.2b; it is asked in question 8's walk as its own message. The row "client credential"
+  also records which keys the root's signature binds (the MLS leaf key and the device key are
+  different keys in croft today, as that plan's Verified Assumptions record): the entry is
+  the third result of the D1 build, cited. If that build reports "two shapes that both work",
+  the choice is put in this walk after question 8, with the build's result as its facts.
   **Wiring check:** the table has a row for each of: client credential, invitation, the card's
   chat section, the primary-device statement, an identity mapping, a pairing record, a
-  persona-issued capability. A row with an empty "signed by" cell fails the check.
-  `grep -c 'IF-3\.[0-9]'` over the note is at least one per answered question.
+  persona-issued capability: seven rows, compared as a set of labels, so a missing row and an
+  extra unnamed one both fail. Each "signed by" cell names a key and cites an answer id or an
+  item of § Decided already; an empty cell, or one that reads "open" or "to be decided", fails
+  the check, and the section stays `Status: DRAFT`. The client credential row's "binds" cell
+  cites the D1 build's result or reads "waits on the D1 build", which also keeps the section
+  DRAFT. The count of distinct ids matching `IF-3\.[0-9]+` equals the number of ANSWERED
+  entries among questions 8 to 11 and the three extra cells of question 8. What it shows if
+  the work is wrong: a table that fills six signers and leaves the primary-device statement
+  for later fails on that cell, and section 4's open cell is then still open. Today (Pass 3):
+  exit 2, the note does not exist.
   **Depends on:** IF.1a, IF.2, IF.4 (the open cell); IF.D2 part (a). **For question 10 only:**
   a recorded result of the build half of identity-and-pairing D1, which that plan runs under
-  its agent decision 14. Question 10 is not put until that result is recorded. Questions 8, 9
+  its agent decisions 14 and 22 (22: once the parent is ACCEPTED, without waiting for the
+  delivery engine, and before this walk). Question 10 is not put until that result is
+  recorded. Questions 8, 9
   and 11 are walked without it; section 3 stays DRAFT with question 10 OPEN, and consumers of
   8, 9 and 11 build from those answers' ids. If the build says yes, question 10 is closed as
-  "not asked", with the result cited.
+  "not asked", with the result cited; its entry then reads `NOT ASKED`, a fourth state used
+  for this question alone, so the section can reach WALKED. This cannot deadlock: the
+  build waits on the parent ACCEPTED only, as this plan does, and on nothing of this plan.
   **Write-set:** the design note; the parent plan; this plan.
   **Risks:** a signer chosen for convenience keeps the root in daily use on a phone; each option
   states how often the root is touched. The D1 build is another plan's task; if it has not run
@@ -589,10 +763,18 @@ shape, Gates, and `python3 site/build.py --check` before the pull request.
   here: section 4 records that cell as "open, IF.3", and IF.3 fills it. When question 12 is
   answered, the parent's open question 19 bullet for P1-7 is marked answered with the answer
   id.
-  **Wiring check:** `grep -c 'IF-4\.[0-9]' alpha/thinking/identity-flows-from-the-persona.md`
-  is at least 2 and section 4's status line reads WALKED; the note does not exist today, so the
-  check can fail. That delivery-engine open question 3 and spec-proposals open question 10 cite
-  the answer ids is IF.7's check.
+  **Wiring check:** three parts, because this task also creates the note. (1) The opening
+  table: IF.D1's quote check passes on it (every quote found at the lines its row cites), and
+  the note's list of decided items has the same item numbers as § Decided already here, 1 to
+  13 today, compared as a set. (2) The three pairs are each present with both records quoted:
+  `grep -c '^- \*\*Pair [123]'` over the note is 3. (3) The count of distinct ids matching
+  `IF-4\.[0-9]+` equals the number of questions 12 and 13 that read ANSWERED (2 when both
+  are), the line under `## 4.` reads `Status: WALKED`, and the cell for who signs the
+  primary-device statement reads "open, IF.3" on a line of section 4. What it shows if the
+  work is wrong: a note created with section 4 and no opening table fails part 1 with no rows
+  to check; an answer recorded without its id fails part 3. Today (Pass 3): exit 2 for every
+  part, the note does not exist. That delivery-engine open question 3 and spec-proposals open
+  question 10 cite the answer ids is IF.7's check.
   **Depends on:** IF.D1 (the note's opening table), IF.D2 part (c); parent ACCEPTED. It does not
   depend on IF.3: the dependence the first draft carried is replaced by the open cell above.
   **Write-set:** `alpha/thinking/identity-flows-from-the-persona.md` (new); the parent plan
@@ -611,8 +793,14 @@ shape, Gates, and `python3 site/build.py --check` before the pull request.
   - **IF.5a The walk.**
     **Changes:** section 5; walk question 21 first, then questions 14 to 17 as its answer
     leaves them. Question 14 is put as pair 3: which stands.
-    **Wiring check:** `grep -c 'IF-5\.[0-9]' alpha/thinking/identity-flows-from-the-persona.md`
-    is at least one per answered question. The bare string "IF.5" already appears in the
+    **Wiring check:** question 21's entry is the first entry of section 5 and reads ANSWERED
+    before any of questions 14 to 17 does (its line comes first, and its id is the lowest
+    `IF-5.` id); the count of distinct ids matching `IF-5\.[0-9]+` equals the number of
+    questions 21 and 14 to 17 that read ANSWERED; a question that question 21's answer moved
+    to the product-shell plan reads DEFERRED and names phase S3. What it shows if the work is
+    wrong: a section that answers question 14 while question 21 is OPEN fails on the order,
+    which is the case IF.5's first risk describes. Today (Pass 3): exit 2, the note does not
+    exist. The bare string "IF.5" already appears in the
     people plan and the connections plan and proves nothing; that those plans cite the answer
     ids is IF.7's check.
     **Depends on:** IF.D3, IF.3 (who signs a mapping).
@@ -629,7 +817,8 @@ shape, Gates, and `python3 site/build.py --check` before the pull request.
     answer says, with the answer id.
     **Call chain:** a reader of E120 → the pointer → section 5.
     **Wiring check:** `grep -c 'identity-flows-from-the-persona' alpha/ROADMAP_TODO.md` is at
-    least 1 (0 today), and the line it finds is row E120.
+    least 1 (0 today, run in Pass 3), the line it finds is row E120 (`:252` today; `grep -n`
+    shows it begins `| E120 |`), and that line carries question 21's answer id.
     **Depends on:** IF.5a merged, question 21 ANSWERED.
     **Write-set:** `alpha/ROADMAP_TODO.md`.
     **Risks:** rewriting a roadmap row's ownership without the owner's answer; the edit quotes
@@ -643,9 +832,17 @@ shape, Gates, and `python3 site/build.py --check` before the pull request.
   holds 0001 to 0004 today), or direction that stays outside the spec in the design note.
   **Changes:** section 6, a table of answer against home; walk question 18 once, then any
   answer whose home is not obvious from it.
-  **Wiring check:** every ANSWERED id in sections 1 to 5 has exactly one row in the table: the
-  count of distinct `IF-[1-5]\.[0-9]+` ids in sections 1 to 5 equals the count of rows in
-  section 6.
+  **Wiring check:** every ANSWERED id in sections 1 to 5 has exactly one row in the table,
+  compared as sets and not as counts, since two wrong ids would still count right. The first
+  list is the distinct ids above section 6's heading:
+  `awk '/^## 6\./{exit} {print}' <note> | grep -oE 'IF-[1-5]\.[0-9]+' | sort -u`. The second is
+  the first cell of each row of section 6's table:
+  `awk '/^## 6\./{f=1} f' <note> | grep -oE '^\| IF-[1-5]\.[0-9]+' | grep -oE 'IF-[1-5]\.[0-9]+' | sort`.
+  `diff` of the two is empty, the second has no repeated line (`uniq -d` prints nothing), and
+  each row's home cell is one of three words: `spec proposal`, `croft ADR`, `design note`. What
+  it shows if the work is wrong: an answer with no home appears on one side of the `diff`;
+  an answer given two homes is printed by `uniq -d`. Today (Pass 3): exit 2, the note does
+  not exist.
   **Depends on:** IF.1a, IF.2, IF.3, IF.4, IF.5a.
   **Write-set:** the design note; the parent plan; this plan.
   **Risks:** drift into the spec by default. The standing answer is the owner's "I don't want to
@@ -657,9 +854,15 @@ shape, Gates, and `python3 site/build.py --check` before the pull request.
   answered with the id and the quote → the consumer task's gate, which cites the id.
   **Wiring check (per run, cannot pass empty):** for each answer id the run carries, and each
   consumer file that the answered question's "gates" line names,
-  `grep -c '<answer id>' <consumer file>` is at least 1 (0 in every consumer today); and no
+  `grep -c '<answer id>' <consumer file>` is at least 1 (0 in every consumer today: Pass 3 ran
+  `grep -c 'IF-[0-9]'` over the nine consumer files and the parent, 0 in each); and no
   question so closed still carries a BLOCKING or PHASE-GATED tag. The run's pull request names
-  the ids it carried.
+  the ids it carried. The run starts by writing down the pairs it owes (answer id, consumer
+  file), read from the "gates" and "informs" lines of the answered questions, and runs the
+  grep for each pair before editing, expecting 0; the same list is run again after. A pair
+  that already returns 1 before the edit means the id was written ahead of its answer, which
+  is the risk below, and the run stops there. The quote written into a consumer is compared
+  with the note's, character for character.
   **What IF.7 does not do:** write a build task into a sibling. Where an answer calls for a
   new build task, IF.7 files a stub in that plan's open questions (the answer id, what is
   owed, which task it would gate), and that plan's own session writes the task with its full
@@ -667,10 +870,14 @@ shape, Gates, and `python3 site/build.py --check` before the pull request.
   sibling's build task (agent decision 3).
   **Risks:** a consumer edited before its answer is merged builds on a draft; each run cites
   the merged commit of the note.
-  - **IF.7a (croft):** identity-and-pairing (open questions 2 to 7, 9 and 11, and the pointer
-    in its question 12; the M3.1 gate cites the answer ids it needs), delivery-engine (open
+  - **IF.7a (croft):** identity-and-pairing (open questions 2 to 7, 9 and 11, the pointer
+    in its question 12, its question 13 from question 22 here, its question 14 from the
+    card's-chat-section cell of IF.3, and a pointer in its question 15 to question 3's
+    answer; the M3.1 gate cites the answer ids it needs), delivery-engine (open
     question 3; M1.15a and M1.5a), people (its open questions 6, 7 and 8, and the second-kind
-    item PP.4 defers; PP.2a where questions 6 or 15 here change what a person's row shows).
+    item PP.4 defers; a stub in its open questions where the answer to question 6 or 15 here
+    would add to a person's row, since by that plan's agent decision no PP task waits on this
+    plan and its tasks are its own to change).
     **Write-set:** those three plan files. **Depends on:** the answer merged.
   - **IF.7b (croft and discovery):** croft `plans/2026-10-07-plan-connections-core.md` (open
     question 7), croft `TODO.md` (the `DeviceId` rename row, if question 7 here gives it an
@@ -690,11 +897,19 @@ shape, Gates, and `python3 site/build.py --check` before the pull request.
   it; worktree `worktrees/persona-identity` removed, after confirming every answer in the
   ledger is quoted in the committed note; Discoveries, each answering "which pass should have
   caught this?".
+  **Wiring check:** the outcome summary has one line for each of questions 1 to 22, each with
+  a final state (the set of numbers is compared, not the count), and no line reads OPEN; the
+  set of answer ids in the ledger equals the set in the note on discovery's main, read from
+  the merged commit and not from the worktree, before the worktree is removed;
+  `git -C <discovery> worktree list` no longer shows `persona-identity`. Removing the worktree
+  discards the untracked ledger, so `git status --porcelain` is read in it first and anything
+  it prints is accounted for. Today: the summary does not exist.
   **Write-set:** this plan; the parent plan; the true-up (only if allowed).
   **Depends on:** IF.1 to IF.7.
 
 **Exit.** The design note has six WALKED sections; every design question of the
-identity-and-pairing plan (its 2 to 7, 9 and 11, and the pointer in its 12), delivery-engine
+identity-and-pairing plan (its 2 to 7, 9 and 11, the pointer in its 12, and its 13 and 14),
+delivery-engine
 open question 3, spec-proposals open question 10, connections open question 7, people open
 questions 6, 7 and 8, and the two social-app pointers is answered in the owner's words, cited
 by answer id in the consumer, or explicitly deferred by the owner to a named plan; question 21
@@ -721,14 +936,20 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
 2. **Where does the root rest on a phone?** Facts: IF.D2 part (b) says whether a hardware-backed
    key can leave the hardware; the root is "the one backup", so it must be exportable to the
    archive. Decided already and not asked: a store-and-forward helper never holds usable keys
-   (item 11).
+   (item 11); where the sealed backup may be kept, and the three rules on it (item 13).
    Options: in app storage under a device-bound wrapping key; in hardware if exportable; shown
    once as words and not stored at all between uses. PHASE-GATED (IF.1); gates
    identity-and-pairing M3.1d and M3.5a.
 3. **What does a person see and do at first run?** A persona is made silently, or the person is
    told they are making an identity and asked to back it up before or after. PHASE-GATED (IF.1);
    gates identity-and-pairing M3.1d and the social-app plan's onboarding flow (flow 2 of its
-   A0 study; that plan does not cite this question today, and IF.7c adds the pointer).
+   A0 study; that plan does not cite this question today, and IF.7c adds the pointer). Two
+   sibling questions touch this one and are not the same question: the social-app plan's open
+   question 9 asks whether any milestone gains a first-run screen at all, and the
+   identity-and-pairing plan's open question 15 (what happens to a persona already on the
+   phone when an archive is restored) lists, as one of its options, that first run offers
+   "restore" before any root is made. Each is walked in its own plan; whichever is answered first
+   is shown as a fact in the other two walks.
 
 **IF.2, devices**
 
@@ -737,7 +958,10 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
    (how a second device joins a persona) moves into that plan's own design walk"). It is the
    same question as identity-and-pairing open question 4, which points here; it stays open
    until IF.2's walk. Facts: nothing today gives a second phone, or
-   `croft-peer`, a credential under the first phone's root. Options: the root is copied to each
+   `croft-peer`, a credential under the first phone's root. On record and common to both
+   options below: each device has its own key and carries a credential the root signs (the
+   2026-06-16 decision, pair 1; `P2:194`). Neither record says where the root key is when the
+   second device is added. Options: the root is copied to each
    device through the archive; or the root stays where it was made and signs a credential for
    each new device in an add-a-device exchange (the spec's "scanning a code, that the principal
    then attests", `P2:194`). Consequence: the first makes every device able to mint devices and
@@ -753,32 +977,62 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
    in the release note, or hold the ring out of the release until the ban is built (this is
    identity-and-pairing open question 9). Part b, the design the decision leaves: for a client
    whose credential the root signed, which of the persona's keys authors the ban, and whether
-   it is one act for the persona or one in each Group; asked after question 1, with what
-   `P2` §7.6.12 already fixes read first by IF.D1. PHASE-GATED (IF.2); gates
+   it is one act for the persona or one in each Group; asked after question 1. Facts, read in
+   Pass 3 (V34, V35): the lost-device case reuses the two-phase ban and builds no second
+   mechanism (item 9); the spec's section on it is written for a ban fact that "crosses the
+   governance threshold and folds" in a Group, and neither it nor the 2026-07-09 record names
+   the author of the ban of a persona's own client or says whether one act covers every
+   Group. So part b is open and is not a "which stands" question. PHASE-GATED (IF.2); gates
    identity-and-pairing M3.6 (its open question 9) and delivery-engine M2.7's coverage of an
    added device.
 6. **When everything is lost, or the root is stolen: which recorded decision stands, and what
    is still undecided?** Decided already and not asked: with no backup the path is social, a
    quorum vouching a new lineage, or a new persona (item 10). Three parts remain.
    Part a, all devices lost and an archive exists: pair 2 of § Decided already. The two records
-   may be one design (the archive is the "kept artifact" rung of the spec's ladder, `P2:1166`,
-   and "forward" means a fresh client key under the restored root) or two (the earlier
-   principle bars any one stored thing that is the whole persona). The owner is asked only
+   may be one design (the archive is the "kept artifact" rung of the spec's ladder, which is to
+   "retrieve a stashed full-entropy value", `P2:1166`, and "forward" means a fresh client key
+   under the restored root) or two (the earlier
+   principle bars any one stored thing that is the whole persona: recovery "never
+   re-materializes the whole authority as a single stealable point", `P2:1164`, and at the
+   social rungs the unlocking key "MUST NOT be held whole by any single party", `P2:1168`).
+   Each reading is given with the spec's own words for it, and neither is preferred here. The owner is asked only
    which stands. An earlier draft offered "rotate to a new root that the old one vouches for"
    and cited the spec for it; the spec does not say that (`P2:1164` rotates to "a fresh device
    key" and "extends the lineage"), so no option here is attributed to the spec beyond its own
    words.
    Part b, the root is stolen, not lost: neither record covers a root in someone else's hands.
-   Open; the options are stated in the walk, after IF.D1's table.
+   Checked in Pass 3 against the 2026-07-09 recovery plan and the spec's recovery section
+   (V35): the nearest things on record are a recovery fired "while the holder is in fact
+   fine" and an impostor vouch, both about a recovery group being misused, not about a copied
+   root. Open; the options are stated in the walk, after IF.D1's table.
    Part c, what the people who paired with the persona see after any of these (people open
    question 7 names this question as its home).
-   PHASE-GATED (IF.2); gates identity-and-pairing M3.5d, and what a person's row shows after
-   their root changes (people PP.2a, through its open question 7).
+   PHASE-GATED (IF.2); gates identity-and-pairing M3.5d. It informs, and does not gate, what
+   a person's row shows after their root changes: the people plan's open question 7 names
+   this question as its home and is ADVISORY there, and that plan has decided that no PP task
+   waits on it (V29); the answer is carried by IF.7a.
 7. **Who carries the rename of `DeviceId` to "client"?** True-up owner decision 10 files it as
    croft work; no plan or TODO carries it; it is 156 occurrences in 19 files by the
    identity-and-pairing plan's count. Options: one mechanical pull request before M3.1c; or the
    design and the code keep `DeviceId` until the wire-freeze. PHASE-GATED (IF.2); gates
    identity-and-pairing M3.1c (its open question 2).
+22. **What does a restore give back inside a group?** Added by Pass 3, and numbered last
+    because question numbers are stable. It is the identity-and-pairing plan's open question
+    13, which that plan's second pass raised and sent here: it says the design of one of its
+    options "belongs to the persona-identity plan's IF.2" and that "no question there asks this
+    one yet". Facts, as that plan records them: a restored client is a new member of each
+    group and can open nothing sealed before it rejoined (parent decision 32); to be in a
+    group again, someone already in it must add the new client, which needs the new client's
+    key package to reach that person; no task in the family builds that; the archive holds the
+    root, the mappings and the pairing records, and a pairing record holds no address.
+    Options, as that plan states them: (a) the second release restores the persona and the
+    people only, each group is entered again by a fresh invitation from a member, and the
+    screen and the release note say so; (b) getting back into groups is part of that release
+    and its design is done here, in section 2. Under (b) the design questions it raises are
+    added to IF.2's walk as new numbered questions, and the gap-analysis step and the quality
+    gates are run on the added part before they are walked. It is asked once, here, after
+    question 6, and the answer is carried to that plan's question 13 by IF.7a (agent decision
+    18). PHASE-GATED (IF.2); gates identity-and-pairing M3.4a, M3.5b, M3.5d and M3.6.
 
 **IF.3, signing**
 
@@ -787,14 +1041,28 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
    daily use). Two more cells of IF.3's table are asked in the same walk, each as its own
    message: who signs the primary-device statement (the cell IF.4 leaves open; spec-proposals
    open question 10), and which of the persona's keys issues a persona-issued capability (the
-   issuer is decided, item 5; helpers open question 1 waits on the fact).
-   PHASE-GATED (IF.3); gates identity-and-pairing M3.7a (its open question 7).
+   issuer is decided, item 5; helpers open question 1 waits on the fact). A third cell, added
+   in Pass 3: which key signs the card's chat section (identity-and-pairing open question 14,
+   which that plan sends here). Its fact, from that plan: the card carries addresses, so a
+   root signature needs the root each time a code is shown, and under one answer to question 4
+   a second phone would not hold the root.
+   PHASE-GATED (IF.3); gates identity-and-pairing M3.7a (its open question 7) and, through the
+   third cell, M3.2b (its open question 14).
 9. **What makes an invitation stale?** A time limit by the inviter's own clock, single use, a
    count, or until withdrawn; clocks are assertions in this design, so a time limit needs its
-   wording. PHASE-GATED (IF.3); gates identity-and-pairing M3.7a and M3.7b (its open
+   wording. On record, and deciding none of the options (V36): the owner's answer that a
+   device "has to consider its own local time as authoritative for its own operations"
+   (parent row 8); the spec's own clock rule is "held open for discussion" (`TU:120`), and the
+   lifetime of a persona-issued capability "waits on T7" (`TU:122`). Whether a time limit
+   stamped by the inviter and judged on the reader's device falls under the between-nodes half
+   of that rule is part of what is held open, and the walk says so.
+   PHASE-GATED (IF.3); gates identity-and-pairing M3.7a and M3.7b (its open
    question 6).
 10. **If a bare credential cannot carry the proof of descent, what is the credential?** Asked
-    only if the build half of identity-and-pairing D1 says no. A read cannot give that result,
+    only if the build half of identity-and-pairing D1 says no. On openmls 0.8.1 a proof of
+    2026-06-16 already says yes: a root-signed claim rode on a leaf and was checked by the
+    application (V32). What could still say no is a bound on length or openmls 0.10, and both
+    are results of the build. A read cannot give that result,
     so it is not IF.D2's; IF.3 does not put this question until the result is recorded (IF.3,
     Depends on), and the rest of IF.3 is walked without it. It is a wire-format choice ahead of
     the freeze. PHASE-GATED (IF.3); gates identity-and-pairing M3.1a (its open question 3).
@@ -845,14 +1113,18 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
     person's published record (`TU:119` names a did:webvh document as one realization of a
     published record and does not say the mapping lives there). Walked after question 21.
     PHASE-GATED (IF.5); gates the second kind of connection the people plan defers (its open
-    question 6; filed at PP.4) and E120.
+    question 6; filed at PP.4), E120, and the entry format of the archive's section for
+    identity mappings (identity-and-pairing M3.5b; by that plan's agent decision 17 the
+    section is versioned and holds no entries until this answer).
 15. **What does "attested at the comfort level of other personas" become in the product?**
     People open question 8 names this question as its home. Whether it is walked here or in the
     product-shell plan's phase S3 depends on question 21. A
     person marks a contact as verified; a pairing by scan counts as attestation and a typed
-    code does not; or nothing is shown until there is a use for it. PHASE-GATED (IF.5); gates
-    people PP.2a and PP.2b (the row's "how and when") and the social-app plan's people view
-    (A4).
+    code does not; or nothing is shown until there is a use for it. PHASE-GATED (IF.5). It
+    informs, and does not gate, the people plan's row (its open question 8 is ADVISORY, PP.2a
+    "shows provenance as recorded and claims nothing about attestation", and no PP task waits,
+    V29) and the social-app plan's people view (A4); the answer is carried by IF.7a and
+    IF.7c.
 16. **When a mapping exists, does calling's rule read it?** "A muted person cannot ring you"
     needs the persona and the account related (connections open question 7, which that plan
     also cross-references to people open question 4 on mute; the connections plan stays PARKED
@@ -861,13 +1133,23 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
     PHASE-GATED (IF.5); gates connections C6c.
 17. **Is a persona allowed to have no external identity at all?** The standing principle says
     no central authority is required. If yes, every feature that reads a mapping needs its
-    behaviour without one. PHASE-GATED (IF.5); gates people PP.1a and PP.3 (the projection
-    and the grant rule must hold for a person with no mapping).
+    behaviour without one. On record, and shown in the walk as facts: the persona "is its own
+    self-signed root, not the ATProto identity" (`TU:123`); the family's end goal is two phones
+    with "no component outside the two clients" (ledger, decision 1); the social app has no
+    account of any kind today (the helpers plan's open question 1); and the people plan builds
+    its projection "for a person with a pairing and no external identity". No sentence of the
+    owner's says in so many words that a persona may have none for good, which is why this is
+    still asked. PHASE-GATED (IF.5). It informs, and does not gate, people PP.1a and PP.3:
+    that plan has decided that no PP task waits on it (V29), and its open question 6 is the
+    one that waits on this answer.
 
 **IF.6, the record**
 
 18. **Does the standing answer on the spec still hold?** *"I don't want to pollute the spec at
-    this point"* (`TU:93`) was said before the messaging family existed. Options: it holds, and
+    this point"* (`TU:93`) was said before the messaging family existed. Also on record: the
+    owner "agreed" that the spec changes of M0.1 and M0.4 go "through a walked proposals
+    document" (parent row 39), so the path by which a spec proposal is made is decided; what
+    is asked here is only whether this design's answers take it. Options: it holds, and
     every answer stays in the design note until a later true-up; or answers that a second
     implementation would need (what a verifier checks on a credential) become spec proposals
     now. PHASE-GATED (IF.6); gates spec-proposals M0.1.
@@ -883,7 +1165,10 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
     IF.4's Risks. The owner may reverse this at the start of the walk.
 20. **Does this design also govern the calling app's identity now, or only the social app's?**
     The accepted session-state plan covers the atproto sign-in session; the one-stream plan
-    folds calling and chat into one app later. ADVISORY.
+    folds calling and chat into one app later. Decided already and not asked: the social app
+    is "designed as the eventual single Croft app" and the calling app retires when calling
+    lands in it (parent row 46). What stays open is whether the calling app, while it still
+    exists, is in this design's scope. ADVISORY.
 21. **Two plans design the link between an atproto account and a persona. Who owns which
     half?** Added by Pass 2. Facts (V27): phase S3 of croft
     `plans/2026-08-25-1-plan-product-shell-adoption.md`, "the E120 binding fact: DID ↔ persona
@@ -904,7 +1189,15 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
     persona's own signed mapping (what you assert about yourself); consequence: question 15
     moves to S3, and two documents must agree on one seam. (c) S3's design half is withdrawn
     into this plan and S3 keeps only the build; consequence: that plan is edited and E120's
-    "Retire by" changes. PHASE-GATED (IF.5; asked first in that walk); gates IF.5a's scope,
+    "Retire by" changes. One owner answer bounds all three options: on 2026-08-26 the owner
+    decided that S3's ADR "decides the fact shape, with the lean toward specializing `Vouch`
+    recorded", with the reason *"I like [specialize] but I'm not sure yet based on how it's
+    used"*. Under options (a) and (b) that stands as it is: IF.5's walk does not choose the
+    fact's shape, and section 5 says so. Option (c) would move that choice out of the ADR, so
+    choosing (c) supersedes the 2026-08-26 answer, and it is put to the owner as superseding,
+    with both quotes, never as a consequence left unsaid. The owner's other answer there,
+    that the proposal for connect lives in croft and the owner carries it, is untouched by
+    every option. PHASE-GATED (IF.5; asked first in that walk); gates IF.5a's scope,
     IF.5b, questions 14 to 16, and phase S3 of that plan. connect's `TODO.md` expects S3's
     proposal and is not edited by this plan under any option.
 
@@ -926,7 +1219,7 @@ Decided by agent (listed so the owner can override):
    question 7 decides about the code's names, because the note is read against Part 2.
 6. Decided by agent: answers are numbered `IF-a.n` (section, then order) in the note and cited
    that way, because "decision N" already means two different lists in this family.
-7. Decided by agent: no recommendation is written into this file for questions 1 to 21, because
+7. Decided by agent: no recommendation is written into this file for questions 1 to 22, because
    the facts that would ground one are Phase 0's and have not been read.
 8. Decided by agent (main session, ledger 2026-12-21): the owner's walk items P1-4 and P1-7 are
    walked here as questions 4 and 12, and IF.4 is walked first; see question 19.
@@ -962,6 +1255,28 @@ Decided by agent (listed so the owner can override):
 17. Decided by agent (Pass 2): whether an answer has been carried is read by `grep` for its id
     in each consumer, not kept in a table, because a table would be a fourth file in every
     IF.7 run and could disagree with the consumers.
+18. Decided by agent (Pass 3): the identity-and-pairing plan's open question 13 (what a
+    restore gives back inside a group) is walked here as question 22, in IF.2 after question
+    6, and its question 14 (which key signs the card's chat section) as a cell of question
+    8's walk, because that plan sends both here and one owner question should be asked once.
+    That plan's question 13 does not yet say "walked there"; that line is that plan's to
+    change (listed for it in the Pass 3 entry).
+19. Decided by agent (Pass 3): the design note is written to one small format (numbered
+    section headings, a `Status:` line, one entry line per question with its state and answer
+    id), because every wiring check here is a grep or a read by set, and a check written
+    against free prose either cannot fail or fails on wording.
+20. Decided by agent (Pass 3): each task runs its wiring check before it writes and records
+    the failing result, because that is the test-first rule applied to a document; and a row
+    owed by the supersession rule is written by IF.7b, because croft `TODO.md` is already in
+    its write-set and IF.7a and IF.7c stay at three files.
+21. Decided by agent (Pass 3): where a question here informs a people-plan task and that plan
+    has decided nothing of its own waits, this file says "informs" and not "gates"
+    (questions 6, 15 and 17), because that plan has passed its third pass with that decision
+    listed for the owner's override, and two plans stating opposite gates is a defect in
+    both. If the owner overrides the people plan's decision, these three lines change back.
+22. Decided by agent (Pass 3): a spec chapter is written `Part 2 §N` in the design note and
+    the note has no dotted heading, because the site build tries the note's own numbered
+    headings before the spec's, and a bare whole number would link to the note in silence.
 
 ## Review Log
 
@@ -1197,55 +1512,232 @@ plans.
 - parent: open question 19's two re-pointed bullets are closed by IF.4 and IF.2; nothing is
   owed before the walk.
 
+### Pass 3: Quality Gates — 2026-12-21
+Run by a fresh agent (general-purpose, model fable) that did not write the plan; edits
+re-checked and committed by the main session.
+Deliverable: one design note, `alpha/thinking/identity-flows-from-the-persona.md`, with six
+walked sections in which every identity question the family's plans wait on is answered in the
+owner's quoted words under an answer id; observed when each consuming plan's open question
+cites that id (a grep per id per consumer, 0 everywhere today) and the pull request's
+`build + broken-ref gate` job is green.
+Spot-check: discovery worktree HEAD `0b2478b`, croft worktree HEAD `4dd0435` (origin/main
+`1c3be6b` and `a5a154f`, unchanged). Since Pass 2's vetting read: one discovery commit (this
+plan's Pass 2) and eight croft commits (the second passes of six siblings, one follow-up to
+the helpers plan, and the people plan's third pass). Re-opened: `croft:ffi/src/session.rs:118-144` and
+`croft:ports/store-redb/src/fold_derived.rs:278-292` (lines as cited);
+`croft:docs/adr` (0001 to 0004) and no `croft:docs/proposals`; `site/build.py`,
+`site/resolver.py`, `.github/workflows/pages.yml:18-34`; parent rows 8, 16, 17, 27, 30, 32, 33,
+39, 40, 46 and 58; the identity-and-pairing, people, delivery-engine, social-app, helpers,
+connections and product-shell plans wherever they name this plan. Read in full for the first
+time by any pass of this plan: `alpha/plans/2026-07-09-proof-experiments-a11-and-recovery.md`
+(670 lines), `P2` §7.6.12 (`:1507-1513`), `P2` §7.3.9 whole (`:1156-1176`),
+`alpha/Proofs/lineage-groups/T1_LINEAGE_CREDENTIAL_FINDINGS.md` (64 lines), and
+`beta/DECISIONS.md` again (185 lines by `wc -l`). The identity-and-pairing plan was being
+edited by another session during the read; it is cited by heading. No design question was
+answered and no recommendation was added.
+**TDD ordering:**
+- No task writes code, so the test-first rule is applied to the wiring checks: a new common
+  field has every task run its check before writing and record the failing result, stop if it
+  already passes, and run it again after (agent decision 20).
+- Each wiring check now says what it returns if the work is missing or wrong, and what it
+  returned today.
+- IF.8 had no check; it has one (a line per question 1 to 22 compared as a set, the ledger's
+  ids against the merged note's, the worktree gone).
+**Tests that can fail:**
+- Dry-run today, with results: the note does not exist, so every grep over it exits 2 ("No
+  such file or directory"), which the plan now names as a failure and not a zero; IF.1b's
+  grep over `alpha/thinking/multi-device.md` returns 0; IF.5b's over `alpha/ROADMAP_TODO.md`
+  returns 0, and row E120 is `:252`; IF.7's `grep -c 'IF-[0-9]'` returns 0 in each of the nine
+  consumer files and the parent; `grep -n 'DeviceId' croft:TODO.md` returns 0 lines; the
+  `DeviceId` count is still 156 lines in 19 files; the session-state plan's count is 0; the
+  parent's count for V19 is 15; `grep -n 'alpha/plans' site/build.py` returns nothing;
+  `alpha/thinking/` holds 44 files; no worktree `persona-identity`; open pull requests are
+  discovery 89 and croft 39 only (`gh pr list`, read-only).
+- `python3 site/build.py --check` could not be run: the `markdown` module is not installed
+  under any `python3` here and nothing was installed. The gate's rules were confirmed by
+  reading the resolver instead, and V26 says "not observed".
+- Quotes: a script compared 56 quoted strings of § Decided already, the pairs, the questions
+  and the Verified Assumptions with their source files; 55 matched and one was a paraphrase in
+  quotation marks (V28, reworded). A second run over the 46 strings this pass added matched
+  all. The same check is now IF.D1's check on the note's opening table.
+- Counts replaced by sets or distinct ids: IF.1a, IF.2, IF.3, IF.4, IF.5a count distinct
+  answer ids against ANSWERED entries; IF.6 is a `diff` of two id lists plus `uniq -d`; IF.3
+  compares seven row labels as a set and fails on a cell that reads "open".
+- A check that a stub would pass: "status line reads WALKED" alone. Every walking task now
+  ends with a read by set of the ledger's ids and words against the note's.
+- IF.2's four literal strings: made plausible by naming where they are written (a table
+  "Items other plans sent here" at the end of section 2), so the check does not depend on
+  prose wording.
+- IF.7 writes down the (id, consumer) pairs it owes and greps each before editing, expecting
+  0; a pair already at 1 stops the run.
+- Mutation testing: stated as not applicable, with the reason (no logic is written).
+**Observability:**
+- No runtime behaviour changes. In place of logging, a common field names the three records
+  each task leaves in its pull request (the section's `Status:` and per-question lines, the
+  parent's row numbers, an Execution Log line with ids, pull request and merge commit).
+**Debugging readiness:**
+- Three checkpoints added: after Phase 0 (the table against § Decided already and § Open
+  Questions), after each section's merge (its IF.7 run), before IF.6 (the set of ANSWERED
+  ids). A task with no Execution Log line has not run.
+- A fourth entry state, `NOT ASKED`, for question 10 alone, so section 3 can reach WALKED when
+  the D1 build says yes; the wait on that build is shown not to deadlock (it waits on the
+  parent ACCEPTED only, by that plan's agent decision 22).
+**Validation calibration:**
+- Narrow for every task, as declared; unchanged. No task writes to an external system; the
+  only outward acts are pull requests, which the workspace rules cover (push and open, ask
+  before merging).
+- The site gate's local run has a stated precondition and a stated way to fail loudly when
+  the dependency is absent; the pull request's job is the run that binds.
+- Write-sets: IF.1a, IF.2, IF.3, IF.4, IF.5a, IF.6 three files each; IF.1b and IF.5b one;
+  IF.7a, IF.7b, IF.7c three each. The supersession rule's `TODO.md` row was a possible fourth
+  file for IF.7a and IF.7c; it is now written by IF.7b, whose write-set holds that file.
+**Concurrency honesty:**
+- Map confirmed; sequential plan. No parallel set is worth declaring: the three Phase 0 reads
+  all write into this file, and every design task writes the one note.
+**Discovery (if Phase 0 exists):**
+- IF.D1: partly resolved now. Read: the register, §7.3.9, §7.6.12, the recovery experiments
+  plan, the 2026-06-16 decision in full. Results V34 and V35, item 13 of § Decided already,
+  the reuse rule in item 9, the second half of pair 1. It gained a check that can fail (the
+  quote check). Still to read at execution: the true-up's whole owner-decision list, the
+  parent's log and the ledger as a table, both copies of the identity note and the resilience
+  note beyond the cited lines, rows E12 and E64, croft's 2026-09-08 pairing decisions, ADR
+  0003. Disposition keep-as-fixture, unchanged.
+- IF.D2 part (a): resolved now by citation (V32): on openmls 0.8.1 identity bytes can carry a
+  root-signed proof, checked by the application; the credential content has no bound at the
+  type. What remains is the D1 build, another plan's. Part (c): resolved now by reading (V33):
+  the resolver port and its registry can hold several devices under one principal and nothing
+  feeds them one. Part (b): not run; it is a read of the platform's published documentation,
+  an accepted source under the global rules, left to execution. Disposition throwaway,
+  unchanged.
+- IF.D3: not resolved now (it reads the connect repository and two notes in full).
+  Disposition keep-as-fixture, unchanged. It reads the did:webvh method from the notes only,
+  and says so; the walk of question 14 therefore rests on notes, as the task already states.
+**Coherence:**
+- Open questions checked against the record for whether each was already decided. Found
+  decided and moved: where a backup may be kept, and the three rules on it (item 13; question
+  2 no longer leaves it implied). Found decided in part and stated as facts, the question
+  kept: question 5 part b (no second mechanism; the author of the ban is not on record);
+  question 20 (one app in the end, parent row 46); question 18 (spec proposals go through a
+  walked proposals document, parent row 39). Found not decided, with the nearest record now
+  shown: question 6 part b (a stolen root), question 9 (clocks: parent row 8, `TU:120, 122`),
+  question 17 (the record implies a persona needs no external identity; no sentence of the
+  owner's says so). Questions 1, 3, 4, 7, 8, 10 to 16 and 21: no deciding record found in what
+  was read.
+- "Which stands" questions checked for leaning. Pair 1 quoted only the seed half of the
+  2026-06-16 decision; the same decision also has a root key that signs in the live path, now
+  quoted. Question 6 part a gave the one-design reading two supports and the two-design
+  reading none; each now has the spec's words.
+- Question 21's options checked against the product-shell plan's phase S3 and its owner
+  answers. Option (c) would move the choice of the fact's shape out of S3's ADR, which the
+  owner assigned to that ADR on 2026-08-26; the question now says (c) supersedes that answer
+  and is put as superseding. Options (a) and (b) leave it standing.
+- Carried in from sibling vettings (ledger, "From identity-and-pairing vetting" and "From
+  people vetting"): sixteen open questions there, not twelve; question 22 added (that plan's
+  13); the card's-chat-section cell and the "binds" cell in IF.3 (that plan's 14 and its D1
+  build); question 14 names M3.5b; D5's widened scope in IF.D2 part (b); questions 6, 15 and
+  17 now say "informs" where they said "gates" a people-plan task (agent decision 21).
+- Scope: nothing found that does not serve the deliverable. The note's format rules are the
+  smallest set the checks need.
+- Hedges: none found in live text (searched "consider", "may need", "TBD", "grep to
+  confirm", "probably", "likely"). The one "not run" (the site check) is now a stated result.
+- Superseded text replaced in place: the status line, the count of the sibling's questions,
+  V26, V28 to V30, the "Not verified" paragraph, IF.3's reference to agent decision 14, the
+  people-plan gates, § Next pass.
+**Documentation impact:**
+- Every file in § Documentation Impact has a task that edits it, in the task that makes its
+  reference stale; no closing docs task. `alpha/README.md` draws a partial tree of the
+  thinking notes and is owed nothing. Reverse search for answer ids re-run (0 in ten files).
+**For other plans or tooling (not edited here):**
+- identity-and-pairing: its open question 13 should say it is walked in this plan's IF.2 as
+  question 22, and its question 14 that it is a cell of question 8's walk; its Documentation
+  Impact still says "its IF.1 creates it" (it is IF.4); its out-of-scope paragraph still says
+  IF.7a adds a task "with full fields" (IF.7 files a stub); its M3.1 gate names sections
+  WALKED where this plan gates on answer ids.
+- social-app: its open question 9 (a first-run screen) and this plan's question 3 touch; a
+  cross-reference there is IF.7c's, after the walk.
+- people: if the owner overrides its decision that no PP task waits on this plan, questions
+  6, 15 and 17 here change back to "gates".
+- product-shell-adoption: phase S3's write-set names ADR 0004, which is taken; it does not
+  name this plan. Both wait on question 21.
+- discovery site: `site/build.py:16` and `site/README.md:109` say `markdown==3.7`;
+  `site/requirements.txt` pins 3.8.1.
+**Needs the owner, or a restructure:**
+- No restructure is proposed. One thing is the owner's to see: question 22 is a new owner
+  question in this plan, and its option (b) would add design work to IF.2 that no pass has
+  reviewed; the plan says that work gets the gap-analysis step and the quality gates before
+  it is walked.
+**Confirmed ready:** yes, to start, and nothing starts before the parent plan is ACCEPTED
+(the parent's own question, ledger P1-1). No owner question of this plan is BLOCKING.
+PHASE-GATED, each walked in and gating the end of the task named: IF.4, questions 12 and 13;
+IF.1 (IF.1a), questions 1, 2 and 3; IF.2, questions 4, 5, 6, 7 and 22; IF.3, questions 8, 9,
+10 (asked only if the D1 build says no) and 11; IF.5 (IF.5a), questions 21 (first), 14, 15,
+16 and 17; IF.6, question 18. ADVISORY: question 20. Settled by agent decision and open to
+override: question 19.
+
 ## Execution Log
 
 (empty)
 
 ## Next pass
 
-Paste: `/phase-plan pass3 /Users/cpettet/git/chasemp/CroftC/worktrees/drystone-apply/discovery/alpha/plans/2026-12-21-plan-identity-flows-from-the-persona.md`
+Paste: `/phase-plan execute /Users/cpettet/git/chasemp/CroftC/worktrees/drystone-apply/discovery/alpha/plans/2026-12-21-plan-identity-flows-from-the-persona.md`
 
-- **Plan path:** as above. **Pass file:** `skills/phase-plan/pass3.md`.
+- **Plan path:** as above. **Pass file:** `skills/phase-plan/execute.md` (its § Discovery
+  Exemption is read before Phase 0). The planning passes are complete: Pass 1 with its
+  gap-analysis step, Pass 2, Pass 3 (2026-12-21).
 - **Base:** discovery `origin/main` `1c3be6b` (re-check: `git -C <discovery worktree> rev-parse
-  origin/main`), worktree HEAD `2e7dbea` when Pass 2 was vetted; croft `origin/main` `a5a154f`,
-  worktree HEAD `5f4a25a`. **Branch and worktree:** `claude/drystone-apply`,
-  `/Users/cpettet/git/chasemp/CroftC/worktrees/drystone-apply/discovery`; pull request 89
-  (croft 39 carries the sibling plans). The family is twelve plans.
-- **Locked decisions:** § Decided already, items 1 to 12; the owner's choice that this is its
+  origin/main`), worktree HEAD `0b2478b` when Pass 3 read it; croft `origin/main` `a5a154f`,
+  worktree HEAD `4dd0435`. The plan itself is on `claude/drystone-apply`, pull request 89, not
+  yet merged (croft 39 carries the sibling plans). **Branch and worktree for the walk:** a new
+  worktree `worktrees/persona-identity/discovery`, branch `claude/persona-identity`, cut from
+  `origin/main` after pull request 89 is merged, with a `FEATURE.md` and the walk ledger beside
+  it. It does not exist today (`git worktree list`, run in Pass 3). The family is twelve
+  plans.
+- **Before the first task starts:**
+  1. The parent plan is ACCEPTED (its M0.6). Every task here waits on it, Phase 0 included
+     (ledger P1-1, "12"). This is the only thing that blocks the start, and it is the
+     parent's question, not one of this plan's.
+  2. Pull requests discovery 89 and croft 39 are merged, so the plan and its siblings are on
+     main.
+  3. No owner question of this plan is BLOCKING. Questions 1 to 18, 21 and 22 are PHASE-GATED,
+     each by the walk that asks it; question 20 is ADVISORY; question 19 is settled by agent
+     decision and open to the owner's override at the start of the first walk.
+- **Order of the first tasks:**
+  1. IF.D1: finish the reading Pass 3 did not do (its "Still to read" line), build the table,
+     run the quote check, and fix in this file any decision the table finds that is still
+     asked.
+  2. IF.D2: part (b), the read of the platform's documentation; parts (a) and (c) are
+     answered (V32, V33) and are re-read for drift only.
+  3. Checkpoint 1: the table against § Decided already and § Open Questions.
+  4. IF.4, walked first: create the note, then question 12, then question 13, one per
+     message. Its wiring check is run before writing and must fail.
+  5. IF.7 for section 4 (delivery-engine open question 3, spec-proposals open question 10).
+  6. IF.D3 may run at any point before IF.5a. Then IF.1a, IF.1b, IF.2, IF.3, IF.5a, IF.5b,
+     IF.6, each followed by its IF.7 run, and IF.8.
+- **Locked decisions:** § Decided already, items 1 to 13; the owner's choice that this is its
   own design-only plan (ledger P1-3, "8"); that every task here waits on the parent ACCEPTED
   (P1-1, "12"); that the people plan is the home of the social graph and the connections plan
-  stays PARKED (P1-2); the parent's decisions 16, 17, 27, 30, 32, 33, 39; the owner's answers
-  recorded in the product-shell plan for its phase S3. Not reopened by a reviewer. The three
-  pairs shown side by side are not locked either way: they are the owner's to rule on.
-- **Open items:** questions 1 to 18, 20 and 21, all for the walks this plan schedules (4 is the
-  old P1-4, 12 the old P1-7; 1, 6 part a and 14 are "which stands" questions; 21 is new in
-  Pass 2 and is walked first in IF.5); question 19 is settled by agent decision, IF.4 first,
-  open to the owner's override; agent decisions 10 to 17 are new and open to override; the
-  items "for other plans" in the Pass 2 entry are not yet made in those files.
+  stays PARKED (P1-2); the parent's decisions 8, 16, 17, 27, 30, 32, 33, 39, 40 and 46; the
+  owner's answers recorded in the product-shell plan for its phase S3 (the ADR decides the
+  fact's shape; the proposal lives in croft). The three pairs shown side by side are not
+  locked either way: they are the owner's to rule on.
+- **Open items:** the owner's questions, by the task that walks each (§ Open Questions has the
+  full text): IF.4 walks 12 and 13; IF.1a walks 1 (pair 1), 2 and 3; IF.2 walks 4, 5, 6 (part
+  a is pair 2), 7 and 22; IF.3 walks 8 (with three extra cells), 9, 10 (only if the D1 build
+  says no) and 11; IF.5a walks 21 first, then 14 (pair 3), 15, 16 and 17; IF.6 walks 18;
+  question 20 is ADVISORY. Agent decisions 1 to 22 are open to override; 18 to 22 are new in
+  Pass 3. The items "for other plans" in the Pass 2 and Pass 3 entries are not made in those
+  files by this plan.
 - **Standing commit OK:** none recorded for this plan.
-- **Risk targets for the quality gates, in order:**
-  1. Any question that still asks what the record decides. IF.D1 has not run; Pass 2 read
-     `beta/DECISIONS.md` in full but not the 2026-07-09 recovery experiments plan, the whole of
-     either identity note, or `P2` §7.6.12. Check questions 2, 5 part b, 6 parts b and c, 9
-     and 17 against those.
-  2. Whether each "which stands" question states both records in their own words and leans
-     toward neither (question 6 part a offers two readings; check that neither is favoured).
-  3. Wiring checks: each grep in IF.1a, IF.2, IF.3, IF.4, IF.5a, IF.6 and IF.7 is written
-     against a note that does not exist. Check that each can fail, and that IF.2's four
-     literal strings are ones the note's author would plausibly write on one line with a state
-     word.
-  4. Write-sets after the splits: IF.1a, IF.2, IF.3, IF.4, IF.5a, IF.6 are three files each;
-     IF.1b and IF.5b one; IF.7a, IF.7b, IF.7c three each. The supersession rule lets an IF.7
-     run add a `TODO.md` row in a consumer's repository; check that does not make a fourth.
-  5. The site gate as stated in § Delivery shape: `python3 site/build.py --check` was not run
-     in Pass 2. Run it read-only and confirm the stated rules against its output, including
-     that a section sign followed by a word is not treated as a reference.
-  6. The order of probes: IF.D2 part (b) reads platform documentation on the web; confirm that
-     is acceptable under the workspace's rules for a discovery task, and that question 10's
-     wait on another plan's build cannot deadlock (that plan's D1 build waits on the parent
-     ACCEPTED only).
-  7. Question 21's three options: confirm against the product-shell plan's full S3 text and
-     its owner answers that no option contradicts an answer already recorded there.
-- **Deliverable of Pass 3:** a `Pass 3: Quality gates` entry, with the plan confirmed ready or
-  the gaps named. **Done when:** every gate is answered for every task and lettered part, or
-  the gap is an open question or a discovery task.
+- **Risks carried into execution:**
+  1. `python3 site/build.py --check` has never been run against a note by this plan's
+     authors or reviewers (V26); the first section's pull request is the first observation of
+     that gate on this note.
+  2. The D1 build belongs to the identity-and-pairing plan; if it has not recorded its four
+     results when IF.3 starts, question 10 and the "binds" cell stay open and section 3 stays
+     DRAFT.
+  3. Sibling plans were being edited while Pass 3 read them; V28 to V30 are re-read at the
+     start of execution.
+- **Deliverable of execution:** the design note with six WALKED sections, every answer
+  carried into its consumer by id, and this plan closed by IF.8. **Done when:** § Phases,
+  Exit.
