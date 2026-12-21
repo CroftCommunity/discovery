@@ -269,7 +269,7 @@ resolves. This file keeps what is common to all of them.
 | 3 | Real constraints | croft | `plans/2026-12-21-plan-real-constraints.md` | MR | DRAFT |
 | 4 | Test rig | croft | `plans/2026-12-21-plan-test-rig.md` | MH | DRAFT |
 | 5 | Delivery engine | croft | `plans/2026-12-21-plan-delivery-engine.md` | M1, M2, M4 | DRAFT |
-| 6 | The social app | croft | `plans/2026-12-21-plan-social-app.md` | every milestone with a screen | DRAFT, new material, not yet walked |
+| 6 | The social app | croft | `plans/2026-12-21-plan-social-app.md` | every milestone with a screen | DRAFT, walked 2026-12-21 (decisions 45–51) |
 | 7 | Social graph | croft | `plans/2026-10-07-plan-connections-core.md` | pairing as adding a person to your graph; the people view | PARKED 2026-10-27; reviving and widening it is an owner walk, not done here |
 | 8 | Identity and pairing | croft | `plans/2026-12-21-plan-identity-and-pairing.md` | M3 | DRAFT |
 | 9 | Release path | croft | `plans/2026-12-21-plan-release-path.md` | M0.5 and every release | DRAFT |
@@ -360,6 +360,13 @@ header. A decision is recorded once, here, and cited by row from the children.
 | 42 | 2026-12-21 | an open messenger as the base | "I think arcane chat is maybe our best bet on adopting as a starting place for app design on android in terms of flow and usability …", then, after the fork was measured as feasible (about 137 engine calls): "can we just use lessons from their app to start our own from scrach and put in onlyl what we need for each milestone but lean on their UI/UX thinking?" → our own Android shell on the existing core, built per milestone, informed by ArcaneChat / Delta Chat and Briar; read for approach, never copy; no fork | a trial of the fork first; the owner chose our own app |
 | 43 | 2026-12-21 | the social graph | "when yo uare signing to exchange w/ a person you are really adding them to your own social graph, we want that view as well" → the people view is a first-class surface; the parked connections plan is its home, to be revived and widened in an owner walk | — |
 | 44 | 2026-12-21 | the family of plans | "a" → this file becomes the parent; the milestone tasks move unchanged to child plans in the repositories that own the work; new material only in the social-app and social-graph plans, each walked before it is accepted | (a) |
+| 45 | 2026-12-21 | social app: replace the module or start beside it | "a" → rebuilt in place in `android/social`, keeping the module, its app identity and its tests; every screen new | (a) |
+| 46 | 2026-12-21 | social app: one app in the end, or two | "a" → designed as the eventual single Croft app, rooted on people and conversations with room for a call action; no calling work in the app plan; the calling app retires at the one-stream plan's R5 | (a) |
+| 47 | 2026-12-21 | social app: name | "a" → "Croft" ("(dev)" on development builds), beside "Croft Call" until calling folds in | (a) |
+| 48 | 2026-12-21 | social app: look | "d" → Croft's existing visual language (tectonic palette, contrast and copy rules) carried to Android; layout and flow informed by ArcaneChat | (d) |
+| 49 | 2026-12-21 | social app: studying the borrowed flows | "b and sure to installed on test device but then I think still a will need to ahppen in smaller scopes as we go through and learn for each milestone" → all seven flows studied up front; ArcaneChat installed on a test device for it; each milestone re-studies its own flows in a smaller scope | (a); the owner chose (b) plus per-milestone re-study |
+| 50 | 2026-12-21 | social app: who plans the people view | "a" → the social-graph plan owns the facts and rules; the app plan owns the screen and its wording | (a) |
+| 51 | 2026-12-21 | social app: surfaces per milestone | "a" → the eight-row table in the app plan, with a simple people list (paired people, each with "remove") arriving in M2 and growing into the full people view in M3 | (a) |
 
 ## Open questions (living)
 
@@ -496,3 +503,9 @@ identified academic versus functional realities."*
   One reviewer error surfaced and was corrected to the owner: under M8 the owner was told a
   command-line chat client already exists; it does not, and task M2.2 builds it. Nothing is
   started. All plans stay DRAFT.
+- **Pass 3, 2026-12-21 (the social-app plan walked).** Six items, one per message, all answered;
+  decisions 45–51. The app is rebuilt in place in the existing module, named "Croft", designed
+  as the eventual single app, in Croft's existing visual language, with its flows studied from
+  ArcaneChat, Delta Chat and Briar and never copied, and a simple people list in the first
+  release. Still owed before ACCEPTED can mean the whole family: the walk that widens the
+  social-graph plan.
