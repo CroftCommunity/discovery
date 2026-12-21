@@ -2,14 +2,15 @@
 
 date: 2026-12-21
 **Status: DRAFT.** Nothing below is started. Pass 1 and its gap-analysis step done 2026-12-21;
-Pass 2 (independent review) done 2026-12-21; next Pass 3 (quality gates). This is one plan of a family; it was split out of
+Pass 2 (independent review) done 2026-12-21; Pass 3 done 2026-12-21 (quality gates). Open Questions 1 was
+answered by the owner the same day: this plan waits on the parent's ACCEPTED. This is one plan of a family; it was split out of
 the parent on 2026-12-21 at the owner's direction ("this is a family of plans … we could refactor
 how the plans are laid out and linked"), moving text without changing any decision.
 **Parent:** discovery `alpha/plans/2026-11-29-plan-async-messaging-base-case.md` — the scene, the standing principle, the scenario ladder
 (B0…B+8), the milestone order, the Decision log ("plan decision N" below means a row of the
 parent's log), the open questions and the learnings. Read it first.
 **Serves:** parent milestone M0 (tasks M0.1–M0.4).
-**Waits on:** true-up item 39 (T7), which is held; the owner, for each walk.
+**Waits on:** the parent plan ACCEPTED (M0.6; owner, 2026-12-21, walk item P1-1: "12", looking may start and building waits, and spec drafting is not looking); true-up item 39 (T7), which is held; the owner, for each walk.
 **Standing principle (first line of every milestone):** all with local authority, REQUIRING no
 central authority or processing, BUT able to leverage it when desired.
 **Evidence:** every Success and Exit states `tag (fidelity rung, stand-ins)` in the spec's A.9
@@ -46,7 +47,11 @@ Checked 2026-12-21 against discovery `origin/main` `1c3be6b` and croft worktree 
 re-checked in Pass 2 the same day with discovery worktree HEAD at `392d3b6` (two plan-only
 commits ahead of `origin/main`, pull request 89 open) and croft `origin/main` `a5a154f`, worktree
 HEAD `4a7cb92` (croft pull request 38 merged, 39 open). No file under `beta/`, `site/`,
-`.github/`, croft `core/` or `android/` changed between those commits. `P2` is `beta/drystone-spec/part-2-certifiable-design.md`;
+`.github/`, croft `core/` or `android/` changed between those commits. Re-checked in Pass 3 the
+same day: discovery `origin/main` still `1c3be6b` (`git ls-remote`), worktree HEAD `549411d` (the
+Pass 2 commit; the only file changed since `392d3b6` is this plan); croft `origin/main` `a5a154f`,
+worktree HEAD `b62c14c` (two sibling plan files changed since `4a7cb92`, nothing under `core/`,
+`android/`, `ffi/` or `ports/`). Rows 29 to 36 are Pass 3's. `P2` is `beta/drystone-spec/part-2-certifiable-design.md`;
 `TU` is `beta/drystone-spec/proposed-changes-2026-10-implementation-trueup.md`. Anything not
 listed here is unverified.
 
@@ -66,7 +71,7 @@ listed here is unverified.
 | 12 | The follow-policy grammar exists only in `alpha/thinking/the-shape-of-disagreement.md:113-131`; its header (l.8) says "Nothing here is committed to Part 2"; `follow_canonical` is described there as "smaller-hash" (l.120) | Read l.1-12 and l.113-131. `grep -rIl follow_canonical`: 4 files in discovery (that note, this plan, the parent, the grounding review), 0 in croft |
 | 13 | chat-core has `Standing{Seated, PendingResolution, Voided}` (`core/chat-core/src/model.rs:37-46`), `OPTIMISTIC` as the only send state (l.76) and `fork: Option<String>` (l.97) | Read those lines in the croft worktree |
 | 14 | The social app's fork banner is `blocking = true` (`android/social/src/main/java/ing/croft/social/Rendering.kt:80-86`) and the whole composer (draft field and Send) is disabled while it shows (`SocialScreen.kt:113-115`, `enabled = state.forkBanner == null && …`) | Read both |
-| 15 | The true-up's T series ends at T-6-15, T-7-6 and T-10-2; `T-6-16` has 0 hits in croft and discovery | `grep -oE 'T-6-[0-9]+'` and `T-(7|10)-[0-9]+` on TU; `grep -rIl T-6-16` |
+| 15 | The true-up's T series ends at T-6-15, T-7-6 and T-10-2; `T-6-16` has no hit in croft or discovery other than this plan, which names it as the number not yet used | `grep -oE 'T-6-[0-9]+'` and `T-(7|10)-[0-9]+` on TU; `grep -rIl T-6-16` (Pass 3: 1 file, this one) |
 | 16 | The owner's T7 sentence quoted in M0.2 is in the feature ledger (`worktrees/drystone-apply/ROADMAP-DECISIONS.md:107`) and summarised in parent decision 8 | `grep -rn 'really has to consider'` |
 | 17 | Parent decisions 15, 16, 17, 21, 23, 35 and 39 say what the tasks cite them for | Read the rows (parent l.386-417 after the index check of 2026-12-21; rows 8, 15, 16, 17, 21, 23, 35, 39) |
 | 18 | The broken-reference gate (`site/build.py`, CI job "build + broken-ref gate") publishes and checks a fixed set: Part 1, Part 2, EVIDENCE-MAP, conventions-and-decisions, open-threads, part-2-changelog, the dag-cbor primer and the 2026-07 proposed-changes file, plus every note under `alpha/thinking` (`build.py:237-246`). It does not read the 2026-10 true-up, any new proposals document, `implementation-profile.md`, or `alpha/plans/` | Read `site/build.py:40-125` and `:237-246`. Not run locally: `python3 site/build.py --check` exits 1 with `ModuleNotFoundError: No module named 'markdown'` on this laptop; CI installs `site/requirements.txt` first |
@@ -80,6 +85,14 @@ listed here is unverified.
 | 26 | The feature ledger is untracked: it sits under the workspace's ignored `/worktrees/` | `git -C /Users/cpettet/git/chasemp/CroftC check-ignore -v worktrees/drystone-apply/ROADMAP-DECISIONS.md` prints `.gitignore:29:/worktrees/` |
 | 27 | The application pass is defined by the feature's `FEATURE.md` intent line as editing "per § Owner decisions of" the true-up, and the true-up's Status block (l.3-8) is where a reader learns what is applied ("REVIEWED, not applied"); the 2026-07 proposals file opens with the same kind of line ("Status: PROPOSED, not applied") | Read `worktrees/drystone-apply/FEATURE.md` l.4-7, TU l.3-8 and the 2026-07 file l.3 |
 | 28 | The true-up's T series has a fourth family, T-C (only T-C-1 today, the profile, §6.1) | `grep -oE 'T-C-[0-9]+'` on TU |
+| 29 | (D2, resolved in Pass 3.) No: the cursor the spec describes is not a per-author high-water mark reported to the author. The per-author mark is something a member knows locally from the sealed sequence indices it holds, and it "can name precisely which positions it is missing" (P2 l.818, §6.8.1); arrival over any path updates it (l.822). The `(G, D)` cursor a returning member reports is one position on the governance stream and one on the dataplane stream (l.1186, §7.4). Reconciliation compares summaries of ranges (l.820). No sentence says either side tells the other its per-author mark, and none lets an author read a peer's holdings as an acknowledgement. Smallest addition: one sentence in §6.8.1 that a reconciliation exchange lets each side learn which of the other's author-indexed positions the peer holds, and that an author MAY treat a peer's holding of its own position k as that client's acknowledgement of k. A high-water mark alone over-claims when the peer has a gap below it | Read P2 l.742-754 (§6.6.3), l.818-822 (§6.8.1), l.1186-1194 (§7.4); `grep -n 'per-author\|sequence index\|high-water'` on P2: l.660, 818, 822, 1581, 2968 only, none in §6.6.2; the delivery-engine plan's M1.13 and M1.15c read (M1.15c says reconciliation start "carries the primary's high-water mark"; M1.13's text does not mention one) |
+| 30 | (D3, resolved in Pass 3 except the proposed columns.) The rows M0.4 writes, against what the true-up already writes: (a) Deployment mode, split in two columns: OVERLAP, the true-up rewrites it (decision 28, §6.1 l.1267); owner, § Open Questions 12. (b) Fan-out model: no overlap; true-up decision 23 says "profile declares" but §6.1 has no fan-out row and the roll-up (l.129) does not list item 23, so M0.4 owns the row. (c) Hold schedule: no overlap; the true-up's Retention row (decision 27) is a helper's hold, a different thing. (d) Delivery techniques: no overlap; parent decision 15 names two, reconciliation and a re-sealed push, so two rows. (e) Local-clock uses (retry, hold, liveness counting): no overlap in rows; adjacent to the fabric's wall-clock rows the true-up adds under decision 40 (camp TTL, mint TTL), which stay the true-up's. Row sets: §6.1 has 23 table rows (22 named dials and one "(no row)" line that adds rows); the profile's §3 croft table has 22. They are not the same 22: §3 has "Invite-lapse window" and "Enactment for returns", which §6.1 never reads; §6.1 has "Resolution threshold", "Readmission threshold" and "Exit voice", which §3 lacks | Read `implementation-profile.md` l.1-177 and TU l.1250-1278 in full, TU l.129; first columns listed with `awk` over TU l.1256-1278 (23) and the profile l.123-144 (22) |
+| 31 | (D1, partly resolved in Pass 3.) Four candidate homes for a primary-device statement, from the sections read: (1) the device-Group (§6.6.5, l.760-768): "all its leaves belong to one owner", so a statement there is readable by the persona's own devices only and no other member can read it; (2) the client's leaf or credential in each conversation Group (§5.2 l.260: a client is one leaf, one signature key, one credential; l.1759: members can already tell a principal's clients apart): readable by that Group's members, per Group, and it adds to the client-correlation cost l.1759 accepts; a mark in the credential is signed by whoever signs the credential, which is the thread of true-up decisions 12, 13 and 42; (3) a new fact in the conversation Group's chain, authored by one of the persona's clients: readable by members, a new fact type, and "which client may speak for the persona" is the same thread; (4) the published record (true-up decision 38, §6.9.3, not yet written): readable by anyone who resolves it, and it needs a host, so it cannot be the only home under the standing principle. None fits without new text. Not read in this pass: §4.5, §4.5.1, §10.2 and the identity-and-pairing plan's M3.1 text | Read P2 l.246-266, l.760-768, l.1759; `grep -ciE 'primary\|first-joined'` on the identity-and-pairing plan: 0 |
+| 32 | The reference loop of M0.1's Done when prints nothing, and exits 0, when the document does not exist or contains no `§n` reference. On a line holding `§99.9` and `§6.6.5` it prints `UNRESOLVED §99.9` and resolves `§6.6.5`; on the true-up it prints 7 lines of 97 (row 19, re-run) | Run on 2026-12-21 in Pass 3: on the missing proposals file (silent), on a two-reference line through a pipe, and on TU |
+| 33 | M0.1's read (3) run today: every backticked status token in the delivery-engine, social-app, helpers and test-rig plans is one of the eight, with five residual hits that are not statuses a task says a person sees: a bare `delivered` in the delivery-engine plan's "what we expect to learn" sentence and in its and the social-app plan's review-log lines that quote the old finding, and a bare `held by` in the helpers plan's prose ("`held by` and the helper's name") and its search-term list. Counts: delivery-engine `held` 4, `offered` 3, `lapsed` 8, `delivered to <persona>` 3, `received on another of <persona>'s devices` 1, `delivered` 2; social-app `held` 2, `held by <helper>` 2, `delivered to <persona>` 3, `delivered` 1; helpers `held by <helper>` 6, `held by` 2; test-rig `held` 1, `lapsed` 1. So read (3) does not fail today: the siblings were corrected by the cross-plan fix | The command in M0.1's wiring test, run 2026-12-21 at croft worktree HEAD `b62c14c`; the five residual lines opened |
+| 34 | M0.2's reads run today: `grep -c '^39\. .*held open'` on TU is 1; `grep -c '^Since the walk'` is 0; the narrow held-state grep returns the 7 lines of row 21; a wide sweep for any mention (`grep -nE '\bT7\b\|item 39\|decision 39\|T-10-1'`) returns 19 lines: 8, 48, 50, 51, 76, 120, 122, 134, 138, 231, 1020, 1022, 1028, 1033, 1072, 1210, 1219, 1234, 1316. The tally sentence (l.76) sits in the middle of a paragraph that runs l.74-80 | Run 2026-12-21 in Pass 3; l.74-80 read |
+| 35 | Nothing under `beta/drystone-spec/` records a proposals file in `CHANGELOG.md` or `README.md` (0 hits for `proposed-changes` in both); true-up owner decision 5 (l.86) has the application pass write a changelog entry "for this true-up" | `grep -n 'proposed-changes\|true-up\|trueup'` on both files; l.86 read |
+| 36 | § Open Questions 1 is not answered: the ledger's last lines on it read "P1-1 still NOT ANSWERED" and list the options as put | `grep -n 'P1-1'` on `worktrees/drystone-apply/ROADMAP-DECISIONS.md` (l.746-846), read 2026-12-21 about 4:30 PM (UTC-6) |
 
 Not observed live: nothing here runs. Every output is `Design` (rung C).
 
@@ -106,7 +119,10 @@ worktrees, build and dependency directories excluded):
   (1 hit; 0 in croft, 0 in `CroftC/.claude`).
 - Part 1, Part 2, `implementation-profile.md`, `part-1-changelog.md`, `part-2-changelog.md`,
   `CHANGELOG.md`, `EVIDENCE-MAP.md` — NOT edited by this plan. They are edited by the application
-  pass (the feature's queue step after this plan), from the accepted proposals.
+  pass (the feature's queue step after this plan), from the accepted proposals. The changelog
+  entry that records the new proposals document is the application pass's too, as true-up owner
+  decision 5 did for the true-up (§ Verified Assumptions row 35); each section's "Owner
+  decisions" list ends with a line that asks for it, so the pass writes it without designing.
 - `beta/drystone-spec/README.md` — no change. It does not list the 2026-10 true-up today
   (row 20), so a new proposals document beside it leaves nothing stale. Recorded as an advisory
   gap, not fixed here.
@@ -118,7 +134,8 @@ worktrees, build and dependency directories excluded):
 - `worktrees/drystone-apply/FEATURE.md` (worktree-local, untracked) — its intent line names only
   the true-up as what the application pass applies. The session that holds the worktree adds
   the new document's name to that line when the first section is accepted (not a file of this
-  repository; listed so the hand-off is not lost).
+  repository; listed so the hand-off is not lost). The task whose section is accepted first
+  (M0.1 or M0.3) carries this as a step of its Done when and records it in the Execution Log.
 
 ## Delivery shape
 
@@ -143,6 +160,25 @@ worktrees, build and dependency directories excluded):
   Execution Log line here. A section with any item still proposed or open does not merge as
   accepted: it merges only with its Status line saying which items are open and which sibling
   task waits on each.
+- **Every read is seen to fail first.** Nothing here is code, so test-first means this: each
+  task's first step, before its first edit, runs every read and grep of its wiring test against
+  the files as they stand and writes the command and what it returned into the Execution Log.
+  A read that already passes before the edit is recorded as a guard, not as proof, and the task
+  says which fixture would make it fail. The results of 2026-12-21 are in § Verified Assumptions
+  rows 32 to 34 and in each task; they are re-run on the day, because the files will have moved.
+- **The state of each item is a fixed, searchable form.** In the new document every item of an
+  "Owner decisions" list ends with exactly one of `State: proposed`, `State: accepted`,
+  `State: reshaped` or `State: open`, and an open item names what waits on it. Before a pull
+  request that claims a section accepted is opened, two reads run on the document and their
+  output goes in the pull request: `grep -c 'State: proposed'` must print 0, and
+  `grep -n 'State: open'` must print only items the section's Status line names. A third
+  read stops the first passing on nothing: `grep -cE 'State: (proposed|accepted|reshaped|open)'`
+  must equal the number of P-n items in the document (`grep -cE '^P-[0-9]+'` or the form the
+  list uses), and be above 0; a 0 from the first read on a document with no `State:` line at
+  all is a failure (the first read prints 0 on the true-up today, which has none). Before the
+  walk both fail in the wanted way (the draft has every item proposed), which is the first
+  recorded run. A section whose Status line says WALKED while the first read prints anything
+  but 0 does not merge.
 - **What is applied is readable in the document.** Each section's Status line is one of DRAFT,
   not walked / WALKED, not applied / APPLIED (with the changelog entry that applied it), the
   true-up's own form (§ Verified Assumptions row 27). The application pass changes it to APPLIED;
@@ -197,6 +233,11 @@ time.
     a primary-device statement, root or client, is inside the thread the owner kept out of the
     spec, and the identity-and-pairing plan does not mention a primary device today (0 hits for
     "primary" or "first-joined").
+  - **Pass 3, 2026-12-21:** partly answered by reading; the four candidate homes and who can
+    read each are § Verified Assumptions row 31, and none fits without new text. What is left
+    of the probe: §4.5, §4.5.1 and §10.2 (lineage and the credential), and the
+    identity-and-pairing plan's M3.1, read for who signs; then the table below, starting from
+    row 31. Row 31 also raised § Open Questions 13 (first-joined in what).
   - **Success criteria:** a short table in the Execution Log: candidate home, what it already
     carries, what a primary-device fact adds, who can read it. Either one candidate fits, or the
     answer is "new construct" with the sections it touches named. The table says, for each
@@ -208,6 +249,9 @@ time.
     at l.2788) and croft `plans/2026-12-21-plan-delivery-engine.md` task M1.13; record whether a
     per-author high-water mark is already in the cursor the spec describes.
   - **Success criteria:** a yes or no with line cites, and if no, the smallest addition named.
+  - **Pass 3, 2026-12-21: RESOLVED by reading. No.** The answer, the cites and the smallest
+    addition are § Verified Assumptions row 29. Nothing is left to run; execution re-reads the
+    three cited lines if Part 2 has changed since `549411d` and otherwise uses the row.
   - **Disposition:** keep-as-fixture (feeds M0.1's "how the author's client learns it").
 - [ ] **D3: Which profile rows does M0.4 touch, and which of them the true-up already changes?**
   - **Probe:** read `implementation-profile.md` l.54-177 and TU § 6.1 (l.1250-1278; the profile
@@ -219,16 +263,27 @@ time.
     the list also gives every §6.1 row a proposed column: calling, social or both.
   - **Success criteria:** a row list with no row written by both documents, or each overlap
     named with which document owns it.
+  - **Pass 3, 2026-12-21:** the row list and the overlaps are answered by reading
+    (§ Verified Assumptions row 30): one overlap, the Deployment-mode row. What is left of the
+    probe is the proposed column, and the set it covers is wider than §6.1: the 22 rows of the
+    profile's §3 croft table and the 23 rows of §6.1, taken together by name (§3 has two rows
+    §6.1 never reads, "Invite-lapse window" and "Enactment for returns"; §6.1 has three §3
+    lacks). Proposing a column needs each row's "What Croft runs" cell re-read against the
+    croft tree on the day, which is why it is not done here.
   - **Disposition:** keep-as-fixture.
 - [ ] **D4: Re-check the T series ends on the day of writing.**
   - **Probe:** the two greps of § Verified Assumptions row 15 and the T-C grep of row 28, on
     `origin/main` that day.
   - **Success criteria:** the next free numbers, recorded in the Execution Log before any item
     is numbered.
+  - **Pass 3, 2026-12-21:** run today: the series end at T-6-15, T-7-6, T-10-2 and T-C-1, so
+    the next free are T-6-16, T-7-7, T-10-3 and T-C-2. This cannot be settled ahead of time
+    (the task exists because a scan of this kind once went stale), so it is run again on the
+    day and the day's answer is the one used.
   - **Disposition:** throwaway.
 
-**Done when:** D1 to D4 are recorded in the Execution Log with their evidence, and any answer
-that changes a task below has changed it, with a Review Log line.
+**Done when:** D1, D3 and D4 are recorded in the Execution Log with their evidence (D2 is
+row 29), and any answer that changes a task below has changed it, with a Review Log line.
 
 ### M0 — Name the thing
 
@@ -291,10 +346,14 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
   owner-declared, per payload class (§6.8.4), on the local clock as T7 permits. Do not reuse
   "horizon". *Success:* the owner has walked and accepted each word and the primary-device
   rule; every status has a named observable and none is shown without a live signal (true-up
-  decision 31); `Design` (rung C; nothing run). *Disposition:* a true-up item with a number
-  allocated at writing (the T-6 series ends at T-6-15 today). *Gates:* M0.2.
-  (Pass 2: the items live in the new document, numbered and cited as § Open Questions' "Decided
-  by agent" line on numbering says; "a true-up item" here means it continues the T series.)
+  decision 31); `Design` (rung C; nothing run). *Disposition:* items in the new
+  document that continue the true-up's T series, numbered on the day after D4 (T-6-15 is the
+  last today), with the "Owner decisions" entries numbered P-n (§ Open Questions, the decided
+  by agent line on numbering). *Gates:* M0.2.
+  - **First step (before any edit):** run reads (1) to (3) below, the reference loop and the
+    two state reads of § Delivery shape on today's files, and write each command and its output
+    into the Execution Log. Expected on the day, from the runs of 2026-12-21: read (1) prints
+    nothing; read (2) and the loop report the document missing; read (3) passes and is a guard.
   - **Produces:** a document, no code.
   - **Call chain:** the owner's answers (parent decisions 16, 17; ledger) → the status-words and
     primary-device sections of `beta/drystone-spec/proposed-changes-2026-12-delivery-status-and-follow-rules.md` → the pointer line under "Open threads" in
@@ -302,18 +361,52 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     and §6.6.5 → croft `plans/2026-12-21-plan-delivery-engine.md` M1.3, M1.15, M1.4 and M1.16,
     which build on the words.
   - **Wiring test:** nothing automated reads this document (§ Verified Assumptions row 18). The
-    check that it is connected is three reads, each failing today: (1) the pointer exists in
-    the true-up, in its Status block and under "Open threads" (`grep -n 'delivery-status-and-follow-rules' ` on it: 0 hits today, 2 wanted); (2) each
-    walked status has, in the document, one named observable and the spec section it
-    amends (all eight if M0.2 is done; seven, with `lapsed` marked open, if item 39 is still
-    held: § Open Questions 3); (3) every status word used in the delivery-engine, social-app,
+    check that it is connected is three reads. Reads (1) and (2) fail today; read (3) passes
+    today and is a guard (below). (1) the pointer exists in
+    the true-up, in its Status block and under "Open threads" (`grep -n 'delivery-status-and-follow-rules' ` on it: 0 hits and exit 1 on 2026-12-21; 2 lines wanted, one inside l.3-8 and one under the "Open threads" heading, so a pointer placed twice in one of them fails). (2) the
+    document has a status table with exactly these eight rows, compared by name and not by
+    count: `held`, `offered`, `on my other devices`, `held by <helper>`, `received on another of
+    <persona>'s devices`, `delivered to <persona>`, the group count, `lapsed`. Each row carries
+    four cells that are each non-empty: the observable (the signal the author's client has
+    actually received, named so that a test in the delivery-engine plan can produce it and
+    withhold it), what the row shows when that signal is absent (the weaker status it falls
+    back to; never a stronger one), the spec section it amends, and its `State:`. A missing
+    row, an empty cell, or an observable that is the author's own intent and not a received
+    signal fails the read (true-up owner decision 31). If item 39 is still held, the `lapsed`
+    row is present with `State: open`, names item 39 and the delivery-engine plan's M1.3d, and
+    its observable cell says "waits on M0.2"; a `lapsed` row that is absent, or open without
+    those names, fails, so the read cannot pass by leaving the row out (§ Open Questions 3).
+    The edges each row's observable must state, because each is where a wrong status would
+    show: `offered` at zero neighbours (never `offered`; § Open Questions 11) and at one;
+    `on my other devices` when the only holder is the author's own tablet (never any word
+    containing "delivered"); `received on another of <persona>'s devices` then the primary
+    connecting (it moves to `delivered to <persona>`), and the primary never connecting (it
+    rests; § Open Questions 6); `delivered to <persona>` when the persona names no primary
+    (§ Open Questions 13), when the persona has opted in to any device, and when the primary
+    holds a later message of the author's but has a gap at this one (not delivered: the
+    observable is that the peer holds this position, not that its high-water mark is past it;
+    § Verified Assumptions row 29); the group count at 0 of N, at N of N and with one member
+    whose only acknowledging device is non-primary (not counted); `lapsed` at the instant the
+    hold window ends by the author's clock, and for a message already `delivered to <persona>`
+    (it never lapses). (3) every status word used in the delivery-engine, social-app,
     helpers and test-rig plans is one of the
     eight (`held`, `offered`, `on my other devices`, `held by <helper>`, `received on another of
     <persona>'s devices`, `delivered to <persona>`, the group count, `lapsed`) and no other.
     This plan is the authority for the words; the delivery-engine and social-app plans use
-    exactly these, written "pending M0.1's walk" where not final. Read (3) fails today on more
-    than absence: the cross-plan check of 2026-12-21 found delivery-engine tasks writing a bare
-    `delivered` (M1.16) and "received on another device" (M1.15), which those plans correct.
+    exactly these, written "pending M0.1's walk" where not final. The command, run from the
+    croft worktree's `plans/` directory, lists every backticked status token with its count:
+    ``grep -noE '`(held|offered|delivered[^`]*|lapsed|received on another[^`]*|on my other devices|held by[^`]*|abandoned|sent|failed|refused)`' 2026-12-21-plan-{delivery-engine,social-app,helpers,test-rig}.md``;
+    any token not one of the eight is opened and read. Read (3) does NOT fail today
+    (§ Verified Assumptions row 33): the cross-plan fix of 2026-12-21 corrected the bare
+    `delivered` (M1.16) and "received on another device" (M1.15) it had found, and the five
+    residual hits are review-log quotations, a search-term list and two prose sentences. It is
+    therefore a guard, and the thing it guards against is this task's own walk: if the owner
+    renames or adds a word, the read fails on every sibling line that still carries the old
+    spelling, and the task is not done until the named croft pull request of § Delivery shape
+    has corrected them and the read is run again. The command sees backticked tokens only; a
+    status written in quotation marks is caught by the hand read of each sibling's status
+    tasks (delivery-engine M1.3, M1.4, M1.15, M1.16; the social-app plan's status strings; the
+    helpers plan's custody wording; the test-rig plan's MH.2).
     A screen sentence that is not a status of a message ("no path to this person right now") is
     not one of the eight; it is the social-app plan's wording and is outside this read. Test
     names and identifiers that abbreviate a status (the delivery-engine plan's M1.16 wiring test
@@ -324,13 +417,15 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     under these words (§ Open Questions 6).
   - **Depends on:** M0.6 (the parent ACCEPTED; § Open Questions 1); M0.2 (`lapsed`, the hold
     window and the hold schedule rest on the clock wording; § Open Questions 3 asks whether the
-    other seven words wait too); D1, D2, D4; § Open Questions 10 and 11 answered in the walk.
+    other seven words wait too); D1, D4 (D2 is answered, § Verified Assumptions row 29);
+    § Open Questions 10, 11 and 13 answered in the walk.
   - **Write-set:** `beta/drystone-spec/proposed-changes-2026-12-delivery-status-and-follow-rules.md` (create, or edit if M0.3 created it); `beta/drystone-spec/proposed-changes-2026-10-implementation-trueup.md` (the pointer
     in its Status block and under "Open threads", only if not already added); `alpha/plans/2026-11-29-plan-async-messaging-base-case.md` (the
     family-table State cell).
   - **Risks:** a word accepted here and changed later is rebuilt in the core, the app and the
-    export. The primary-device fact is a new signed construct, and D1 may show it needs more than
-    a sentence. The "primary that never connects" case (parent open question 11) may not close in
+    export. The primary-device fact is a new signed construct, and D1's first read shows it
+    needs more than a sentence: none of the four candidate homes fits without new text
+    (§ Verified Assumptions row 31). The "primary that never connects" case (parent open question 11) may not close in
     one walk; if it stays open the document says so and M1.15 carries it as a gate. The words
     `held`, `offered` and `delivered` already appear in Part 2 prose with other meanings (row 5),
     so the proposal has to say which uses it leaves alone. The primary-device fact may fall inside
@@ -344,10 +439,18 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     untracked working state, § Verified Assumptions row 26); and the document carries an "Owner
     decisions" list in the true-up's one-line-per-item form, each item with its state, that the
     application pass can apply without designing anything.
-    (verification) the three reads above pass; `cd beta/drystone-spec && f=<the document> && grep -oE '§[0-9]+(\.[0-9]+)*' $f | sort -u | while read s; do n=${s#§}; grep -qE "^#+ ${n}\.? " part-2-certifiable-design.md part-1-reasoning-underpinnings.md || echo "UNRESOLVED $s"; done` prints only lines the document itself
-    explains (sections it proposes to create, or references outside the spec); every `l.N` line
-    cite and every quoted phrase in the document is opened and read by hand, and the pull
-    request says so; the pull request's CI is green.
+    (verification) the three reads above pass; the two state reads of § Delivery shape give
+    their wanted output; `cd beta/drystone-spec && f=<the document> && test -s $f && echo "total $(grep -oE '§[0-9]+(\.[0-9]+)*' $f | sort -u | wc -l)" && grep -oE '§[0-9]+(\.[0-9]+)*' $f | sort -u | while read s; do n=${s#§}; grep -qE "^#+ ${n}\.? " part-2-certifiable-design.md part-1-reasoning-underpinnings.md || echo "UNRESOLVED $s"; done` prints a total above 0 and then only lines the document itself
+    explains (sections it proposes to create, or references outside the spec). The `test -s`
+    and the total are there because the loop alone prints nothing for a missing file or a file
+    with no reference, which reads as a pass (§ Verified Assumptions row 32); no total line, or
+    `total 0`, is a failure. The step for `FEATURE.md` (§ Documentation Impact) is done and
+    logged if this is the first section accepted. Every `l.N` line
+    cite and every quoted phrase in the document is opened and read by hand. So that this read
+    can be failed, the pull request body carries the list: one line per cite or quotation, with
+    the file, the line and the first words found there, and the count (`grep -oE 'l\.[0-9]+' $f | wc -l`
+    for the line cites). A cite whose line does not hold the words, or a list shorter than the
+    count, fails. The pull request's CI is green.
     *What the loop cannot catch (it is a floor, not a gate):* it searches Part 1 and Part 2
     together, so "Part 1 §2.0.1" passes if either file has that number; a reference to the
     document's own section numbers resolves against Part 2 (the true-up says "§5" for its own
@@ -375,8 +478,13 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     the accepted wording → the application pass → Part 2 §10.3 table row T7 (l.1860), the
     whose-clock sentence at the liveness window (l.2158) and Part 1 §2.0.1 if the owner's wording
     touches it.
+  - **First step (before any edit):** run the four commands of the wiring test on the true-up
+    as it stands and write their output into the Execution Log. On 2026-12-21 they returned 1,
+    0, the 7 lines and the 19 lines of § Verified Assumptions row 34.
   - **Wiring test:** `sed -n '/^39\. /p' ` on the true-up shows "held open for discussion" today
-    and must show the accepted wording. Item 39's held state is written in eight places
+    and must show the accepted wording; as a read that can fail, `grep -c '^39\. .*held open' `
+    prints 1 today and must print 0, and `grep -c '^Since the walk' ` prints 0 today and must
+    print 1. Item 39's held state is written in eight places
     (§ Verified Assumptions row 21), and all are read, not one:
     `grep -nE 'held\b.*(39|T7)|T7.*held|waits on T7|Draft for discussion' ` on the
     true-up (7 lines today: 8, 76, 120, 122, 134, 138, 1234), every hit opened, plus the
@@ -386,8 +494,20 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     per-item text (l.1020-1033) and the §5 croft-stack row (l.1234) each say settled, with the
     date. The tally sentence (l.76) is the record of the walk of 2026-10-29 and 2026-11-06 and
     was left unchanged when item 27 settled (row 22); it stays unchanged, and one dated line is
-    added directly after it: "Since the walk: item 27 settled 2026-11-29; item 39 settled
+    added as its own paragraph directly after the paragraph that holds it (the tally sentence
+    is in the middle of a paragraph that runs l.74-80, so the line goes after l.80, starting at
+    the left margin): "Since the walk: item 27 settled 2026-11-29; item 39 settled
     <date>." so no reader of the tally sees either as held.
+    Two reads close the task, and both can fail. The narrow grep above, run after the edit,
+    must return l.76 and nothing else that says held; any other line it returns is a place
+    still held. Because that pattern finds only lines that already say "held" beside "39" or
+    "T7", a place worded differently, or one a later edit adds, would escape it; so the wide
+    sweep `grep -nE '\bT7\b|item 39|decision 39|T-10-1' ` (19 lines on 2026-12-21, row 34) is
+    run before and after, every line of it is opened, and each is marked in the pull request
+    as one of: says settled; the walk's record, left as written (l.76 and the per-item
+    proposal text); or not about the held state. A line that still tells a reader item 39 is
+    open fails, whatever its wording. If the count before the edit is not 19, the difference is
+    read first: someone has edited the true-up since this plan was checked.
   - **Depends on:** M0.6 (§ Open Questions 1); the owner taking up item 39 (§ Open Questions 2).
   - **Write-set:** `beta/drystone-spec/proposed-changes-2026-10-implementation-trueup.md`; `alpha/plans/2026-11-29-plan-async-messaging-base-case.md` (the
     family-table State cell).
@@ -404,7 +524,11 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     draft, so it is walked as its own item, not folded in silently.
   - **Done when:** (behavioural) item 39 is no longer held: the true-up states the accepted T7
     wording and the whose-clock rule in the owner's words, and the application pass can apply it.
-    (verification) the reads above, every hit of the grep opened; the owner's words are quoted
+    (verification) the reads above, every hit of both greps opened and marked; the accepted
+    text keeps or knowingly drops each of the held draft's three sentences (the between-nodes
+    rule, the within-a-node permission with "few, declared on the profile", the fabric-plane
+    sentence), and item 39 says which, so a sentence lost in rewording is seen; the whose-clock
+    rule is a separate quoted answer; the owner's words are quoted
     in item 39 itself (the ledger also holds them, as working state); CI green.
   - **Validation:** narrow. The owner's acceptance is the validation.
 - [ ] **M0.3 Follow rules: a design task with its own walk (plan decision 35).** *Probe:* the
@@ -428,10 +552,30 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     surface. Neither sibling has a task today that BUILDS the rules or the changed fork screen
     (delivery-engine M1.5 expects no production code; the social-app plan lists the blocking
     banner as a problem no task changes): § Open Questions 9.
+  - **First step (before any edit):** run the reads below and the two state reads of
+    § Delivery shape on today's files and log the output. On 2026-12-21 the document does not
+    exist, so every one of them fails for that reason.
   - **Wiring test:** read, failing today: the document's follow-rules section exists; each of the
     two owner examples is written as a rule in the drafted shape and evaluates to the outcome the
     owner stated; the drafted §7.6.5 text contains no verb that resolves by hash (true-up
     decision 33) and no "both" for the subject of a contested removal (P2 l.1369).
+    Made failable: the section carries a table of worked cases, each with the fork, the
+    member's rules, and the lineage or lineages the member ends in, where the expected outcome
+    is the owner's stated one and is written before the rule shape is drafted. The cases, by
+    name, so a missing one is seen: (a) "Alice is my wife, any split I go with her", Alice in
+    one lineage; (b) "drop any group left without my connections", with no connection left in
+    one lineage, and with at least one left in each; (c) a member with no rule (a bystander:
+    both lineages, the default); (d) the subject of the contested removal with a rule that
+    says follow both (the rule cannot give "both": out where the removal succeeded, P2
+    l.1369); (e) rule (a) when Alice herself follows both lineages; (f) two of the member's
+    rules that point at different lineages (what decides is an item of the walk, § Open
+    Questions 7); (g) a rule naming a persona who is not in the Group. A case with no stated
+    outcome, or an outcome the drafted shape cannot produce, fails. On the drafted §7.6.5 text,
+    `grep -niE 'hash|canonical|smaller' ` is run and every hit opened: a line that picks a
+    lineage by a hash fails, and a line that says the protocol does not is the passing case
+    (the parked note's `follow_canonical`, "smaller-hash", is the fixture this must refuse;
+    its other verbs are the owner's to keep or drop in the walk). The section states in one sentence that
+    the protocol never evaluates a rule, and names where a rule lives (local to the member).
   - **Depends on:** M0.6 (§ Open Questions 1). Not on M0.2 or M0.1.
   - **Write-set:** `beta/drystone-spec/proposed-changes-2026-12-delivery-status-and-follow-rules.md` (create, or edit if M0.1 created it); `beta/drystone-spec/proposed-changes-2026-10-implementation-trueup.md` (the pointer
     in its Status block and under "Open threads", only if not already added); `alpha/plans/2026-11-29-plan-async-messaging-base-case.md` (the
@@ -445,19 +589,29 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     the bystander and subject defaults, and what the client shows and allows during an unresolved
     fork; each answer is quoted in the section beside its item; the section carries an "Owner
     decisions" list with a state per item.
-    (verification) the reads above; the reference loop of M0.1 on the document and its hand
-    read of line cites and quoted phrases; CI green.
+    (verification) the reads above; the two state reads of § Delivery shape; the reference
+    loop of M0.1 on the document (with its `test -s` and total) and its hand read of line cites
+    and quoted phrases, listed in the pull request; the current fork screen and the proposed
+    one were shown to the owner side by side, by full path on disk, in the form the workspace's
+    `CroftC/.claude/MOCKS.md` requires (read at the start of the task), and the Execution Log
+    names the files; the `FEATURE.md` step if this is the first section
+    accepted; CI green.
   - **Validation:** narrow. The owner's walk is the validation.
 - [ ] **M0.4 The profile tells the truth about two apps.** *Probe:* split the croft reference
   column into calling (Mode 1, relay live, no meer) and social (direct, no relay, no meer,
   pairing-card discovery, local announcement from M2.1), add the fan-out-model row (true-up
-  decision 23), the hold-schedule row, and one row per delivery technique (plan decision 15).
-  Rides the M0.1 proposals document. *Success:* no row claims something the tree does not run
-  (true-up l.1267 mismatch closed); `Design` (rung C). *Disposition:* promote. *Gates:* M0.1.
-  (Pass 2: the l.1267 mismatch is already closed on paper by accepted true-up owner decision
+  decision 23), the hold-schedule row, and one row per delivery technique (plan decision 15
+  names two: reconciliation, and a re-sealed push).
+  Rides the M0.1 proposals document. *Success:* no row claims something the tree does not run;
+  `Design` (rung C). *Disposition:* promote. *Gates:* M0.1.
+  The mismatch at true-up l.1267 is already closed on paper by accepted true-up owner decision
   28, with different wording, "Mode 1: relay live; meer designed, not deployed". The two-column
   split replaces that correction, so it AMENDS decision 28 and is walked as its own item:
-  § Open Questions 12.)
+  § Open Questions 12.
+  - **First step (before any edit):** run the reads below and the two state reads of
+    § Delivery shape on today's files and log the output; on 2026-12-21 the document does not
+    exist and each fails for that reason. Re-list the two row sets by name (§ Verified
+    Assumptions row 30: 22 and 23 on 2026-12-21) and log them; they are the expected list.
   - **Produces:** a document section, no code.
   - **Call chain:** M0.1's accepted words and D3's row list → the profile section of
     `beta/drystone-spec/proposed-changes-2026-12-delivery-status-and-follow-rules.md` (the proposed rows, each marked realized or not realized by the reference) →
@@ -466,7 +620,12 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
   - **Wiring test:** read, failing today: for every proposed row that says the reference runs
     something, the document cites the croft file that runs it; every row for something not yet
     built (local announcement from M2.1, the delivery techniques of parent decision 15, the hold
-    schedule) is marked not realized. A row with neither a cite nor the mark fails. The rows
+    schedule) is marked not realized. A row with neither a cite nor the mark fails. Each cite
+    is opened on the day and must show the thing running in the column it is claimed for: a
+    calling-app file does not support a social-column claim. The two refusing cases the section
+    must get right, taken from today's sheet: "Mode 1 (relay + meer)" for the social app (no
+    file runs it; fails), and "Sealing ON, in force" (true-up §6.1: not in the client; must
+    read not realized in both columns). The rows
     per helper (relay, meer, discovery) and the rows for the cellular legs of delivery-engine
     M4.4 are NOT written here: they are the helpers plan's M5.3, which lands them in its own
     discovery pull request.
@@ -482,16 +641,24 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     prevents that, and the task's own Success ("no row claims something the tree does not run")
     is checked against the tree on the day, not against this plan. One row is already written by
     both documents: the Deployment-mode row, which true-up owner decision 28 corrects one way
-    and this task another (§ Open Questions 12); D3 lists any others. Every accepted §6.1 row
+    and this task another (§ Open Questions 12); D3 found no other (§ Verified Assumptions row 30). Every accepted §6.1 row
     (decisions 8, 10, 18, 19, 27, 28, 37, 38, 40 and T-C-1) was written against one croft
     column, so after a split each needs a column, and choosing it is design the application
     pass may not do: the section's "Owner decisions" list assigns each to calling, social or
     both.
   - **Done when:** (behavioural) the owner has accepted the two-column split as an amendment of
-    true-up owner decision 28, each new row, and a column for every existing §6.1 row; the
+    true-up owner decision 28, each new row, and a column for every existing row; the
     section carries its "Owner decisions" list with the owner's words and a state per item.
-    (verification) the read above; every §6.1 row of the true-up appears in the list with a
-    column; CI green.
+    (verification) the read above; the two state reads of § Delivery shape; the column list is
+    compared BY NAME against two sources and the comparison is pasted in the pull request:
+    the first column of the profile's §3 croft table (22 rows on 2026-12-21) and the first
+    column of true-up §6.1 (23 rows, the "(no row)" line counted and expanded into the rows it
+    adds). A name in either source that is not in the list fails; so does a name in the list
+    with no column. Both sources are needed: §3 has "Invite-lapse window" and "Enactment for
+    returns", which §6.1 never reads, and §6.1 has "Resolution threshold", "Readmission
+    threshold" and "Exit voice", which §3 lacks (§ Verified Assumptions row 30). The new rows
+    are present by name: fan-out model, hold schedule, reconciliation, re-sealed push, and the
+    local-clock uses (or marked open on M0.2). CI green.
   - **Validation:** narrow.
 - [ ] **Close-out (always last).** Outcome Summary in this file; Status updated; the parent's
   family table row 2 State column updated; deferred work listed (anything a walk left open,
@@ -504,7 +671,8 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     (one table cell).
   - **Depends on:** M0.1 to M0.4.
   - **Done when:** the Status line says what was accepted and where; `grep -n 'Spec proposals'`
-    on the parent shows the new state. Each task's pull request has already moved both, so
+    on the parent shows the new state (it shows `DRAFT` at l.290 on 2026-12-21, which is the
+    failing result). Each task's pull request has already moved both, so
     Close-out confirms them and does not write them for the first time.
 
 **What we expect to learn or settle.** Whether the status words can be stated so that each
@@ -525,11 +693,12 @@ recipient's primary never connects to the author directly?
 
 Owner-owned, to be walked one per message:
 
-1. **BLOCKING. Does this plan wait on the parent being ACCEPTED (M0.6)?** The feature's queue
-   puts the ACCEPTED flip before the T7 wording and the proposals document, and the sibling
-   release-path plan says so in its header; this plan's header names only item 39 and the owner.
-   Recommendation: yes, it waits, and the header gains that line. Until answered, the tasks
-   above list M0.6 under Depends on.
+1. **ANSWERED 2026-12-21 (was BLOCKING). Does this plan wait on the parent being ACCEPTED
+   (M0.6)?** Yes. The owner was asked what may start before acceptance (everything waits;
+   looking may start and building waits, meaning the witnessed run of today's app and the phone
+   measurements that need no new probe app; or looking and spec drafting may start) and answered
+   *"12"*, the second: spec drafting waits. The header says so and every task lists M0.6 under
+   Depends on.
 2. **PHASE-GATED (M0.2). True-up item 39 is held.** The T7 wording is the owner's to take up;
    nothing in M0.2 starts before that. Carried from the true-up, not new.
 3. **PHASE-GATED (M0.1). Does all of M0.1 wait on M0.2, or only the hold window and hold
@@ -551,7 +720,9 @@ Owner-owned, to be walked one per message:
 7. **PHASE-GATED (M0.3). The follow-rules walk itself:** what a rule may match on, which verbs
    exist, and what the client shows and allows while a fork is unresolved (today sending is
    blocked). These are the items of the M0.3 walk, listed here so they are not mistaken for
-   settled.
+   settled. Pass 3 adds one item the list did not have: what decides when two of a member's
+   own rules point at different lineages (case (f) of M0.3's wiring test). No recommendation
+   is recorded; the options are an order the member sets, or the client asking.
 8. **ADVISORY. `beta/drystone-spec/README.md` does not list the 2026-10 true-up**, so it will
    not list the new proposals document either. Recommendation: leave it to the application
    pass, which already rewrites the README (true-up items 2 to 6).
@@ -587,6 +758,18 @@ Owner-owned, to be walked one per message:
     meer) and social (direct, no relay, no meer). Accepting the split amends decision 28 and
     means every other accepted profile row needs a column. Recommendation: accept the split,
     recorded as a new item that supersedes the Deployment-row clause of decision 28.
+13. **PHASE-GATED (M0.1). When a persona names no primary, "first-joined" means first joined
+    to what?** The owner's default is "the first-joined ring device is primary". The author's
+    client has to work that out from something it can read. A persona's own device group is
+    readable only by that persona's devices (§ Verified Assumptions row 31), so another member
+    cannot see its join order. What a member can see is the order in which the persona's
+    devices joined the conversation they share, and that order can differ from one conversation
+    to the next: the phone may be first in one group and the tablet first in another. Options:
+    first-joined in each conversation (readable today, but the primary may differ per
+    conversation); first-joined in the persona's own ring, published by the persona (the same
+    signed statement as naming a primary, so the default would need the fact it stands in
+    for); or no default, and `delivered to <persona>` waits until a primary is named. No
+    recommendation is recorded until D1's table is complete.
 
 Decided by agent (engineering-internal; the owner may override):
 
@@ -648,6 +831,23 @@ Decided by agent (engineering-internal; the owner may override):
   test names as identifiers in the cross-plan fix.
 - Decided by agent: the three pull requests of § Delivery shape, because each walk is accepted
   separately and M0.3 has no dependency on the others.
+- Decided by agent (Pass 3): each item's state is written as `State: proposed`, `accepted`,
+  `reshaped` or `open`, because a fixed form is what lets a grep refuse a section that merges
+  with an item still proposed.
+- Decided by agent (Pass 3): the status section of the new document is a table of exactly the
+  eight named rows with four cells each, because a prose list lets the read pass with a row
+  missing. If the owner adds or removes a word, the named set changes in this plan in the same
+  commit.
+- Decided by agent (Pass 3): the reference loop is guarded by `test -s` and prints its total,
+  because it is silent on a missing or empty file.
+- Decided by agent (Pass 3): M0.1's read (3) is recorded as a guard and not as a failing
+  check, because it passes today; it is re-run after the walk, where a renamed word makes it
+  fail.
+- Decided by agent (Pass 3): no mutation-testing step and no logging step are added, because
+  no task writes code or changes anything that runs; the Execution Log line per answer and
+  per read is the trace.
+- Decided by agent (Pass 3): the changelog entry for the new document is left to the
+  application pass and asked for by a line in each section's "Owner decisions" list.
 
 ## Review Log
 
@@ -832,40 +1032,157 @@ Reports: worktree-local `grounding/pass2/spec-proposals-A.md`, `-B.md`, `-C.md`.
   other open pull request or worktree touches `beta/drystone-spec/` (`gh pr list`: only 89).
 - Every write-set is three files or fewer.
 
+### Pass 3: Quality Gates — 2026-12-21
+Run by a fresh agent (general-purpose, model fable) that did not write the plan; edits re-checked and committed by the main session.
+Deliverable: one proposals document beside the true-up (status words and the primary-device
+rule, follow rules, profile rows) and accepted T7 wording in the true-up's item 39, each walked
+with the owner; observed by the owner's quoted answer on every item, a `State:` on every item,
+and the reads of each task returning their wanted output. Spot-check: discovery `origin/main`
+`1c3be6b`, worktree HEAD `549411d` (only this file changed since Pass 2's base); croft
+`origin/main` `a5a154f`, worktree HEAD `b62c14c` (two sibling plans changed, no code). Re-read
+and still as cited: true-up l.3-8, 74-80, 86, 93-94, 102, 104, 108-109, 120, 122-123, 129,
+134, 138, 1020-1033, 1250-1278; P2 l.246-266, 742-754, 760-768, 818-822, 940, 1186-1194, 1357,
+1369, 1759, 1860; the profile in full; `model.rs:37-46, 76, 97`; `Rendering.kt:80-86`;
+`SocialScreen.kt:113-115`; parent rows 8, 15, 16, 17, 21, 23, 35, 39 and family row 2; ledger
+l.107. Only pull request 89 is open on discovery.
+**TDD ordering:**
+- No task had a step that runs its reads before its edit. Added a "First step (before any
+  edit)" to M0.1, M0.2, M0.3 and M0.4, and the rule in § Delivery shape that each read's
+  command and output go in the Execution Log first.
+- M0.1's read (3) was written as "failing today" and does not fail: the siblings were already
+  corrected. Replaced in place: it is a guard, its command is written out, and what makes it
+  fail (the walk renaming a word) is named.
+- No code, so no mutation-testing step; said in § Open Questions (decided by agent).
+**Tests that can fail:**
+- The reference loop passed silently on a missing or empty document (dry-run: prints nothing,
+  exit 0). Guarded with `test -s` and a printed total; `total 0` or no total fails.
+- M0.1's read (2) could pass with `lapsed` left out, or with a prose list short a word. Now a
+  table of the eight rows compared by name, four non-empty cells each, `lapsed` present and
+  open with its two names when item 39 is held; the edges each observable must state are
+  listed (zero and one neighbour, author's own tablet only, primary with a gap below its
+  high-water mark, no primary named, the group count at 0 and N, `lapsed` at the boundary).
+- M0.2's narrow grep finds only lines that already say "held"; a ninth place would escape.
+  Added a wide sweep (19 lines today) read before and after, each line marked, and two
+  countable reads (1 to 0, 0 to 1). The "directly after the tally" line had no place to go:
+  the tally is mid-paragraph (l.74-80); the line goes after l.80.
+- M0.3's read had two fixtures and no refusing cases. Added seven named cases with outcomes
+  written before the shape, and the hash grep with `follow_canonical` as the fixture it must
+  refuse.
+- M0.4's "every §6.1 row has a column" named no count and the wrong set: the profile's §3
+  table (22 rows) and §6.1 (23) differ by five names. Now compared by name against both.
+- A section could merge with an item still proposed. Added the `State:` form and three
+  pre-merge reads, the third so a document with no `State:` line cannot pass on a count of 0.
+- The hand read of line cites had no way to fail. The pull request now lists each cite with
+  the words found, against a count.
+- Dry-run today, all read-only: M0.1 read (1) (0 hits, exit 1); the reference loop on the
+  true-up (97 total, 7 unresolved), on a missing file (silent), on a two-reference line
+  (resolves §6.6.5, refuses §99.9), and in its guarded form (prints `total 97`; stops with
+  exit 1 on a missing file); M0.1 read (3) across the four sibling plans; M0.2's `sed`, both
+  counts, the narrow grep (7 lines) and the wide sweep (19); the T-series greps (T-6-15, T-7-6,
+  T-10-2, T-C-1); `grep -rIl T-6-16` (this plan only); Close-out's `grep -n 'Spec proposals'`
+  on the parent (l.290, DRAFT); `gh pr list --repo CroftCommunity/discovery` (89 only).
+  Not run: `python3 site/build.py --check` (row 18: it needs a module this laptop lacks, and it
+  does not read these files); any CI.
+**Observability:**
+- Nothing here runs, so no logging is planned. The trace is the Execution Log: one line per
+  read with its output, one per owner answer.
+**Debugging readiness:**
+- The draft pushed before each walk, a state per item and a Status line per section were
+  already there from Pass 2. Added: the first-step record, so a later reader can tell a read
+  that failed before the edit from one that never ran.
+**Validation calibration:**
+- Narrow for all four tasks is right: documents, no external write, no deploy. The owner's
+  walk is the validation and the reads are the floor; unchanged.
+**Concurrency honesty:**
+- Map confirmed; sequential plan. No parallel candidate: every task needs the owner and the
+  same one or two files.
+**Discovery (if Phase 0 exists):**
+- D2 resolved now by reading: no, the spec's cursor is not a per-author mark reported to the
+  author (row 29), with the smallest addition named and one edge it exposed (a gap below the
+  high-water mark).
+- D3 resolved now except the proposed columns (row 30): one overlap, the Deployment-mode row;
+  parent decision 15 names two techniques, so two rows; the column list must cover two row
+  sets, not one.
+- D1 partly resolved (row 31): four candidate homes, none fits without new text; §4.5, §4.5.1,
+  §10.2 and the sibling's M3.1 are left. It raised § Open Questions 13.
+- D4 run today and kept: by its nature it is run again on the day.
+- Dispositions: all four declared (D1 to D3 keep-as-fixture, D4 throwaway); none is promote.
+**Coherence:**
+- Superseded text replaced in place: M0.1's Disposition and its Pass 2 parenthetical; M0.4's
+  "mismatch closed" and its Pass 2 parenthetical; "D3 lists any others"; the D1 risk; row 15
+  (T-6-16 now has one hit, this plan).
+- Hedges: no "consider", "may need", "TBD" or "grep to confirm" outside quotations. "Allocated
+  at writing" is D4.
+- § Open Questions: 13 added (owner-owned, PHASE-GATED M0.1); 7 gains the two-rules-disagree
+  item; six decided-by-agent lines added. No owner question was answered or reopened here.
+  Item 27 is not reopened; item 39 stays held.
+- Scope: unchanged; every task still serves the deliverable.
+**Documentation impact:**
+- The changelog entry for the new document had no owner: assigned to the application pass,
+  asked for by a line in each section's list (row 35). The `FEATURE.md` hand-off had no task:
+  now a step of whichever of M0.1 and M0.3 is accepted first. Pointer and parent-cell updates
+  were already in the tasks that cause them.
+**Confirmed ready:** no. § Open Questions 1 is BLOCKING and unanswered (the ledger reads "P1-1
+still NOT ANSWERED", row 36): whether this plan waits on the parent being ACCEPTED. PHASE-GATED,
+with the task each gates: 2 (M0.2, item 39 held); 3, 4, 5, 6, 10, 11, 13 (M0.1); 7 (M0.3);
+12 (M0.4); 9 (before delivery-engine M4.6). ADVISORY: 8.
+
+*Main session, after the pass, 2026-12-21:* the owner answered Open Questions 1 the same day (it waits on the parent's ACCEPTED). No BLOCKING question remains; the plan is ready to start once the parent is ACCEPTED, with the PHASE-GATED questions walked before the task each gates. Questions 13 and the addition to 7 were raised by this pass and are not yet put to the owner; they are walked with M0.1 and M0.3.
+
 ## Execution Log
 
 (empty; nothing is started)
 
 ## Next pass
 
-Paste to resume: `/phase-plan pass3 /Users/cpettet/git/chasemp/CroftC/worktrees/drystone-apply/discovery/alpha/plans/2026-12-21-plan-messaging-spec-proposals.md`
+Paste to resume: `/phase-plan execute /Users/cpettet/git/chasemp/CroftC/worktrees/drystone-apply/discovery/alpha/plans/2026-12-21-plan-messaging-spec-proposals.md`
 
-- **Plan:** the path above (discovery repo, `alpha/plans/`).
-- **Base commit:** discovery `origin/main` `1c3be6b`, worktree HEAD `392d3b6` plus this pass's
-  uncommitted edit (pull request 89 open and carrying this work); re-check with
+- **Plan:** the path above (discovery repo, `alpha/plans/`). All three planning passes are
+  logged; the Pass 3 entry is `### Pass 3: Quality Gates — 2026-12-21`, and it ends "Confirmed
+  ready: no" on one BLOCKING question, which the owner answered the same day (Open Questions
+  1: this plan waits on the parent's ACCEPTED). Nothing BLOCKING remains; the first task starts
+  only after the parent is ACCEPTED.
+- **Base commit:** discovery `origin/main` `1c3be6b`, worktree HEAD `549411d` plus Pass 3's
+  uncommitted edit to this file (pull request 89 open and carrying this work); re-check with
   `git -C /Users/cpettet/git/chasemp/CroftC/worktrees/drystone-apply/discovery rev-parse origin/main HEAD`
-  after a fetch. Croft facts were re-read at `origin/main` `a5a154f`, worktree HEAD `4a7cb92`
-  (croft pull request 39 open).
+  after a fetch. Croft facts were re-read at `origin/main` `a5a154f`, worktree HEAD `b62c14c`.
 - **Branch and worktree:** `claude/drystone-apply`,
   `/Users/cpettet/git/chasemp/CroftC/worktrees/drystone-apply/discovery`.
-- **Pass file:** `/Users/cpettet/git/chasemp/coding-agents/skills/phase-plan/pass3.md` (after
-  `skills/phase-plan.md`).
+- **Pass file:** `/Users/cpettet/git/chasemp/coding-agents/skills/phase-plan/execute.md` (after
+  `skills/phase-plan.md`; read its § Discovery Exemption before Phase 0).
 - **Standing commit OK:** none recorded for this plan. Pushing and opening a pull request need
   no asking; merging does.
 - **Locked decisions:** parent decisions 8, 15, 16, 17, 21, 23, 35, 39; true-up owner decisions
   12, 13, 21, 23, 24, 26, 28, 31, 33, 42 as accepted (28 is amended only if the owner says so,
   § Open Questions 12); item 27 is settled and not reopened; item 39 is held; the status words
   as quoted in M0.1 are the owner's starting text.
-- **Open items:** § Open Questions 1 to 12. 1 is BLOCKING and in the main session's walk
-  (P1-1). 10, 11 and 12 were added by Pass 2 and are owner-owned, PHASE-GATED. Item 39 is held.
-- **Risk targets for the quality gates:** (1) nothing here is code, so "TDD ordering" means
-  each read is written and seen to FAIL on today's files before the task's edit: check each
-  wiring read and grep states its failing result today; (2) the reference loop is a floor with
-  stated limits: is the hand read specific enough that someone can fail it; (3) M0.2's eight-
-  place grep: would it miss a ninth place a later edit adds; (4) M0.1's read (2) when `lapsed`
-  is open: can it pass vacuously; (5) M0.4's "every §6.1 row has a column": is the row count
-  stated so a missing row is detectable; (6) the per-item state and Status line: is there a
-  read that fails if a section merges with an item still proposed.
-- **Next deliverable and done-when:** Pass 3, the quality gates, logged as
-  `### Pass 3: Quality Gates — <date>` in the Review Log; done when every task's checks can be
-  seen to fail today and the open items are walked or tagged.
+- **What must be answered before the first task starts:** § Open Questions 1 (BLOCKING): does
+  this plan wait on the parent being ACCEPTED. It is in the main session's walk as P1-1 and was
+  not answered when Pass 3 read the ledger. If the answer is that it waits, nothing below
+  starts until the parent's Status says ACCEPTED. Before M0.2 starts: the owner takes up item
+  39 (§ Open Questions 2). Before M0.1's walk: § Open Questions 3 (does all of M0.1 wait on
+  M0.2), since it decides whether M0.1 can start while item 39 is held.
+- **Order of the first tasks:** (1) Phase 0: D4 (the T-series greps, on the day), D1 (the rest
+  of the probe: §4.5, §4.5.1, §10.2 and the identity-and-pairing plan's M3.1; start from
+  § Verified Assumptions row 31), D3 (the proposed column for each row of both row sets, row
+  30). D2 is answered (row 29). Phase 0 needs no owner answer and writes only this file's
+  Execution Log, but it is still inside § Open Questions 1. (2) Then, by what the owner has
+  answered: M0.3 depends on neither M0.1 nor M0.2 and can be walked first; M0.2 when the owner
+  takes up item 39; M0.1 after D1 and D4, in full if M0.2 is done, or its seven other words
+  and the primary-device rule if § Open Questions 3 is answered as recommended; M0.4 after
+  M0.1 and D3. (3) Close-out last. Each task begins with its "First step (before any edit)":
+  run its reads on the files as they stand and log the output.
+- **Open items:** § Open Questions 1 to 13. BLOCKING: 1. PHASE-GATED: 2 (M0.2); 3, 4, 5, 6, 10,
+  11, 13 (M0.1); 7 (M0.3); 12 (M0.4); 9 (before delivery-engine M4.6). ADVISORY: 8. Question 13
+  and the last item of 7 were added by Pass 3 and have not been put to the owner.
+- **Risk targets for execution:** (1) a read that passes before the edit is a guard, not
+  proof: M0.1's read (3) is one, and it is re-run after the walk; (2) the reference loop is a
+  floor: the listed hand read of cites is what covers line numbers and quotations; (3) the
+  true-up's line numbers in this plan are of 2026-12-21: if the wide T7 sweep does not return
+  19 lines before M0.2's edit, read the difference first; (4) D1 is half done and its answer
+  shapes § Open Questions 10 and 13, so it is finished before the M0.1 walk reaches the
+  primary-device rule.
+- **Next deliverable and done-when:** the Phase 0 records in the Execution Log (D1, D3, D4),
+  then the first walked section; done when its three state reads give their wanted output, the
+  owner's words are quoted beside every item, and the pull request is open with the reads'
+  output in its body.
