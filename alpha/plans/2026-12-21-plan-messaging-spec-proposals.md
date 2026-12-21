@@ -118,6 +118,12 @@ worktrees, build and dependency directories excluded):
   `worktrees/drystone-apply/ROADMAP-DECISIONS.md` before the next question.
 - **Coordination:** before the first edit under `beta/drystone-spec/`, `ListAgents` and a message
   to any live session whose scope touches that directory.
+- **The application pass is not a task of this plan or of any plan of the family.** It is the
+  next step in the queue of the `drystone-apply` feature (its `FEATURE.md`), run in the same
+  worktree, and it applies accepted true-up items and accepted proposals to Part 1, Part 2, the
+  profile and the changelogs without designing anything. A sibling task that says it waits on
+  M0.1 "walked and applied" therefore waits on two things: this plan's task (walked) and that
+  feature step (applied).
 - **No deploy, no device, no unattended job.** The published site changes only when the
   application pass edits a published file.
 - **Rollback:** revert the pull request's merge commit; nothing downstream consumes the document
@@ -195,7 +201,7 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
   sheet (Part 2 l.1680-1688; profile l.17-25).
 - PRACTICALS VS PROTOCOL: gossip reports success into an empty swarm and the spec gives the
   sender no vocabulary for the result; the optimistic line is the "stored intent, not live signal"
-  shape decision 31 forbids, but messages are not yet covered by it. There is no release CI, no
+  shape true-up owner decision 31 forbids, but messages are not yet covered by it. There is no release CI, no
   signing key, and three documents disagree about whether v0.5.0 was CI-signed
   (`ops/RELEASING.md:3,70` vs `ops/JOURNAL.md:844`, `RUNBOOK-two-device-call-test.md:950,980`).
 
@@ -242,6 +248,12 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     amends; (3) every status word used in the delivery-engine and social-app plans is one of the
     eight (`held`, `offered`, `on my other devices`, `held by <helper>`, `received on another of
     <persona>'s devices`, `delivered to <persona>`, the group count, `lapsed`) and no other.
+    This plan is the authority for the words; the delivery-engine and social-app plans use
+    exactly these, written "pending M0.1's walk" where not final. Read (3) fails today on more
+    than absence: the cross-plan check of 2026-12-21 found delivery-engine tasks writing a bare
+    `delivered` (M1.16) and "received on another device" (M1.15), which those plans correct.
+    A screen sentence that is not a status of a message ("no path to this person right now") is
+    not one of the eight; it is the social-app plan's wording and is outside this read.
   - **Depends on:** M0.6 (the parent ACCEPTED; § Open Questions 1); M0.2 (the hold window and
     schedule rest on the clock wording; § Open Questions 3); D1, D2, D4.
   - **Write-set:** `beta/drystone-spec/proposed-changes-2026-12-delivery-status-and-follow-rules.md` (create, or edit if M0.3 created it); `beta/drystone-spec/proposed-changes-2026-10-implementation-trueup.md` (one pointer
@@ -311,8 +323,10 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
   - **Call chain:** the owner's examples and true-up decision 33 → the follow-rules section of
     `beta/drystone-spec/proposed-changes-2026-12-delivery-status-and-follow-rules.md` (rule shape, verbs, defaults, screen behaviour, drafted §7.6.5 text) → the
     pointer line in the true-up → the application pass → Part 2 §7.6.5 → croft delivery-engine
-    task M1.5 (its lines 154-161 cite "as walked in M0.3" and gate on M0.3) and the social-app
-    plan's fork surface.
+    task M1.5 (which cites "as walked in M0.3" and gates on M0.3) and the social-app plan's fork
+    surface. Neither sibling has a task today that BUILDS the rules or the changed fork screen
+    (delivery-engine M1.5 expects no production code; the social-app plan lists the blocking
+    banner as a problem no task changes): § Open Questions 9.
   - **Wiring test:** read, failing today: the document's follow-rules section exists; each of the
     two owner examples is written as a rule in the drafted shape and evaluates to the outcome the
     owner stated; the drafted §7.6.5 text contains no verb that resolves by hash (true-up
@@ -344,7 +358,10 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
   - **Wiring test:** read, failing today: for every proposed row that says the reference runs
     something, the document cites the croft file that runs it; every row for something not yet
     built (local announcement from M2.1, the delivery techniques of parent decision 15, the hold
-    schedule) is marked not realized. A row with neither a cite nor the mark fails.
+    schedule) is marked not realized. A row with neither a cite nor the mark fails. The rows
+    per helper (relay, meer, discovery) and the rows for the cellular legs of delivery-engine
+    M4.4 are NOT written here: they are the helpers plan's M5.3, which lands them in its own
+    discovery pull request.
   - **Depends on:** M0.1; D3.
   - **Write-set:** `beta/drystone-spec/proposed-changes-2026-12-delivery-status-and-follow-rules.md`.
   - **Risks:** the fan-out-model row rests on true-up decision 23, which the application pass
@@ -412,8 +429,30 @@ Owner-owned, to be walked one per message:
 8. **ADVISORY. `beta/drystone-spec/README.md` does not list the 2026-10 true-up**, so it will
    not list the new proposals document either. Recommendation: leave it to the application
    pass, which already rewrites the README (true-up items 2 to 6).
+9. **PHASE-GATED (before delivery-engine M4.6). Who builds the follow rules and the changed
+   fork screen?** M0.3 hands its result to delivery-engine M1.5 and to "the social-app plan's
+   fork surface". M1.5 as written expects no production code, the social-app plan has no task
+   that changes the banner that blocks sending, and M4.6 (seven on the desk) needs both on a
+   screen. No task is invented now, because what is built depends on M0.3's answers. After the
+   M0.3 walk the delivery-engine plan gains the rule task and the social-app plan the screen
+   task. The same question is recorded in both of those plans.
 
 Decided by agent (engineering-internal; the owner may override):
+
+- Decided by agent: this plan is the single authority for the status words; siblings use
+  exactly the eight of M0.1 and mark them "pending M0.1's walk" until accepted, because three
+  plans each spelling a status differently is the rebuild-three-times cost this plan exists to
+  avoid (cross-plan ruling R8).
+- Decided by agent: the application pass is named everywhere as a step of the `drystone-apply`
+  feature outside the ten plans, not as a task of this plan, because no task here edits Part 1,
+  Part 2 or the profile (cross-plan ruling R10).
+- Decided by agent: profile rows per helper and for the cellular legs are the helpers plan's
+  M5.3; M0.4 writes the two-column split, the fan-out row, the hold-schedule row and one row
+  per delivery technique only, because M5.3 already owns "profile rows per helper" and two
+  plans writing one row is the overlap D3 exists to prevent (cross-plan ruling R11).
+- Decided by agent: sibling plans are cited by task id and plan name, never by line number,
+  and a decision is cited as "true-up owner decision N" or "parent decision N", because both
+  lists have a row 31 and a row 27 that say different things (cross-plan ruling R12).
 
 - Decided by agent: the proposals document is
   `beta/drystone-spec/proposed-changes-2026-12-delivery-status-and-follow-rules.md`, because the
@@ -490,6 +529,46 @@ the same; croft worktree HEAD `739c50a`.
   decisions 15, 16, 17, 21, 23, 35, 39. Item 27 is settled and nothing here reopens it.
 - Hedges: none left. "Allocated at writing" is now D4.
 
+### Pass 1: Gap-analysis step, cross-plan re-check — 2026-12-21
+Input: the cross-plan agreement check of the family by a fresh agent (worktree-local
+`grounding/review-2/K-cross-plan-agreement-check.md`), findings 1 to 28. Each finding naming
+this plan was opened on both sides before anything changed. Same session as the entry above; not
+a fresh context.
+**Found:**
+- Finding 6 (waiting on ACCEPTED), confirmed and left for the owner: the header names only item
+  39 while § Open Questions 1 is BLOCKING. Stated accurately already; no change. In the walk as
+  the main session's item P1-1.
+- Finding 11 (status words), confirmed: this plan says "one of the eight and no other" while
+  delivery-engine tasks write other spellings. This plan is the authority; fixed on the other
+  side, and the read is now explicit about it.
+- Finding 12 (no builder for the follow rules or the fork screen), confirmed against
+  delivery-engine M1.5 ("No production code is expected") and the social-app plan (the banner is
+  a problem "no task changes"): recorded as § Open Questions 9, PHASE-GATED before M4.6.
+- Finding 14 (the application pass has no family row), confirmed: no task here applies anything.
+  Stated in § Delivery shape as a feature step outside the ten plans.
+- Finding 15 (profile rows for the cellular legs), confirmed: M0.4 lists none and the helpers
+  plan's M5.3 owns rows per helper. M0.4's wiring test now says which rows are not written here.
+- Finding 22 ("decision 31 forbids" in Grounding), confirmed: it is true-up owner decision 31
+  (T-7-2, the live-signal MUST); the parent's row 31 is about rungs by tier. Corrected.
+- Finding 26 ("its lines 154-161" in M0.3's call chain), confirmed stale: the sibling grew in
+  its own Pass 1. Replaced by the task id.
+- Finding 28 (only three children update the parent's State cell), confirmed for this plan: the
+  Close-out already does. No change.
+- Finding 18 (this plan's BLOCKING question absent from the parent's open questions): the
+  parent's to fix; nothing here.
+- Refuted: none.
+**Changed:**
+- Grounding: "decision 31" now reads "true-up owner decision 31".
+- M0.1 wiring test: authority for the words stated; what the read excludes stated.
+- M0.3 call chain: line cite replaced by task id; the missing builder named.
+- M0.4 wiring test: helper and cellular-leg rows assigned to helpers M5.3.
+- § Delivery shape: the application pass paragraph.
+- § Open Questions: item 9 added; four decided-by-agent lines added.
+**Confirmed:**
+- Every other "plan decision N" citation in this file matches its parent row (the check's item
+  33); the Close-out updates the parent's State cell; no ADR number, line cite into a sibling,
+  or `Link` type name remains in this file.
+
 ## Execution Log
 
 (empty; nothing is started)
@@ -511,13 +590,15 @@ Paste to resume: `/phase-plan pass2 /Users/cpettet/git/chasemp/CroftC/worktrees/
 - **Locked decisions:** parent decisions 8, 15, 16, 17, 21, 23, 35, 39; true-up items 21, 23,
   24, 26, 31, 33; item 27 is settled and not reopened; the status words as quoted in M0.1 are
   the owner's starting text, not the reviewer's to rename.
-- **Open items:** § Open Questions 1 to 8 (1 is BLOCKING and not yet walked); item 39 is held.
+- **Open items:** § Open Questions 1 to 9 (1 is BLOCKING and not yet walked; 9 was added by the
+  cross-plan re-check); item 39 is held.
 - **Risk targets for Pass 2 to attack first:** (1) the wiring claim: is the pointer line in the
   true-up really enough for the application pass to find and apply the new document, and does
   the application pass's own rule ("nothing new is designed") hold for what these walks hand
   it; (2) the gate chain M0.2 → M0.1 → M0.4 and what it stalls in the delivery engine; (3) the
   eight status words against every use of a status word in the delivery-engine and social-app
-  plans (value domain, not existence); (4) M0.4's rows for things not yet built; (5) the
+  plans (value domain, not existence), including whether those plans did correct the spellings
+  the cross-plan check found; (4) M0.4's rows for things not yet built; (5) the
   section-reference loop as a stand-in for a gate: what it cannot catch; (6) every row of
   § Verified Assumptions, re-opened at the cited line.
 - **Next deliverable and done-when:** Pass 2, three reviewers (outcome and failure walk; outward

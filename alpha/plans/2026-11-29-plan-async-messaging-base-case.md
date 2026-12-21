@@ -1,8 +1,10 @@
 # Async messaging on the Drystone stack — the base case, its ring, and its group of seven
 
 date: 2026-11-29 (walked with the owner the same day; seven grounding sweeps over the workspace)
-**Status: DRAFT for owner review (revised 2026-12-21, review Pass 1 folded).** Nothing below is
-started. The independent review (`REVIEW-async-messaging-independent-2026-11-29.md`, beside this
+**Status: DRAFT for owner review (revised 2026-12-21, independent review folded; index check of
+the family done 2026-12-21, § Review Log).** Nothing below is started. This file is the family's
+INDEX: by the owner's choice of 2026-12-21 it is checked for agreement with its children and is
+not run through the phase-plan flow's three passes; the nine children are. The independent review (`REVIEW-async-messaging-independent-2026-11-29.md`, beside this
 file) was walked with the owner item by item on 2026-11-30 and 2026-12-21; every answer is
 verbatim in the worktree ledger (`CroftC/worktrees/drystone-apply/ROADMAP-DECISIONS.md` § Independent
 review walk) and summarised in § Decision log rows 14–40. The review's `PLAN:nnn` line citations
@@ -101,7 +103,7 @@ sender-side claims honestly, and to find where the protocol is naive about platf
 
 ## Approach
 
-Work backwards from one scene and forwards through six milestones, each exiting with named
+Work backwards from one scene and forwards through eight milestones, each exiting with named
 evidence on the A.9 ladder and, from M2 on, a published Android release.
 
 **The scene (decision 1).** Two Android phones, each the client of a distinct persona. The two
@@ -159,12 +161,14 @@ worst cases, and confirmed once in real time.
 | 3 | MH the test rig | transport seam, wake-model clock, real MLS at T1, invariant checker, real partition, seed replay, the all-helpers-off gate, tracing, the endpoint stall diagnosed |
 | 4 | M1 the delivery core | late-accept rule, MLS probe, commit carriage, several groups per identity, the robust queue with declared bounds, client-to-client reconciliation, the re-sealed push, acknowledgements and status strings |
 | 5 | M2 real copies and first phones | stable port and local announcement, restart and address-change recovery, local take-back, the first two-phone absence run, first release |
-| 6 | M3 identity and pairing | gated on the identity plan's draft; the one card; the invite decision table; the ring on hardware |
+| 6 | M3 identity and pairing | gated on the draft of the "identity flows from the persona" plan, which is not written and is not one of the ten (open question 18); the one card; the invite decision table; the ring on hardware |
 | 7 | M4 phones in the real world | two cellular legs, the hotspot rung, seven on the desk, time checks by clock with one confirmation each |
 | 8 | M5 helpers | ADR for relay in the social transport; helper-on variants beside the helpers-off gate |
 
 MR and MH do not depend on each other and run side by side (phones and laptop); MR's wake numbers
-feed MH's wake model when they exist. Every rung runs at T1 and T2 before a phone sees it, or the
+feed the rig's wake model (test-rig M1.1 and M1.2b) when they exist. Three places where this order
+does not yet close are open questions, not settled: what may start before ACCEPTED (16), the rig's
+exit against M1 (17), and M4.4's second cellular leg against M5.1 (19). Every rung runs at T1 and T2 before a phone sees it, or the
 task states why not (plan decision 31). The group of seven runs in T1 from MH on and on the real
 client once M1's structural prerequisites land (plan decision 24).
 
@@ -252,6 +256,15 @@ deliverables, all in M1 except where noted, none retrofitted:
    scenario; `behavior-scale-methodology.md:113-139` already says scenarios double as UX repro
    cases with Export/Import. (M4 onward.)
 
+Carriers, by task id (index check, 2026-12-21): item 1 and item 2's command are delivery-engine
+M1.7; item 3's fixture stores and the queue table's register entry are delivery-engine M1.8, and
+the pairing blob v3's register entry belongs to identity-and-pairing M3.2, which does not yet name
+it (handed to that plan); item 4 is test-rig MH.8; item 5's round trip is delivery-engine M1.7b
+with the scenario export and import of test-rig M1.1d. Two parts have no carrier and are open
+question 20: item 2's "a command a user can run from the app" (no social-app task draws it), and
+item 5's file format between the diagnostics export and the scenario import, with the M4 task
+that would turn a phone bug into a fixture.
+
 ---
 
 ## The family of plans (split 2026-12-21)
@@ -262,28 +275,54 @@ this file moved, text unchanged, to the plans below; task ids (M0.1 … M5.5, MR
 unchanged, so every reference in the Decision log, the Open questions and the review still
 resolves. This file keeps what is common to all of them.
 
+Since the split, each child went through the phase-plan flow's first pass (2026-12-21). No id was
+renamed. Tasks whose write-set exceeded three files were split into lettered parts under the same
+id (M1.3a, M0.5a … M0.5i, and so on), and these ids are new: MR.Pa–MR.Pd (the probe app, its
+runbook and the table script) and MR.9 (close-out) in real constraints; M4.3a (the foreground
+service and battery-exemption mechanism that M4.3 measures) and MC (close-out) in the delivery
+engine; M3.10, M5.6, A6 and C7 (close-outs) in identity, helpers, the social app and the social
+graph; each plan also carries its own discovery tasks, numbered D1 onward per plan, so a
+discovery task is always cited with its plan's name ("test-rig D3").
+
 | # | Plan | Repo | File | Serves | State |
 |---|---|---|---|---|---|
 | 1 | Parent (this file) | discovery | `alpha/plans/2026-11-29-plan-async-messaging-base-case.md` | all | DRAFT |
 | 2 | Spec proposals | discovery | `alpha/plans/2026-12-21-plan-messaging-spec-proposals.md` | M0.1–M0.4 | DRAFT |
 | 3 | Real constraints | croft | `plans/2026-12-21-plan-real-constraints.md` | MR | DRAFT |
-| 4 | Test rig | croft | `plans/2026-12-21-plan-test-rig.md` | MH | DRAFT |
-| 5 | Delivery engine | croft | `plans/2026-12-21-plan-delivery-engine.md` | M1, M2, M4 | DRAFT |
+| 4 | Test rig | croft | `plans/2026-12-21-plan-test-rig.md` | MH, and M1.1, M1.2, M2.2 (the scenario runner, the clock and RNG ports, `croft-peer`) | DRAFT |
+| 5 | Delivery engine | croft | `plans/2026-12-21-plan-delivery-engine.md` | M1, M2, M4, except M1.1, M1.2 and M2.2 | DRAFT |
 | 6 | The social app | croft | `plans/2026-12-21-plan-social-app.md` | every milestone with a screen | DRAFT, walked 2026-12-21 (decisions 45–51) |
-| 7 | Social graph | croft | `plans/2026-10-07-plan-connections-core.md` | pairing as adding a person to your graph; the people view | PARKED 2026-10-27; reviving and widening it is an owner walk, not done here |
+| 7 | Social graph | croft | `plans/2026-10-07-plan-connections-core.md` | pairing as adding a person to your graph; the people view | PARKED 2026-10-27; first pass and gap analysis re-run 2026-12-21; today it holds atproto follows between DIDs and mute only, so reviving and widening it is an owner walk, not done here (open question 21) |
 | 8 | Identity and pairing | croft | `plans/2026-12-21-plan-identity-and-pairing.md` | M3 | DRAFT |
 | 9 | Release path | croft | `plans/2026-12-21-plan-release-path.md` | M0.5 and every release | DRAFT |
 | 10 | Helpers | croft | `plans/2026-12-21-plan-helpers.md` | M5 | DRAFT |
 
 In every child, each milestone carries: the principle; goal; grounding (HAVE / PLANNED / SPEC SAYS /
 PRACTICALS VS PROTOCOL, cited); tasks as `- [ ]` with **Probe / Success / Disposition / Gates**;
-what we expect to learn or settle; questions it is expected to raise; exit evidence.
+what we expect to learn or settle; questions it is expected to raise; exit evidence. Since the
+first pass each task also carries the phase-plan fields (call chain, wiring test, depends on,
+write-set, risks, two-tier done-when, validation), and each child has its own Verified
+Assumptions, Documentation Impact, Delivery shape, Open Questions, Review Log and Next pass.
+
+**Work outside the ten plans that the family leans on.** The *application pass* applies walked
+spec decisions to Part 1, Part 2 and the profile. It is not a task of any plan here: it is the
+next queue step of the `drystone-apply` feature (worktree `CroftC/worktrees/drystone-apply`,
+its `FEATURE.md`), it designs nothing, and it reads the true-up document. The spec-proposals plan
+hands it accepted wording through a pointer line in the true-up; the delivery engine waits on it
+where a task says "M0.1 walked and applied" and for the retag list (P2:822, P2:824). The
+`DeviceId` rename is not the application pass's: true-up item 10 files it as croft work, and it
+has no owner yet (identity-and-pairing open question 2).
 
 Order and dependencies are the table in § Approach. Each child names what it waits on in its
 header. A decision is recorded once, here, and cited by row from the children.
 
 **Tasks that stay with the parent.**
 - [ ] **M0.6 This plan ACCEPTED** by the owner. *Gates:* owner review of this revision.
+  *Depends on:* the family through the phase-plan flow (the owner's direction of 2026-12-21);
+  whether it also waits on the social-graph widening walk is open question 21, and what may
+  start before it is open question 16. *Done when:* the owner says ACCEPTED in their own words,
+  recorded verbatim in the ledger; the Status line here and the State cells above say so; the
+  CroftC Current focus block is updated by PR.
 - [ ] **M0.7 Tracking and registers.** *Probe:* a TODO pointer to this plan in croft and
   discovery; SHARED-CODE / DECISIONS entries before any reuse (the discovery reconciler's ideas,
   CISS's SimClock); SUPPLY-CHAIN obligations named per new dependency (QR scanner, argon2, BIP39,
@@ -291,6 +330,27 @@ header. A decision is recorded once, here, and cited by row from the children.
   since this plan adds refusals (invite rows, unsigned-invite setting, bounds, take-back, release
   refusals) and the matrix covers calling only. Every device task below carries a `[device:]`
   tag and states the TESTBED claim and device-queue step. *Gates:* M0.6.
+  *Since the split (index check, 2026-12-21), M0.7 is a checklist over the children, and each row
+  is written by the task that makes it true:*
+  1. The TODO pointers, and the triage queue's 2026-09-28 signing row
+     (`alpha/plans/2026-09-14-plan-workspace-triage-queue.md`) marked superseded by decision 18.
+     Both are discovery or tracking edits and are done here; the release-path plan names the
+     second as outside its write-set.
+  2. SHARED-CODE and DECISIONS rows are written by the task that copies or reuses the code: the
+     reconciler's ideas by delivery-engine M1.13, CISS's SimClock by test-rig M1.1 or M1.2. M0.7
+     only confirms the rows exist before those tasks close.
+  3. SUPPLY-CHAIN obligations are named in the task that adds the dependency (identity D3 and D6
+     for the QR, argon2 and BIP39 libraries; delivery M2.1 for local discovery; test-rig MH.8 for
+     the tracing layer).
+  4. The ENFORCEMENT matrix's social section: whether the calling matrix widens or chat gets its
+     own is decided by delivery-engine D10 and identity-and-pairing D7, not here; the rows are
+     written by the tasks that add each refusal.
+  5. "Every device task below" now means every device task in the children. Checked 2026-12-21:
+     the real-constraints plan tags each task; the delivery-engine, identity and test-rig plans
+     tag some; the helpers and release-path plans tag none, and delivery M2.7d, helpers M5.1e and
+     M5.2d, and social-app A2–A5 run on phones without a tag. Each child's second pass adds them.
+  *Depends on:* M0.6. *Done when:* rows 1–5 are each either done or cited from the child task
+  that carries them, checked by reading the children at the time, not from this list.
 
 ---
 
@@ -321,7 +381,7 @@ header. A decision is recorded once, here, and cited by row from the children.
 | 3 | 2026-11-29 | ladder | B0…B+8 ("seems good so far") | nine rungs |
 | 4 | 2026-11-29, confirmed 2026-12-21 | rungs → milestones, three tiers | First logged as decided although the ledger said "owner moved on … confirm at plan review". Reshaped by Pass 1 and CONFIRMED explicitly as the eight-milestone order in § Approach ("a", row 40) | — |
 | 5 | 2026-11-29 | proxies | the table above ("That's fine") | — |
-| 6 | 2026-11-29 | maintainability deliverables | ACCEPTED as the five items ("a"); items 1–4 in M1, item 5 from M4 | (a) |
+| 6 | 2026-11-29 | maintainability deliverables | ACCEPTED as the five items ("a"); items 1–3 in M1, item 4 in MH (moved there with row 28; this cell said "1–4 in M1" until the index check of 2026-12-21), item 5 from M4 | (a) |
 | 7 | 2026-11-29, amended 2026-12-21 | release signing | ACCEPTED (a): the release keystore and its passwords live in **GitHub Actions secrets** (owner: "make sure you use github secret storage"), names recorded in `ops/RELEASING.md`, values never, one offline backup held by the owner. The first draft's "one key for the life of the app" had no owner words behind it and is removed. Supersession of the 2026-09-28 decision: row 18 | (a) |
 | 8 | 2026-11-29 | T7 and retry | "a device … has to consider its own local time as authoritative for its own operations … every n I want to retry this thing, that doesn't violate the principle" → M0.2 | — |
 | 9 | 2026-11-29, amended 2026-12-21 | Welcome carriage with no server | DECIDED at plan review: the ONE mechanism for now is the **persona-bound invite carried out of band** — signed by a persona the recipient has bound, carried by any channel, verified locally against the stored pairing record ("the trust is basically accepting the package but we can sign it and we have foreknowledge"). The first draft wrote "bound in person"; scan, typed and archive pairings all count (row 39). The five paths are replaced by M3.7's decision table (row 33). "The rest is mostly reasoning on how to surface decisions being made to the user and trust boundaries." | — |
@@ -339,13 +399,13 @@ header. A decision is recorded once, here, and cited by row from the children.
 | 21 | 2026-12-21 | review M2: whose clock measures the liveness window | "a" → each member counts by its own clock what it observed and may propose; the Group decides under its removal rules, never by timestamp. M0.2 carries the held T7 draft verbatim, gated on item 39 | (a) |
 | 22 | 2026-12-21 | review M3: the self ring's tags | "a" → "the rule is written; none of its tags is earned on any real stack; this plan is the first to earn them"; P2:822 and P2:824 join the retag list | (a) |
 | 23 | 2026-12-21 | review M4: evidence terms | "a" → A.9's own terms; every Success and Exit states tag, rung and stand-ins | (a) |
-| 24 | 2026-12-21 | review M5: the group of seven's prerequisites | "a" → a structural-prerequisites group at the head of M1 (M1.9–M1.13, M1.16) | (a) |
+| 24 | 2026-12-21 | review M5: the group of seven's prerequisites | "a" → a structural-prerequisites group at the head of M1 (M1.9–M1.13, M1.16). As the delivery-engine plan now orders it, the first five are the structural prerequisites and M1.16, the status strings of row 28, comes later in M1 and before M2.6 | (a) |
 | 25 | 2026-12-21 | review M6: finding the peer again | "a" → stable port plus local announcement; the no-helper floor stated plainly (M2.1) | (a) |
 | 26 | 2026-12-21 | review M7: the rig | "Ideally I think we extend teh plan and build the test rig in a robust way as a first class citizen" → milestone MH; the 14/21 runs stay after the stall is diagnosed. The reviewer's message recommended two different options; the owner caught it | the owner's own |
 | 27 | 2026-12-21 | review M8: the ring's extra device | "a is fine for now and let's look to do the desktop app as part of testing down teh line" → `croft-peer` now (M3.9); a desktop chat app later | (a) |
 | 28 | 2026-12-21 | review M9: what the first phone run shows | "a is fine" → tracing once, early (MH.8); text status strings before M2.6 (M1.16) | (a) |
 | 29 | 2026-12-21 | review M10: hotspot | "a" → a device rung (M4.8) and a T2 address-change event (M1.1) | (a) |
-| 30 | 2026-12-21 | review M11: the 2026-09-08 pairing decisions | "a" → one card with a chat section (M3.2); a minimal local take-back before the first release (M2.7). Reviewer-decided, no objection: ordering cites the workspace Current focus; `Binding` renamed `PairingRecord`; M3.1 gates on the identity plan's draft | (a) |
+| 30 | 2026-12-21 | review M11: the 2026-09-08 pairing decisions | "a" → one card with a chat section (M3.2); a minimal local take-back before the first release (M2.7). Reviewer-decided, no objection: ordering cites the workspace Current focus; `Binding` renamed `PairingRecord`; M3.1 gates on the identity plan's draft ("the identity plan" in this row and in row 32 is the unwritten "identity flows from the persona" plan, never the family's identity-and-pairing plan; open question 18) | (a) |
 | 31 | 2026-12-21 | review M12: rung by tier | "a" → every rung at T1 and T2 or a stated reason; M3 re-runs the library on signed credentials | (a) |
 | 32 | 2026-12-21 | review M13: loss, abuse, limits | "a" → bounds and the restored-client limit are tasks here; revocation, rotation and invite expiry go to the identity plan by name; flooding and the retention duty are out of scope with reasons | (a) |
 | 33 | 2026-12-21 | review M14: an unsigned invite | "I thikn it's a by deault w/ an ability to turn on b like enabling install via apk on android etc I think" → refused by default; a local setting, off by default, enables a warned override (M3.7) | (a); the owner added the setting |
@@ -380,10 +440,11 @@ Each with the recommendation that lets work proceed; the decision, when taken, m
    range and default; payload class and owner setting pick within it.
 4. **Discovery without local announcement** — Recommendation: persisted address + pull-on-connect
    are the floor; mDNS a realization (M2.1).
-5. **Out-of-band Welcome** — DECIDED (rows 9, 33, 39); the screens are a task in the UI plan.
+5. **Out-of-band Welcome** — DECIDED (rows 9, 33, 39); the screens are the social-app plan's A4.
 6. **Credential type at wire-freeze** — bare-signature with descent in identity bytes, or a typed
-   credential. M3.1 decides from what the hook can validate; `lineage-sim`'s root-signed
-   credential on openmls 0.8.1 is read first.
+   credential. M3.1 decides from what openmls lets an application refuse (identity-and-pairing
+   D1; croft has no credential-validation hook today, credentials are read at three call sites
+   that check length only); `lineage-sim`'s root-signed credential on openmls 0.8.1 is read first.
 7. **Push-to-wake and the principle** — hint only, declared (M5.5), if measured at all.
 8. **Minimum dial-home cadence** — recommendation: no number in the spec; declared and reported.
 9. **A held message to a forked group** — offered to the author's followed lineage only.
@@ -396,9 +457,52 @@ Each with the recommendation that lets work proceed; the decision, when taken, m
 13. **Protection of reconciled records on the wire** between two clients (M1.13).
 14. **Does a date change move Android's usage ranking or Samsung's sleeping-apps?** Unknown;
     MR.7 measures it before any fast variant relies on it.
-15. **The UI/UX plan.** The review recommends a sibling plan in four slices (the status words'
-    surface with M0.1; the first phone run's surface before M2.6; pairing and invites with M3;
-    posture and helpers with M4/M5). Not yet written; M1.16 carries the minimum.
+15. **The UI/UX plan.** ANSWERED 2026-12-21: it is the social-app plan (family row 6), walked
+    with the owner (decisions 45–51). Who writes which part of `android/social` when a sibling
+    task (M1.16, M2.7c, M3.1d, M3.3, M4.3a, MH.8b) also touches it is stated in each plan: the
+    social-app plan owns layout, wording and composables; the sibling task owns the engine call,
+    the FFI surface and the journey test; where both touch one Kotlin file, the sibling's wiring
+    lands first and the social-app task follows.
+
+Raised by the children's first pass and the index check (2026-12-21). The first six are the
+owner's and are in the walk now (ledger items P1-1 to P1-8); each is BLOCKING in the child named.
+
+16. **What may start before this plan is ACCEPTED (M0.6).** The children disagree: release path,
+    test rig, social app and identity say they wait; real constraints says its work waits on
+    nothing and tags the question BLOCKING; spec proposals omits the gate and tags it BLOCKING;
+    the delivery engine's header omits it while its tasks depend on it. (Ledger P1-1.)
+17. **The rig's exit against M1.** The test rig's exit requires every invariant to have a
+    scenario that must catch it; three of the five invariants are about things only M1 builds
+    (held, delivered, lapsed); M1 gates on the rig's exit. As written neither can finish first.
+    (Ledger P1-8; test-rig open question 2.)
+18. **The "identity flows from the persona" plan.** M3.1 is gated on its draft (rows 30, 32; the
+    order table). It is not written and is not one of the ten; true-up item 42 calls it a
+    discovery plan. Either the identity-and-pairing plan is its client half and the gate goes, or
+    it is written first. (Ledger P1-3; identity-and-pairing open question 1.)
+19. **M4.4's second cellular leg needs M5.1's relay code, and M5 follows M4.** M4.7 depends on
+    M4.4; helpers waits on M4.7. Move the leg to M5, or pull M5.1 forward. (Ledger P1-6.) Related
+    and also the owner's: M1's exit claims B+7 with no task building dormancy or re-entry
+    (P1-5); the ring of one's own devices is used by M1.15 and M1.5 and first defined by M3.1
+    (P1-7); how a second device joins a persona (P1-4; identity-and-pairing open question 4).
+20. **Decision 6's two uncarried parts** — the integrity check as something a user runs from the
+    app, and the file format that lets a phone's diagnostics export become a T1 scenario (with
+    the M4 task that does it). Recommendation: the app command is a social-app task added when
+    M1.7 lands; the format is fixed by delivery-engine M1.7b and test-rig M1.1d together.
+21. **The social-graph widening.** The family says the connections plan owns who is in your
+    graph, how a person is added and removed, and what each relationship grants (rows 43, 50,
+    51). That plan holds atproto follows between DIDs and mute; pairing and removal by persona
+    key are identity M3.4 and delivery M2.7. The social app's people list (M2) and people view
+    (M3) are scheduled on it. (Ledger P1-2; connections open question 6.) Whether M0.6 waits on
+    this walk is part of the same question.
+22. **Follow rules and the fork screen have no builder.** M0.3 walks the rules; no task in the
+    delivery engine builds the rule and none in the social app draws the screen, and M4.6 needs
+    both. PHASE-GATED before M4.6: after the M0.3 walk the delivery engine gains the rule task
+    and the social app the screen task. No task is invented before the walk.
+23. **Parent items the index check found with no carrier, each handed to a child.** The ADR for
+    the `Clock`/`Rng` ports to test-rig M1.2a; a T3 runner task or question to the test-rig
+    plan; the missing scenario-event executors to the delivery-engine tasks that introduce the
+    events; the pairing blob v3's `WIRE-REGISTER.md` entry to identity-and-pairing M3.2. ADVISORY
+    here; confirmed from the children at the second pass.
 
 ## Learnings and course changes (living)
 
@@ -447,14 +551,20 @@ identified academic versus functional realities."*
 
 ## Documentation impact
 
-- **Part 1 / Part 2 / profile:** M0.1–M0.4 as true-up items applied in the application pass;
-  §6.7 re-tagged from M4's evidence; §6.6.1 re-earned on croft's stack (decision 22); EVIDENCE-MAP
+- **Part 1 / Part 2 / profile:** M0.1–M0.4 as true-up items applied in the application pass
+  (work of the `drystone-apply` feature, outside the ten plans; § The family of plans);
+  §6.7 is NOT re-tagged from M4's evidence (corrected by the index check: M4.3 measures what two
+  OEMs grant a backgrounded app, a different claim from §6.7's `Verified` on a backgrounded
+  device presenting identical history, which stays unearned per true-up l.277-278; no decision
+  row promises the retag); §6.6.1 re-earned on croft's stack (decision 22); EVIDENCE-MAP
   rows for every `Measured`/`Verified` this plan produces, each pointing at a scenario and a RUN.
 - **croft:** `TODO.md` rows for M1–M5 as they open; `WIRE-REGISTER.md` (hold table, blob v3, RBSR
   fingerprint); `ops/RELEASING.md` rewritten for CI releases of both apps; S2 runbook rungs 8–10;
   `docs/PLATFORM-POSTURE.md` dated measurements; `CHANGELOG.md` for `social` under
-  `CroftC/.claude/CHANGELOGS.md` rules; ADR for `KeyCustody` and for the `Clock`/`Rng` ports.
-- **CISS:** the meer plan picks up decision 27 (retention MUST, manifest release MAY, binary
+  `CroftC/.claude/CHANGELOGS.md` rules; ADR for `KeyCustody` and for the `Clock`/`Rng` ports
+  (the second to test-rig M1.2a). No plan of the family names an ADR number: `0005` belongs to
+  the accepted session-state plan, and each ADR here takes the next free number when written.
+- **CISS:** the meer plan picks up true-up owner decision 27 (not this file's row 27; retention MUST, manifest release MAY, binary
   presence, service levels A–D).
 - **CroftC `.claude`:** `TESTBED.md` device-queue tags from M4; `DEPLOYED.md` regenerated per
   release; the Current focus block when this plan is ACCEPTED.
@@ -466,15 +576,20 @@ identified academic versus functional realities."*
   primary-device fact and whose-clock sentence as true-up lines; croft ADRs for the transport
   seam (MH.3) and relay in the social transport (M5.1); croft `HARNESS.md`; the ENFORCEMENT
   matrix's social section; `.claude/VERSIONING.md` and the `DEPLOYED.md` generator for a second
-  artifact; the six "CI-signed" sentences; the triage queue's 2026-09-28 row marked superseded;
-  a sibling UI/UX plan (open question 15).
+  artifact; the six "CI-signed" sentences; the triage queue's 2026-09-28 row marked superseded
+  (M0.7 row 1); a sibling UI/UX plan (open question 15, answered: the social-app plan).
 
 ## Review Log
 
-- **Pass 0, 2026-11-29 (this draft).** Walked decisions 1–5 with the owner; seven read-only
+The four entries below labelled "Authoring note" were written by the sessions that authored and
+reviewed this file, under their own labels "Pass 0" to "Pass 3". They are not passes of the
+phase-plan flow, and "Pass 1" elsewhere in this file (Learnings, Documentation impact, rows 4
+and 37) means authoring note 1.
+
+- **Authoring note 0 (was "Pass 0"), 2026-11-29 (this draft).** Walked decisions 1–5 with the owner; seven read-only
   grounding sweeps; four corrections folded (cellular, restart + discovery, sender vocabulary,
   release path). Awaiting owner review of the whole, decision 6, and M0.5's signing choice.
-- **Pass 1, 2026-11-29 → 2026-12-21 (independent review, walked and folded).** Session croftc-7e
+- **Authoring note 1 (was "Pass 1"), 2026-11-29 → 2026-12-21 (independent review, walked and folded).** Session croftc-7e
   reviewed the draft as it stood at `438e0c6`, forming its own view before reading the Pass 0
   companion; six read-only sweeps, load-bearing citations re-opened by the reviewer. Report:
   `REVIEW-async-messaging-independent-2026-11-29.md` — 4 blockers, 18 majors, 16 minors, a
@@ -492,7 +607,7 @@ identified academic versus functional realities."*
   two-way contract, decision 6, the proxies table, and the living ledgers. Not done by this
   pass: the default queue bounds, the proposals document, the UI/UX sibling plan, the T7 wording
   (item 39), and the ACCEPTED flip, each a gate named above. Plan stays DRAFT.
-- **Pass 2, 2026-12-21 (the family split).** After the walk the owner raised three things: they
+- **Authoring note 2 (was "Pass 2"), 2026-12-21 (the family split).** After the walk the owner raised three things: they
   had not seen today's send and receive themselves; pairing is adding a person to one's social
   graph and the client should show it, perhaps starting from an open messenger; and the work is
   a family of plans. A web survey of candidate bases and a direct measurement of ArcaneChat's
@@ -503,9 +618,66 @@ identified academic versus functional realities."*
   One reviewer error surfaced and was corrected to the owner: under M8 the owner was told a
   command-line chat client already exists; it does not, and task M2.2 builds it. Nothing is
   started. All plans stay DRAFT.
-- **Pass 3, 2026-12-21 (the social-app plan walked).** Six items, one per message, all answered;
+- **Authoring note 3 (was "Pass 3"), 2026-12-21 (the social-app plan walked).** Six items, one per message, all answered;
   decisions 45–51. The app is rebuilt in place in the existing module, named "Croft", designed
   as the eventual single app, in Croft's existing visual language, with its flows studied from
   ArcaneChat, Delta Chat and Briar and never copied, and a simple people list in the first
   release. Still owed before ACCEPTED can mean the whole family: the walk that widens the
   social-graph plan.
+
+### Index check: cross-plan agreement — 2026-12-21
+
+This file is treated as the family's index (the owner's choice, flow item 4 in the worktree
+ledger: "5"). It was NOT run through the phase-plan flow's three passes; the nine children are.
+In their place it got one cross-plan agreement check by a fresh read-only agent, after the
+children's first pass (croft `4ee2edf`, discovery `cd6e9a2`; report kept in the worktree at
+`grounding/review-2/K-cross-plan-agreement-check.md`), and every finding that names this file was
+re-opened against both sides by the session before anything here changed. That session wrote
+this file, so the re-check is not a fresh context.
+
+**Found, by grade (28 findings across the family):** 5 BLOCKER (four dependency cycles: social
+app A4 with identity M3; social app A5 with helpers and M4.7; M4.4 leg 2 with M5.1 and M4.7; the
+rig's exit with M1; and "the identity plan" meaning two things with M3.1's gate unmeetable),
+16 REVISE, 7 NOTE. Nine findings also listed what was consistent: all 70 task ids owned once;
+release tags v0.1.0 to v0.4.0; crate, binary and tier names; decision rows 45–51 against the
+social-app plan.
+
+**Changed here (finding numbers are the report's):**
+- 5: the order table, rows 30 and 32 and open question 18 now name the unwritten "identity
+  flows from the persona" plan and say it is not the family's identity-and-pairing plan.
+- 3, 4, 6: stated accurately under the order table and as open questions 16, 17, 19. Not
+  resolved: they are the owner's (ledger P1-1, P1-8, P1-6).
+- 10: Documentation impact no longer says §6.7 is re-tagged from M4's evidence. Both passages
+  and the decision rows were read; no row promises it, and the delivery-engine plan is right
+  that M4.3 measures a different claim.
+- 13: row 6 corrected to "items 1–3 in M1, item 4 in MH" (the section body already said MH);
+  carriers named per item under decision 6; the two uncarried parts are open question 20; the
+  pairing blob v3's register entry is handed to identity-and-pairing M3.2.
+- 14: the application pass is named in § The family of plans as work of the `drystone-apply`
+  feature outside the ten plans.
+- 17 (the part naming this file): the triage queue's supersession note is M0.7 row 1.
+- 18: the family table's Serves cells (test rig owns M1.1, M1.2, M2.2); the ids the children
+  added; "eight milestones"; open questions 5 and 15 (the social-app plan exists); M0.7
+  rewritten as a checklist over the children, with the device-tag state as counted today and
+  the ENFORCEMENT section's decision pointed at delivery D10 and identity D7; M0.6 given
+  Depends on and Done when; the children's BLOCKING questions listed as open questions 16–21.
+- 21: the uncarried items handed to children by task id (open question 23).
+- 22: "decision 27" in Documentation impact is the true-up's, now said so.
+- 23: row 24 glossed with the order the delivery-engine plan uses for M1.16.
+- 27: the family table's social-graph row says the plan had its first pass today. The sentence
+  in authoring note 2 ("untouched") is history, true when written, and is left.
+- Also: the four older log entries relabelled so they cannot be read as phase-plan passes
+  (under that flow's compatibility rule an entry labelled "Pass 2" would count as a gap
+  analysis this file never had); open question 6 no longer cites a validation hook that does
+  not exist; "MH's wake model" corrected to test-rig M1.1 and M1.2b.
+
+**Left for the owner:** open questions 16–19 and 21 (ledger P1-1 to P1-8). **Left for the
+children's own re-check, not this file's to fix:** findings 1, 2, 7, 8, 9, 11, 12, 15, 16, 19,
+20, 24–26, 28 and the rest of 17.
+
+**Confirmed:** every "plan decision N" citation in the children matches its row apart from the
+three wrong-list citations of finding 22; rows 45–51 match the social-app plan's decisions 4–10.
+
+**Refuted:** none of the findings naming this file. One is narrowed: finding 13's "item 5: no
+task" is half right, since the round trip has carriers (delivery-engine M1.7b, test-rig M1.1d)
+and only the format between them and the phone-bug step lack one.
