@@ -1363,20 +1363,49 @@ croft-pwa `RUN-TALLY-04-SUMMARY.md`. Receiver side: croft-stack #55 (`7479d6a`),
   guide, home to standards); a restored page counts as a page view; no timing for a page
   that starts hidden; the wording of the six new disclosures.
 
+### M4 (the Android run), M5 (arecipe), and reading the totals — 2026-12-21
+
+- **M4's Android run: done.** On the registered Samsung (Chrome 159) against the published
+  croft-pwa site: a first load posted to `tally.croft.ing` and got 200; "Send now" posted
+  the rest and the panel showed the acknowledgement; with sharing off, two visits and "Send
+  now" made no request. The phone's time zone is Asia/Ho_Chi_Minh, so its visits count
+  under region `asia`. iOS stays unobserved: no device is registered.
+- **M5: done and observed.** arecipe counts its own use (arecipe #116, 2026-12-07) and the
+  published site sends since arecipe #118 (2026-12-21), sharing on by default, with the
+  switch that turns it off as the main button on its Usage data page and a link to that
+  page in every footer. The receiver was given arecipe's registry first (croft-stack #60).
+  First supervised visit 17:05Z: two reports, 200, nothing dropped; sharing off made no
+  request. Plan and log: arecipe `plans/2026-12-04-plan-usage-counts.md`.
+- **A change to one tenant now restarts one tenant** (croft-stack #61): the cost recorded
+  under M3 is gone, observed the same day.
+- **Not in this roadmap, built the same day at the owner's direction: a gated overview.**
+  The owner asked for one page of usage in an analytics-overview shape, readable only by
+  him, and chose the broker as the gate, then per-app client identities in the broker.
+  Result: the broker at `account.croft.ing` hosts apps (each its own client, scope,
+  sessions and expiring tickets; the generic scope is gone), croft-tally 0.2.0 has one gated
+  read route, and `https://tally.croft.ing/overview/` shows exact counts including a
+  six-region view captioned as coming from the time zone and never from an address. The
+  owner signed in at 20:39Z. Plan, reviews and log: croft-stack
+  `plans/2026-12-21-plan-broker-gates-and-tally-overview.md`; deploy record
+  `sessions/2026-12-21-broker-apps-and-tally-overview.md`. This overlaps what M7 (the
+  totals page) was to be; M7 should be re-read against it before it is planned.
+- **Still open:** the rest of M4's observation period; M6 (fun); test visits by the
+  building session sit in the public totals for 2026-12-04 and 2026-12-21; the owner's
+  read of the croft-pwa Metrics page wording.
+
 ## Next pass
 
-M0 to M3 are done and the first half of M4 (a real visit moves a number on the box) is
-observed. The receiver collects, publishes daily, and croft-pwa sends every kind of
-counter.
+M0 to M3 and M5 are done, and M4's two observations (a desktop visit and the Android run)
+are made. Two apps send; the receiver publishes daily; exact counts are on a gated page.
 
 Next, in order:
-- M5, arecipe: install `croft-pwa/tally` at a commit, its registry, the panel under
-  arecipe's stylesheet, and the timings the proof named:
-  `/phase-plan pass1 tally M5 arecipe — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
-- The rest of M4: the receipt list, a gated test of the build pointed at a receiver, and
-  an Android run.
-- Small and open, any time: croft-pwa `TODO.md` § 4 (previews share stored counts);
-  croft-stack `TODO.md` (one tenant's change restarts every tenant).
+- M6, fun: install `croft-pwa/tally` at a commit, its registry and panel, as arecipe did
+  (arecipe `plans/2026-12-04-plan-usage-counts.md` is the worked example):
+  `/phase-plan pass1 tally M6 fun — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
+- The rest of M4: the receipt list and the observation period.
+- M7 re-read against the gated overview before it is planned.
+- Small and open, any time: croft-pwa `TODO.md` § 4; croft-stack `TODO.md` ("The broker,
+  after the apps change"; the gate does not run the root bats suites).
 
 - Locked decisions: R1–R23 as amended above, and croft-pwa `docs/TALLY-CONTRACT.md` at `bfa64fa`.
 - Branch names start with `claude/usage-measurement` (the worktree directory names the
