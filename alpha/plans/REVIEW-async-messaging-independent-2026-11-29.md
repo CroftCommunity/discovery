@@ -614,3 +614,17 @@ Each carries the recommendation that lets work proceed without an answer.
 
 - **Pass 1, 2026-11-29.** Independent review written; not yet walked. Six sweeps; the reviewer
   re-opened the citations marked `[V]`.
+- **Walked, 2026-11-30 and 2026-12-21.** The owner walked all four blockers, all eighteen majors,
+  the minors (batched), the real-constraints experiment set, and the revised milestone order,
+  one item per message. Every answer is verbatim in the worktree ledger
+  (`CroftC/worktrees/drystone-apply/ROADMAP-DECISIONS.md` § Independent review walk) and in the
+  plan's Decision log rows 14–40. Where the owner chose differently from this report's fix, the
+  plan follows the owner: B2 (both techniques, not sender-holds-plaintext alone), B3 (the
+  recipient's ring decides, with a primary-device default), M1 (two cellular legs, not three),
+  M7 (the rig as its own first-class milestone, 14/21 kept), M11 (the revocation gate kept, as a
+  local take-back, not reopened as Q12 recommended), M14 (a default-off setting for unsigned
+  invites), M16 (a design walk, not Q6's three fixed choices), M18 (all pairing provenances
+  count). Two reviewer errors are recorded in the ledger: twice an option list and the
+  paragraph under it recommended different options, and the owner caught both. This report is
+  left as written; its `PLAN:nnn` citations refer to the plan at `438e0c6`. The folded plan is
+  the same commit series as this note. Plan stays DRAFT.
