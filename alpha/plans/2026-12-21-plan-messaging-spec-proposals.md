@@ -738,7 +738,7 @@ Owner-owned, to be walked one per message:
     signs it, the persona root or a client, belongs to a thread the owner already placed: true-up
     owner decision 12, *"we need to do more work here but I don't want to pollute the spec at
     this point"*; decision 13, "§5.2 unchanged. Direction recorded outside the spec"; decision
-    42, the plan "identity flows from the persona" (not written). Options: specify the fact now
+    42, the plan "identity flows from the persona" (written 2026-12-21, see the note below). Options: specify the fact now
     in a form that does not depend on who signs; specify it with the signer left to the
     identity work; or record it as direction and let the delivery engine use the first-joined
     default until identity lands. No recommendation is recorded here until D1's table exists.
