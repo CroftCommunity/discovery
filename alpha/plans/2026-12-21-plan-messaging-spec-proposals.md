@@ -856,7 +856,16 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
        the author's clock from when the receipt arrived (helpers M5.3); the stored pairing time
        (identity-and-pairing M3.4a); the rig's `Clock` port (test-rig M1.2a's ADR); and which
        Android clock the core's timers read, the one that counts through sleep or the one that
-       stops (a reading item of real-constraints D4, unverified today). Each row says whose
+       stops. That item was read on 2026-12-22 (croft
+       `ops/real-constraints/D4-platform-rules-reading.md`, § 5; reading, not yet observed on
+       a phone): Rust's `std::time::Instant` reads `CLOCK_MONOTONIC` on Android and tokio's
+       timers are built on it, so a timer inside the shared library does NOT advance while
+       the phone is in deep sleep, where Android's `elapsedRealtime()` does. So each row also
+       says WHICH of the node's own clocks it reads, one that counts through sleep or one that
+       stops, because "an hour" means different things on the two and a declared use that
+       does not say cannot be checked. This is a statement about Croft's implementation on
+       its profile, not spec text (parent decision 77): the spec's rule is that the use is
+       the node's own and declared. Each row says whose
        clock, what it can affect ("only whether and when a node is heard"), and the task that
        adds it. A use found in a sibling task with no row here fails the read.
     3. *Two reachability leases, one row each* (the owner, 2026-12-22: "I agree"; parent
