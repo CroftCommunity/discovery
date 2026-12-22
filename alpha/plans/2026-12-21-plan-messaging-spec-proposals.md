@@ -392,10 +392,11 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
   implicitly, in what it reports when it next connects to the author (its high-water mark in the
   reconciliation handshake), with no separate receipt; and the open detail of a primary that
   never connects to the author directly. The **hold window** and **hold schedule** are
-  a value of the Group, per payload class (§6.8.4), because "**Loss-tolerance is a Group dial**"
-  (P2:714); a device may stop earlier than the Group's window only for its own battery, and
-  shows that it did. (Until 2026-12-22 this read "owner-declared", which would have changed
-  P2:714; parent decision 69.) They are counted on the local clock, as the settled T7 wording
+  owner-declared: the sending device's own setting, from several local factors (parent decision
+  76, the owner: "14, it's a local device option based on several factors"). This does not change "**Loss-tolerance is a Group dial**"
+  (P2:714), which is about a Group accepting visible loss: a device that stops retrying shows
+  `lapsed`, and the record can still arrive by reconciliation. (For part of 2026-12-22 this read
+  "a value of the Group"; that was the reviewer's over-reading, reversed the same day.) They are counted on the local clock, as the settled T7 wording
   permits. Do not reuse "horizon". *Success:* the owner has walked and accepted each word and the primary-device
   rule; every status has a named observable and none is shown without a live signal. True-up
   decision 31 states that rule for "an identity, reachability or admission state" only
@@ -544,10 +545,9 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     delivery-engine plan's M1.4 already says swarm-empty "is a state the shell must show". Item
     39 is settled (2026-12-22), so `lapsed` no longer stalls on it: the delivery-engine plan's
     M1.3d-ii (`lapsed` at the window's end) waits on this task's walk of the word and not on
-    the clock wording. The hold window as a Group value (parent decision 69) does not match the
-    parent's scene in the owner's accepted words ("retrying on a schedule its owner declares
-    for as long as its owner declares"); the walk shows the two side by side and the owner's
-    sentence is not edited by this task.
+    the clock wording. The hold window is the sending device's own setting (parent decision 76), which is what
+    the parent's scene says in the owner's accepted words ("retrying on a schedule its owner
+    declares for as long as its owner declares").
   - **Done when:** (behavioural) the owner has answered every item of the walk; each answer is
     quoted in the committed document beside its item, in the owner's words (the ledger is
     untracked working state, § Verified Assumptions row 26); and the document carries an "Owner
@@ -980,10 +980,9 @@ Owner-owned, to be walked one per message:
    time is only an assertion". As it stood: Recommendation: local only.
 5. **PHASE-GATED (M0.1). Does the hold schedule live on the profile or per conversation?** Parent
    open question 3. Recommendation: the profile declares the allowed range and the default;
-   payload class and the owner's setting pick within it. Narrowed 2026-12-22 (parent decision
-   69): the window is a value of the Group ("**Loss-tolerance is a Group dial**", P2:714), and
-   a device may stop earlier only for its own battery. What is still asked is where the range
-   and the default are declared.
+   payload class and the owner's setting pick within it. Decided 2026-12-22 (parent decision
+   76): the window is the sending device's own setting, not a Group value. What is still asked
+   is where the range and the default are declared.
 6. **PHASE-GATED (M0.1). What does the author see when the recipient's primary device never
    connects to the author directly?** Parent open question 11. Recommendation: a ring sibling
    relays an acknowledgement signed by the primary. The spec bounds the answer (read
@@ -1577,7 +1576,8 @@ or removed; no spec file was edited.
   profile row for a re-sealed push (§ Documentation Impact; M0.4 Probe and Done when); the
   kept-key window is M0.4's added row 4.
 - AL-7: M0.1, the hold window and hold schedule are a Group value; `lapsed`; § Open Questions
-  5; a Risk naming the parent's scene sentence.
+  5; a Risk naming the parent's scene sentence. *Reversed the same day by the owner (parent
+  decision 76): the sending device's own setting; the three passages are rewritten.*
 - AL-9: M0.1's `lapsed`; § Open Questions 15 narrowed; § Open Questions 17 added.
 - AL-10: M0.4, added row 1 (D-self, D-peer, D-meer and the D-peer dial).
 - AL-13: M0.3 Probe, Risks and Done when; § Open Questions 7.

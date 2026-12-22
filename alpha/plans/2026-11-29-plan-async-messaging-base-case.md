@@ -589,6 +589,7 @@ header. A decision is recorded once, here, and cited by row from the children.
 | 73 | 2026-12-22 | AL-44: our relay for chat. A meeting point only (rows 11 and 20), or fallback carriage when a direct path will not form (the spec, P2:702; T3 at P2:1856) | "I think it's 2 but we stub it for now and allow any folks for chat and integrating the authN part comes after" → the relay is fallback carriage for chat, as the spec says. For now admission for chat is a stub that lets anyone through; tying it to real authentication is later work (backlog row E172). Guard: the stub is not made by lowering admission on the production calling relay (`relay.croft.ing:8443` stays "enforce"). It is a separate open listener or instance with a byte budget, and standing it up is its own owner-authorized deploy step. Supersedes "meeting point only" in rows 11 and 20; carried by the helpers plan | (a) meeting point only, declared as a limit; the owner chose (b) with a stub |
 | 74 | 2026-12-22 | AL-42 with AL-43: what a storage helper (the spec's meer) is offered for in this iteration | "3" → three things. (1) The outer seal (P2:672-682: the mechanism, the epoch rule and the wrap-once rule) is a named task of the helpers plan that must pass before any storage helper is switched on for a group. (2) The helpers plan's M5.2 is scoped to the personal inbox; per-group queues are not offered in this iteration (backlog row E171). (3) No group is chartered carrier-visible. The profile rows: sealing ON where a group's scope includes a non-member storage helper; OFF by the spec's own condition "where every carrier is a member" (P2:678) | (b) or (c) for AL-42 and (a) for AL-43, the owner's call |
 | 75 | 2026-12-22 | AL-32: which reading of "DID" stands: the DID is the identity (P2:510), or the DID is the locator and the root is the identity (true-up owner decision 13) | "root key is the identity, DID is an address" → true-up owner decision 13 (TU:94) stands. The older sentence at P2:510 ("the DID") is to be corrected to the persona's root; spec-proposals carries that as one more true-up entry, and no plan edits the spec file. Plans state it plainly wherever they ask | none given; the two records were shown side by side |
+| 76 | 2026-12-22 | AL-7, reopened: how long an unsent message keeps being retried. The group's setting (applied under row 69 on the reviewer's judgment) or the sender's own | "14, it's a local device option based on several factors" → the sender's own device setting, as the scene in § Approach already says ("retrying on a schedule its owner declares for as long as its owner declares"). The reviewer over-applied "Loss-tolerance is a Group dial" (P2:714): that line is about a Group accepting that a message may be lost so long as the loss is visible; how long one device spends retrying is that device's own business, set from several local factors, and when it stops the line reads `lapsed`, which is visible, and the record can still arrive by reconciliation. No group hold-window value exists or is needed. Reverses the AL-7 part of row 69 | (a) the sender's own setting |
 
 ## Open questions (living)
 
@@ -603,11 +604,10 @@ Each with the recommendation that lets work proceed; the decision, when taken, m
    means the author's phone stopped actively retrying; it never means the message left the
    history, since "the protocol must never allow *invisible* loss" (P2:714).
 3. **Hold schedule scope** — profile-wide or per conversation. Recommendation: profile declares
-   range and default; payload class and owner setting pick within it. Narrowed 2026-12-22
-   (row 69): how long an undelivered message keeps being retried is a value of the Group
-   ("**Loss-tolerance is a Group dial**", P2:714), not of each author; a device may stop
-   earlier only for its own battery, and says so. What stays open is where the range and the
-   default are declared.
+   range and default; payload class and owner setting pick within it. Decided 2026-12-22
+   (row 76): how long an undelivered message keeps being retried is the sending device's own
+   setting, from several local factors; it is not a Group value. What stays open is where the
+   range and the default are declared.
 4. **Discovery without local announcement** — Recommendation: persisted address + pull-on-connect
    are the floor; mDNS a realization (M2.1).
 5. **Out-of-band Welcome** — DECIDED (rows 9, 33, 39); the screens are the social-app plan's A4.
@@ -1112,7 +1112,7 @@ This file is still the index and was not run through the three passes.
   reading; the order table's M1 row; the delivery-techniques paragraph of Reasoning; open
   question 13 bounded; Documentation impact.
 - AL-6: row 14 (two records for one position are both kept).
-- AL-7: open question 3 narrowed (the retry window is a Group value).
+- AL-7: open question 3 narrowed (the retry window is a Group value). *Reversed the same day by the owner, row 76: it is the sending device's own setting.*
 - AL-8: row 14. The clause "governance keeps strict order" is removed and the row says it was
   the reviewing agent's addition.
 - AL-9: open question 2 (a lapsed message never leaves the history).
@@ -1146,7 +1146,8 @@ Not applied, and why:
 - AL-7 against § Approach, the scene: "retrying on a schedule its owner declares for as long
   as its owner declares" is the owner's accepted sentence (row 1) and is not edited. It now
   reads beside open question 3, where the window is a Group value. The two are shown to the
-  owner in spec-proposals M0.1's walk.
+  owner in spec-proposals M0.1's walk. *Resolved the same day (row 76): the owner's sentence
+  stands and the Group value is withdrawn.*
 - AL-45, AL-22: no line of this file states either rule; recorded in row 69 only.
 
 Awaiting the owner: none of the five the brief first held; each is rows 72 to 75. Still the
