@@ -390,6 +390,62 @@ behaviour that does not exist yet, and one that lands later leaves a window wher
 document is false. *Gate:* M5 and M6 are not done while a grep of the app's docs for the old
 phrases still finds them. The exact new wording is the owner's to approve in each PR.
 
+### Three more sites (owner walk, 2026-12-22)
+
+The owner asked for usage counting on fun.croft.ing, forage.fyi and croft.ing, taken from
+croft-pwa as the one source. Eight decisions, walked one at a time. His reason, for every
+site's documents: "difficult to know where to prioritize without understanding ANY usage
+patters so we pull it it back to quantification and telemetry, never identifying or private
+data".
+
+**R24. Every site shows exactly what it sends and offers the way out.** Owner: "we show them
+exactly what that telemtry entails and offer an opt-out". Each site has a Usage data page
+(every counter in plain words, the exact next report, "Turn sharing off" as the primary
+button), linked from its footer and from settings where there are any. On by default (R11).
+*Changes M6:* the panel is a page, not a section of the settings sheet.
+
+**R25. croft.ing counts, and its promise is rewritten.** Its footer says "No cookies, no
+scripts, no tracking", its README says no JavaScript and no analytics, and
+`checks/check_site.py` fails on a script tag. Owner: "yes we are amending, counters and
+telemetry only, no personal information sent or logged". R23 applies: the words, the README
+and the check change in the change that turns sending on. "No cookies" stays true. The new
+words say what the receiver keeps and logs, because any request shows it an address.
+
+**R26. croft.ing takes the library through croft-pwa's build and deploy.** *Rejected:* a
+checked copy (leaves the site an exception once it has a package manager for its browser
+tests anyway); loading from another host (no such published file exists, and it breaks the
+site's own rule). *Cost:* "no `package.json`, no build step" leaves the README. Pages still
+read in full with scripts off.
+
+**R27. croft.ing is one app, 74 wire names:** ten pages (home, plot, wall, valley, library,
+the arecipe guide, the Bluebird guide at `/skylite/`, terms, ENS, usage), six moves from home
+(plot, wall, valley, library, both guides), two clicks out (opened arecipe, opened Bluebird),
+the common timings, the five once-a-day kinds. The guides are croft.ing pages, not the apps.
+
+**R28. fun counts each game opened, started and finished; 113 wire names.** Opened: its
+screen was shown. Started: a new game began; a resume is not a start. Finished: it reached
+its end, won or lost; giving up is not finished. Never a score, a result or a move. Also three pages (home, how-to,
+usage), the common timings, the five kinds. The approved replacement for the "no
+telemetry-home" line in fun `docs/BUILDING-GAMES.md` is in fun `plans/2026-12-22-plan-usage-counts.md`.
+
+**R29. forage counts screens, main actions, speed and four moves; about 100 wire names; and
+nothing in the memory sandbox**, which promises "Nothing leaves this device". Sixteen screens
+(trending, board, mix, hashtag, thread, person, me, feeds, mixes, mix editor, jumpstarts, one
+jumpstart, hashtags list, reply, about, usage); ten actions (liked, reposted, saved, replied,
+followed, followed a whole jumpstart, Clip view, Gram view, opened a shared link, changed
+skin); five timings (the common three, board shown, thread shown); moves trending to board,
+and board, mix, hashtag to thread. Never which board, thread, post or person.
+
+**R30. Bringing the three sites up to croft-pwa's other standards is a second roadmap**
+(`2026-12-22-plan-croft-pwa-standards-three-sites.md`), so this one can finish. Order across
+both: fun counts (M6); forage counts (M9); croft.ing's build (standards S1); croft.ing counts
+(M10); forage's publish step and bundling (S2); fun's remaining gaps (S3).
+
+**Known undercount, accepted for launch.** A report is sent when a page opens or is returned
+to, at most every five minutes. A short visit that is never repeated may deliver only its
+first page; the rest waits on the device and is dropped after 35 days. It is largest on
+croft.ing. Changing it changes the contract for every app, so it is not changed here.
+
 ### Assumptions
 
 - Traffic is small. At arecipe's modelled "small" profile (641 sessions a month) the proof
@@ -763,15 +819,15 @@ every name arecipe records is declared in its published registry JSON, and the r
 
 ### M6: fun (the games)
 
-**Goal:** each game reports that it was opened, started and finished; the shelf shows the
-same panel.
-**Scope:** as M5, with one registry section per game, honouring fun's rule that a game's
-files belong to that game.
-**Done when:** the fun gate is green and the settings sheet shows the panel with per-game
-counters. Sending turns on only after M4 is observed (O8), and in the same change that
-rewrites the "no telemetry-home" shelf bar (R23).
-**Wiring test:** an e2e that starts and finishes one game, opens the settings sheet's usage
-panel, and finds that game's opened, started and finished counters at 1; and the same
+**Goal:** each game reports that it was opened, started and finished; the shelf has a Usage
+data page.
+**Child plan:** fun `plans/2026-12-22-plan-usage-counts.md`. Contract version 3, no
+`active_day`. Meanings and names: R28.
+**Scope:** as M5, with three counters per game derived from the game list.
+**Done when:** the fun gate is green and the Usage data page (R24) shows per-game
+counters. Sending turns on only after M4 is observed (O8; observed 2026-12-21), and in the
+same change that rewrites the "no telemetry-home" shelf bar (R23).
+**Wiring test:** an e2e that starts and finishes one game, opens the Usage data page and finds that game's opened, started and finished counters at 1; and the same
 declared-equals-recorded unit test as M5, per game.
 **Validation:** moderate — `npm run gate`, plus the panel checked under two skins.
 **Depends on:** M1, including its dependency-gate change (M0 D4). Parallel with M5.
@@ -790,7 +846,37 @@ the same numbers.
 **Validation:** broad — the page fetched from outside the box after a real timer run.
 **Depends on:** M4, and M5 or M6 sending.
 
-### M8: Close-out
+### M9: forage
+
+**Goal:** forage counts what R29 lists and shows it on a Usage data page.
+**Scope:** two increments. First the croft-pwa pin moves from `6005f12` to the commit fun
+pins, by `npm run vendor:sync`, with the new files in `sw.js`'s offline list and no other
+change. Then the registry, the calls, the page, sending. No Pages deploy job exists: a merge
+to `main` is the release, so the receiver learns first, always.
+**Measured 2026-12-22** (scratch clone at `4b2f061`, croft-pwa `9b59a77`): every
+`pds-walker` file is byte-identical; unit tests 1104 pass before, 1103 after, the one failure
+being the offline list. The browser suite was not run on the new pin.
+**To settle in the child plan:** forage changes screens without a page load, so it calls
+`tally.arrive` itself on each route change, and must decide when a long visit sends; the page
+label must never carry an address that names a person or a post.
+**Wiring test:** a browser journey opens a board, then a thread, likes a post, and finds each
+counter at 1 on the Usage data page; the same journey in the sandbox leaves every counter at 0.
+**Done when:** forage's gate is green, one supervised visit is added with nothing dropped, and
+a visit with sharing off sends nothing.
+**Depends on:** M6 (the pin and the pattern).
+
+### M10: croft.ing
+
+**Goal:** croft.ing counts what R27 lists, and its promises say so.
+**Scope:** registry, calls, Usage data page, the wording and `check_site.py` (R25), sending.
+**Wiring test:** a browser opens home, follows the link to the arecipe guide, follows the
+link out, and finds both pages, the move and the click at 1; with scripts off every page
+still shows all its text.
+**Done when:** the gate is green, one supervised visit is added with nothing dropped, and a
+visit with sharing off sends nothing.
+**Depends on:** S1 of the standards roadmap.
+
+### M8: Close-out (last, after M10)
 
 Outcome summary; E60 status (the only doc edit deferred to here, so the row changes once);
 worktree removal; Discoveries, each answering "which pass should have caught this?".
@@ -1424,21 +1510,23 @@ to #71).
 **For M6 (fun):** start from contract version 3 and declare the five kinds from the first
 day, with no `active_day`.
 
+### Three more sites — 2026-12-22
+
+The owner walk behind R24 to R30: eight decisions, all answered the same day. M6 amended, M9
+and M10 added, a second roadmap opened for the other standards. No code was written.
+
 ## Next pass
 
-M0 to M3 and M5 are done, and M4's two observations (a desktop visit and the Android run)
-are made. Two apps send; the receiver publishes daily; exact counts are on a gated page.
-
-Next, in order:
-- M6, fun: install `croft-pwa/tally` at a commit, its registry and panel, as arecipe did
-  (arecipe `plans/2026-12-04-plan-usage-counts.md` is the worked example):
-  `/phase-plan pass1 tally M6 fun — parent plan /Users/cpettet/git/chasemp/CroftC/discovery/alpha/plans/2026-11-29-plan-usage-measurement-roadmap.md`
+M0 to M3 and M5 are done, and M4's two observations are made. Next, in order:
+- M6, fun: child plan fun `plans/2026-12-22-plan-usage-counts.md`; its own Next pass section
+  says where it stands.
+- M9, then S1, then M10 (R30).
 - The rest of M4: the receipt list and the observation period.
 - M7 re-read against the gated overview before it is planned.
 - Small and open, any time: croft-pwa `TODO.md` § 4; croft-stack `TODO.md` ("The broker,
   after the apps change"; the gate does not run the root bats suites).
 
-- Locked decisions: R1–R23 as amended above, and croft-pwa `docs/TALLY-CONTRACT.md` at `bfa64fa`.
+- Locked decisions: R1–R30 as amended above, and croft-pwa `docs/TALLY-CONTRACT.md` version 3.
 - Branch names start with `claude/usage-measurement` (the worktree directory names the
   feature; the workspace audit flags anything else).
 - Rule that binds every app: a new counter name reaches the receiver's copy of the registry
