@@ -1393,6 +1393,37 @@ croft-pwa `RUN-TALLY-04-SUMMARY.md`. Receiver side: croft-stack #55 (`7479d6a`),
   building session sit in the public totals for 2026-12-04 and 2026-12-21; the owner's
   read of the croft-pwa Metrics page wording.
 
+### Contract version 3: a place and what the browser is — 2026-12-22
+
+Not in this roadmap as first written; asked for by the owner while reading the gated
+overview. Each app now counts, once per day of use, a place (seventeen sub-regions from
+the device's time zone, the United Nations grouping) and four words about the browser
+(the browser as it names itself, the engine underneath, the system, the device type), each
+reduced to one word on the device before anything is sent. No versions. The six-region
+counter is no longer declared by either app; the receiver's copies keep it so counts
+already on devices are still accepted.
+
+The owner's decisions, in his words, are in croft-pwa
+`plans/2026-12-21-plan-tally-places-and-agents.md`, with two independent reviews. The one
+that most changes how this roadmap should be read: the reviewers showed that at a handful
+of devices a day, a day's non-zero names can describe one device, to the operator and in
+the public file; the owner accepted that at this scale ("we are incrememtning counts server
+side, not collecting user data") and set the scope of every promise as what the usage
+receiver gets and keeps, not the web host.
+
+Landed and observed the same day: croft-pwa #44 and #45, croft-stack #73 and #74
+(croft-tally 0.3.0), arecipe #121. Both published sites send the five kinds; the receiver
+adds them and drops nothing; sharing off sends nothing. Record: croft-stack
+`sessions/2026-12-22-tally-030-places-and-agents.md`.
+
+Earlier the same two days, also outside the roadmap: the usage panel's wording was
+approved by the owner with two changes (croft-pwa #42, arecipe #120); the broker's
+remaining gaps were closed and croft-tally 0.2.1 fixed two page defects (croft-stack #68
+to #71).
+
+**For M6 (fun):** start from contract version 3 and declare the five kinds from the first
+day, with no `active_day`.
+
 ## Next pass
 
 M0 to M3 and M5 are done, and M4's two observations (a desktop visit and the Android run)
