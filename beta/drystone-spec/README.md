@@ -48,7 +48,7 @@ application layer, no product surface):
 - **Large-group scaling (Part 2 §11)**: the section-length treatment of large-group scaling, dormancy,
   and re-entry, folded into `part-2-certifiable-design.md` as **§11** (cost-scales-on-the-live-set, scaled
   post-compromise security, the hot/cold split, the two-part re-entry credential, the governance chain and
-  lineage-scoped bans, delivery under scale, the encryption posture and the two forces at §11.9.1 (which also carries
+  lineage-scoped bans, delivery under scale, the encryption posture at §11.9.1 (two forces, the two limits that remain at scale, and
   the exploratory public-regime variant, `Synthesis`), the
   optional public-projection cache at §11.9.2 and the experimental public-by-default regime above ~7k at
   §11.9.3, tiered performance with a buildable experiment matrix at §11.10.1, the empirical basis at

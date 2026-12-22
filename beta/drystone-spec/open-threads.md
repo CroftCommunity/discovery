@@ -407,9 +407,9 @@ here.
 - **The public regime past the confidentiality ceiling (T-11-1, owner decision 43).** §11.9.1 is kept as
   the public-regime variant, `Synthesis`, exploratory: at scale, keep the MLS packaging and drop the
   encryption, and move carriage to broadcast and rebroadcast. The threshold is unknown. A design thread,
-  not a settled mechanism. **Owed (2026-12-22):** the application pass gave §11.9.1 its status line and a
-  closing paragraph that states this thinking, and left the earlier two-forces text above it; rewriting
-  that text, and the §11.12 Force 1 row, to match is still to do.
+  not a settled mechanism. The earlier two-forces text of §11.9.1 and the two §11.12 rows were rewritten
+  to this thinking on 2026-12-22 (the owner's "10", after the application pass): the forces stay as
+  observed facts, each with the limit that remains behind it.
 
 - **Helper realizations the reference has chosen or explored (T-6-14, T-6-15, owner decisions 28, 29).**
   The meer is a mode of Croft's storage server (the CISS custodian queue): `Design`, not deployed; the
