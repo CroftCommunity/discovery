@@ -1,7 +1,9 @@
 # Async messaging on the Drystone stack — the base case, its ring, and its group of seven
 
 date: 2026-11-29 (walked with the owner the same day; seven grounding sweeps over the workspace)
-**Status: DRAFT for owner review (revised 2026-12-21, independent review folded; index check of
+**Status: ACCEPTED by the owner 2026-12-22 (decision row 66, the owner's words verbatim), with a
+walk-through of the plan with the owner begun the same day; anything that walk changes is recorded
+as rows after 66. Until 2026-12-22 this read DRAFT (revised 2026-12-21, independent review folded; index check of
 the family done 2026-12-21, and the owner's walk answers of the same day applied; reconciled
 with the children after their third pass, 2026-12-22, § Review Log).**
 Nothing below is started. This file is the family's
@@ -364,7 +366,7 @@ Order and dependencies are the table in § Approach. Each child names what it wa
 header. A decision is recorded once, here, and cited by row from the children.
 
 **Tasks that stay with the parent.**
-- [ ] **M0.6 This plan ACCEPTED** by the owner. *Gates:* owner review of this revision.
+- [x] **M0.6 This plan ACCEPTED** by the owner (2026-12-22, row 66). *Gates:* owner review of this revision.
   *Depends on:* the family through the phase-plan flow (the owner's direction of 2026-12-21,
   rows 52 to 55). It does not wait on a social-graph widening walk: the people plan replaced
   that walk (open question 21, ANSWERED, row 57) and goes through the flow like the others. What
@@ -503,6 +505,7 @@ header. A decision is recorded once, here, and cited by row from the children.
 | 63 | 2026-12-21 | carried items from the second-pass vetting (decided by agent, stated to the owner for override) | device tags are written bare, never in a code span; every release task uses the dry-run tag form `croft-social-dry-v<versionName>-rc.<N>`; "MR's results file" is the Measured tables in croft `docs/PLATFORM-POSTURE.md`; the primary-device question lives in the persona-identity plan; helpers M5.3's wiring check is one that reads the profile; the new proposals document's entries are cited "proposals decision P-n" | — |
 | 64 | 2026-12-22 | the family-wide question: croft `main` has no branch protection and no rulesets, so a red check stops no merge. Turn protection on, or reword every "cannot merge" promise (asked 2026-12-21; ledger options 9, 10, 11) | "sure, I'm fine w/ turning on branch protection, but it's just us for now so it's not a huge deal" → reading: protection is ON for croft `main` for the code checks `gate`, `core-purity` and `ports-and-ffi`; the security scans and the macOS job stay advisory; the repository's admin can override. In the children, for those three checks only, a red run is a required check that blocks the merge. Answers test-rig open question 8, release-path Q3, delivery-engine open question 18 and helpers open question 12 | (11): on for the main gate only, security scans advisory |
 | 65 | 2026-12-22 | merging the pull requests this work opens | "great, let's assume any PR we put up is the for the purpose of being merged" → reading: a pull request this work opens is merged once its checks are green, without asking each time | — |
+| 66 | 2026-12-22 | M0.6: this plan ACCEPTED | "ok, let's accept parent plan, BUT I want to go through it together still and start with what we plan to have in hand at the end of the current plans" → ACCEPTED. The children's wait on M0.6 is met; each still waits on its own stated gates. The owner asked in the same message for a walk-through of the plan (what is in hand at the end; each section, what part it is and what testing it gets; whether the test corpus is robust enough to keep maintenance sane; where manual testing is needed; outcomes and features in plain language). The walk is held with the owner section by section and its changes are rows after this one. |
 
 ## Open questions (living)
 
