@@ -424,9 +424,9 @@ the common timings, the five once-a-day kinds. The guides are croft.ing pages, n
 
 **R28. fun counts each game opened, started and finished; 113 wire names.** Opened: its
 screen was shown. Started: a new game began; a resume is not a start. Finished: it reached
-its end, won or lost. Never a score, a result or a move. Also three pages (home, how-to,
-usage), the common timings, the five kinds. The approved replacement for the shelf-bar line
-is in fun `plans/2026-12-22-plan-usage-counts.md`.
+its end, won or lost; giving up is not finished. Never a score, a result or a move. Also three pages (home, how-to,
+usage), the common timings, the five kinds. The approved replacement for the "no
+telemetry-home" line in fun `docs/BUILDING-GAMES.md` is in fun `plans/2026-12-22-plan-usage-counts.md`.
 
 **R29. forage counts screens, main actions, speed and four moves; about 100 wire names; and
 nothing in the memory sandbox**, which promises "Nothing leaves this device". Sixteen screens

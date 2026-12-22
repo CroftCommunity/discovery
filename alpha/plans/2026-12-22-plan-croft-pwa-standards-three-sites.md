@@ -14,6 +14,13 @@ This is a parent roadmap. Usage counting itself is the other roadmap
 (`2026-11-29-plan-usage-measurement-roadmap.md`, R24–R30), kept apart so that it can finish
 without waiting for, say, fun's installable app.
 
+## Approach
+
+Audit each site against croft-pwa's documents, then close its gaps in its own child plan, using
+croft-pwa's shared code and workflow shapes at a pinned commit. Anything a site needs that
+croft-pwa lacks lands in croft-pwa first. One site at a time, in the order S1 to S4 below,
+interleaved with usage counting as R30 of the usage roadmap sets out.
+
 ## What exists (first survey, 2026-12-22)
 
 From tracked files, workflow files and GitHub Pages settings. It says what is present, not
