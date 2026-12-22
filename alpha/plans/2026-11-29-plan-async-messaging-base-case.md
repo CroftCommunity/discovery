@@ -150,6 +150,15 @@ serving state move out of M1 to later work; their tasks are written when that wo
 and none is invented here, so no milestone below claims them and nothing in the family depends
 on them.
 
+**What this work leaves out, and where each is tracked (owner, 2026-12-22, row 67).** Eight
+things a person might expect are not in hand when the family is done. Each has a backlog row
+in `alpha/ROADMAP_TODO.md` with the trigger for picking it up: a dormant member returning
+(E163); an iPhone client (E164); a desktop client (E165); one app with calling folded in
+(E166); push as a wake hint (E167); more than one mobile carrier (E168); what the product does
+about two idle phones (E169); and an atproto account linked to a persona as a built feature
+(E120, filed 2026-08-20; designed by the persona-identity plan, built by no plan of this
+family). When the family closes, M0.7 confirms each row still says what was left.
+
 **The harness is a first-class deliverable (plan decisions 4 and 26; owner 2026-12-21: *"extend
 the plan and build the test rig in a robust way as a first class citizen"*).** One scenario
 format, three tiers, the same invariants: T1 in-process with a scenario-driven clock, a wake model
@@ -413,7 +422,10 @@ header. A decision is recorded once, here, and cited by row from the children.
      written bare: delivery engine 8, helpers 7, social app 7, identity and pairing 4, test rig
      2, real constraints 14; release path, people and connections none. No tag in a code span is
      left in the delivery-engine, helpers, identity, social-app or test-rig plans.
-  *Depends on:* M0.6. *Done when:* rows 1–5 are each either done or cited from the child task
+  6. What the family leaves out (row 67): at the family's close, read backlog rows E120 and
+     E163 to E169 and confirm each still says what was left and when to pick it up; amend a
+     row whose trigger has moved.
+  *Depends on:* M0.6. *Done when:* rows 1–6 are each either done or cited from the child task
   that carries them, checked by reading the children at the time, not from this list.
 
 ---
@@ -506,6 +518,7 @@ header. A decision is recorded once, here, and cited by row from the children.
 | 64 | 2026-12-22 | the family-wide question: croft `main` has no branch protection and no rulesets, so a red check stops no merge. Turn protection on, or reword every "cannot merge" promise (asked 2026-12-21; ledger options 9, 10, 11) | "sure, I'm fine w/ turning on branch protection, but it's just us for now so it's not a huge deal" → reading: protection is ON for croft `main` for the code checks `gate`, `core-purity` and `ports-and-ffi`; the security scans and the macOS job stay advisory; the repository's admin can override. In the children, for those three checks only, a red run is a required check that blocks the merge. Answers test-rig open question 8, release-path Q3, delivery-engine open question 18 and helpers open question 12 | (11): on for the main gate only, security scans advisory |
 | 65 | 2026-12-22 | merging the pull requests this work opens | "great, let's assume any PR we put up is the for the purpose of being merged" → reading: a pull request this work opens is merged once its checks are green, without asking each time | — |
 | 66 | 2026-12-22 | M0.6: this plan ACCEPTED | "ok, let's accept parent plan, BUT I want to go through it together still and start with what we plan to have in hand at the end of the current plans" → ACCEPTED. The children's wait on M0.6 is met; each still waits on its own stated gates. The owner asked in the same message for a walk-through of the plan (what is in hand at the end; each section, what part it is and what testing it gets; whether the test corpus is robust enough to keep maintenance sane; where manual testing is needed; outcomes and features in plain language). The walk is held with the owner section by section and its changes are rows after this one. |
+| 67 | 2026-12-22 | the walk, part 1: are the things not in hand at the end tracked for the next iteration | "and of the \"will not have thigns\" are those in a todo for our next iteration?" then, to the offer to file the untracked ones in the backlog with a trigger each: "yes do that" → seven backlog rows filed (E163 to E169) beside the existing E120; the Approach names all eight; M0.7 confirms them at close. |
 
 ## Open questions (living)
 
