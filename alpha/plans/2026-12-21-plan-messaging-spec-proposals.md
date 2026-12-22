@@ -2,15 +2,15 @@
 
 date: 2026-12-21
 **Status: DRAFT.** Nothing below is started. Pass 1 and its gap-analysis step done 2026-12-21;
-Pass 2 (independent review) done 2026-12-21; Pass 3 done 2026-12-21 (quality gates); cross-plan reconcile 2026-12-22. Open Questions 1 was
-answered by the owner the same day: this plan waits on the parent's ACCEPTED. This is one plan of a family; it was split out of
+Pass 2 (independent review) done 2026-12-21; Pass 3 done 2026-12-21 (quality gates); cross-plan reconcile 2026-12-22; spec alignment pass applied 2026-12-22 (§ Review Log). Open Questions 1 was
+answered by the owner the same day: this plan waits on the parent's ACCEPTED, which the owner gave on 2026-12-22 (parent decision 66). This is one plan of a family; it was split out of
 the parent on 2026-12-21 at the owner's direction ("this is a family of plans … we could refactor
 how the plans are laid out and linked"), moving text without changing any decision.
 **Parent:** discovery `alpha/plans/2026-11-29-plan-async-messaging-base-case.md` — the scene, the standing principle, the scenario ladder
 (B0…B+8), the milestone order, the Decision log ("plan decision N" below means a row of the
 parent's log), the open questions and the learnings. Read it first.
 **Serves:** parent milestone M0 (tasks M0.1–M0.4).
-**Waits on:** the parent plan ACCEPTED (M0.6; owner, 2026-12-21, walk item P1-1: "12", looking may start and building waits, and spec drafting is not looking); true-up item 39 (T7), which is held; the owner, for each walk.
+**Waits on:** the parent plan ACCEPTED (M0.6; owner, 2026-12-21, walk item P1-1: "12", looking may start and building waits, and spec drafting is not looking; met 2026-12-22, parent decision 66); true-up item 39 (T7), which the owner settled on 2026-12-22 (parent decision 68; M0.2 writes the settled wording into the true-up, which reads held until it does); the owner, for each walk.
 **Standing principle (first line of every milestone):** all with local authority, REQUIRING no
 central authority or processing, BUT able to leverage it when desired.
 **Evidence:** every Success and Exit states `tag (fidelity rung, stand-ins)` in the spec's A.9
@@ -23,8 +23,11 @@ The Drystone spec gives the sender no words for what happened to a message. None
 status (the words occur in prose with other meanings; counts in § Verified Assumptions row 5);
 "dial-home acks" are named once and never defined. The first draft of the parent plan defined `delivered` so that it would show
 when only the author's own tablet, or a helper, had the message (review B3). The clock principle
-(T7) is held open as true-up item 39, and nothing says whose clock measures a Group's liveness
-window. The "always follow Bob" rules the owner asked for exist only in a parked thinking note
+(T7) was held open as true-up item 39 until the owner settled it on 2026-12-22 (parent decision
+68), and the true-up does not yet carry the settled wording. Whose clock measures a Group's
+liveness window is said by the spec, though not at the line that sets the window (P2:2158):
+liveness is tracked "*locally*" (P2:1180) and "measured locally as a private input only"
+(P2:1646). The "always follow Bob" rules the owner asked for exist only in a parked thinking note
 that contradicts true-up decision 33. The profile claims a mode the social app does not run.
 
 ## Approach
@@ -96,6 +99,13 @@ listed here is unverified.
 
 Not observed live: nothing here runs. Every output is `Design` (rung C).
 
+Since 2026-12-22 (spec alignment pass): item 39 is settled by the owner (parent decision 68).
+Rows 2, 21 and 34 describe the true-up as it still reads, which is the file M0.2 edits; they
+are the failing state of M0.2's reads and are left as dated records. Row 4 stands (P2:2158 does
+not say whose clock) and is completed by P2:1180 and P2:1646, which do. Row 36 was overtaken the
+day it was written (§ Open Questions 1). Row 30 (d) names "a re-sealed push" as a delivery
+technique: parent decision 72 removed it, and M0.4 writes no row for it.
+
 ## Documentation Impact
 
 This plan adds one file and edits one. Search terms and hits (2026-12-21, croft and discovery
@@ -112,7 +122,31 @@ worktrees, build and dependency directories excluded):
   finds the reconciliation design departing from the spec. Such an item takes its numbers the
   way this plan's do (the T series after the greps of D4 on the day; a P-n entry continuing the
   list), starts at `State: proposed`, and is walked with the owner like any other.
-- `beta/drystone-spec/proposed-changes-2026-10-implementation-trueup.md` — M0.2 rewrites item 39
+  Four items are handed to this document by the spec alignment pass of 2026-12-22 (parent
+  decision 69). The task that creates the document writes each in as a stub, numbered and
+  stated like any other item, at `State: proposed`, and its pull request lists the four by
+  name; a missing one fails that task's Done when.
+  1. *No removal kind scoped to one client.* The spec's removal kinds are departure and ban,
+     and "Bans are lineage-scoped and cover all of a lineage's clients" (P2:2022), yet a lost
+     device is "revoked by ordinary two-phase expulsion" (P2:1164). From the persona-identity
+     plan's question 5.
+  2. *An erratum.* Part 1 l.176 points at "Part 2 §5 `vouch` and `get_trust_signals`"; Part 2
+     has neither. Three MUSTs on vouching (Part 1 l.172-173) and no mechanism.
+  3. *A loopback run is graded two ways.* `Modeled` "because it runs at loopback" (P2:824;
+     P2:1301 the same) and "`Verified` at **loopback grade**" (P2:1920). The family follows
+     the first except where nothing is stood in (parent decision 23's gloss); the item asks
+     the spec to say one thing.
+  4. *Phone measurements that contradict a platform fact the spec states as given.* "only a
+     push can wake the app" (P2:782); "the OS drops it from the swarm" (P2:798). A Measured row
+     of the real-constraints plan that shows otherwise is filed here by that plan's MR.9. It
+     changes wording, never the rule that mobile wake is "**not a requirement of the design**"
+     (P2:798).
+  No proposal is filed for a re-sealed push: by the owner's answer of 2026-12-22 (parent
+  decision 72) a message is sealed once and that envelope is retried, which is the spec's
+  floor as written, so the delivery-engine plan has no such departure to hand over.
+- `beta/drystone-spec/proposed-changes-2026-10-implementation-trueup.md` — M0.2 also adds one
+  new owner-decision entry: the sentence at P2:510 that calls the identity "the DID" is to be
+  corrected to the persona's root (parent decision 75). M0.2 rewrites item 39
   in § Owner decisions and every other place that says item 39 is held (§ Verified Assumptions
   row 21: the Status block, item 41's clause, the draft under "Open threads", the "New work"
   line, the per-item T-10-1 text and the §5 croft-stack row), and adds one dated line after the
@@ -216,7 +250,7 @@ worktrees, build and dependency directories excluded):
   revert. (3) M0.2 is not reverted to "held" once the owner has accepted wording: a later change
   of mind is a new owner decision that supersedes item 39's accepted text, so the document never
   says held while the record says accepted.
-- **Calendar:** none. The order is set by the owner's availability and by item 39.
+- **Calendar:** none. The order is set by the owner's availability; item 39 no longer holds anything (settled 2026-12-22).
 
 ## Concurrency Map
 
@@ -313,7 +347,8 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
 - PLANNED: true-up owner decisions 21 (three-state send), 23 (fan-out models enumerated, profile
   declares), 24 (session-control class), 26 (dedup before MLS), 27 (retention, settled 2026-11-29),
   31 (no state presented without a live signal, a MUST), 33 (fork not verdict; lineage follow is
-  local policy), 39 (T7, held). The application pass that applies them has not run.
+  local policy), 39 (T7; held when this was written, settled by the owner on 2026-12-22, parent
+  decision 68, and not yet written into the true-up). The application pass that applies them has not run.
 - SPEC SAYS: sent/held/offered/delivered/abandoned — none defined in Part 2 as a sender-side
   message status (prose hits only; § Verified Assumptions row 5). §6.10.4:940 names
   "dial-home acks" once, never defined. "Exactly-once" appears only as a selector property. The
@@ -343,25 +378,81 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     advertised **primary device** holds it. Opt-in by the persona: any device of their ring
     counts. No primary named: the first-joined ring device is primary.
   - a group shows a per-member count ("3 of 6"), never a single flag.
-  - `lapsed` — the author's declared hold window passed by the author's own clock; the author is
-    told.
+  - `lapsed` — the hold window passed, counted on the author's own clock; the author is told.
+    Since 2026-12-22 (parent decisions 68 and 69) three things are fixed and not walked. The
+    window is the Group's value (below), not each author's. The word says the author's client
+    stopped actively retrying; it never says the message left the history, because a member
+    has "the history of a Group you are a member of, for the period of your membership"
+    (P2:276), "the protocol must never allow *invisible* loss" (P2:714), and later messages
+    chain over the lapsed one, so its absence is a gap a peer can name and fetch (P2:174). And
+    it is a local record, or a value the author asserts in the payload, never a chain fact.
   New constructs to define: the primary-device fact and the opt-in (a signed statement in the
   persona's ring that members can read; the spec has no such concept today); how the author's
   client learns it — a primary that pulled the message from a ring sibling acknowledges
   implicitly, in what it reports when it next connects to the author (its high-water mark in the
   reconciliation handshake), with no separate receipt; and the open detail of a primary that
   never connects to the author directly. The **hold window** and **hold schedule** are
-  owner-declared, per payload class (§6.8.4), on the local clock as T7 permits. Do not reuse
-  "horizon". *Success:* the owner has walked and accepted each word and the primary-device
-  rule; every status has a named observable and none is shown without a live signal (true-up
-  decision 31); `Design` (rung C; nothing run). *Disposition:* items in the new
+  a value of the Group, per payload class (§6.8.4), because "**Loss-tolerance is a Group dial**"
+  (P2:714); a device may stop earlier than the Group's window only for its own battery, and
+  shows that it did. (Until 2026-12-22 this read "owner-declared", which would have changed
+  P2:714; parent decision 69.) They are counted on the local clock, as the settled T7 wording
+  permits. Do not reuse "horizon". *Success:* the owner has walked and accepted each word and the primary-device
+  rule; every status has a named observable and none is shown without a live signal. True-up
+  decision 31 states that rule for "an identity, reachability or admission state" only
+  (TU:112), so its extension to the status of a message is written as an item of its own in the
+  document and is not cited as if decision 31 already covered it; `Design` (rung C; nothing run). *Disposition:* items in the new
   document that continue the true-up's T series, numbered on the day after D4 (T-6-15 is the
   last today), with the "Owner decisions" entries numbered P-n (§ Open Questions, the decided
-  by agent line on numbering). *Gates:* M0.2.
-  - **First step (before any edit):** run reads (1) to (3) below, the reference loop and the
+  by agent line on numbering). *Gates:* none since 2026-12-22 (it was M0.2 while item 39 was
+  held; the clock wording is settled, parent decision 68).
+  - **Added by the spec alignment pass, 2026-12-22 (parent decision 69).** Seven things the
+    walked document must carry. None is a new status word; each is checked by read (4) below.
+    1. *What `delivered to <persona>` claims under each fan-out model.* True-up owner decision
+       23 lists three, "mutually inclusive, profile declares" (TU:104): race delivery;
+       deliver-once via the device-Group; pull-on-wake. The document has a table with those
+       three rows and, for each, the event on the author's client that makes the word true.
+    2. *"Primary" carries no authority.* It is a presentation and acknowledgement convention:
+       the ring "adds no leaf-to-leaf hierarchy" (P2:764). One sentence, with the cite.
+    3. *Why the recommended acknowledgement is the courier form* (§ Open Questions 6).
+       "acknowledging on behalf of a principal" is authority-bearing and "roots in a *living*
+       principal's standing" (P2:370), so a ring sibling may carry the primary's signed
+       acknowledgement and may never sign one for it.
+    4. *The row when no acknowledgement can exist.* The Group "sets whether D-peer is allowed
+       at all" (P2:754), and a departed member reconciles nothing: "Current membership only,
+       exit is final" (P2:752). The document says what the row reads in each case, and that
+       the group count's denominator is the current membership.
+    5. *A view that may be behind.* A participant "**MUST NOT** display a view as "current"
+       unless it is both caught up to the best-seen tip **and** has heard a beacon within the
+       tier's freshness horizon; otherwise the view **MUST** surface as "behind" or
+       "unverified."" (P2:1180). The document names the word or words for a whole view and
+       their observable. This describes a view, not a message, so it sits in an entry of its
+       own outside the eight-row table and does not change the named set of reads (2) and (3).
+       The state is the delivery-engine plan's and the invariant the test-rig plan's.
+    6. *Swarm empty is not sent, and custody words rest on what this phone saw.* Both rules are
+       fixed and only the wording is walked. True-up owner decision 21: "the sender MUST treat
+       it as not sent" (TU:102), so no word for it may imply the message went (§ Open
+       Questions 11). And "Any belief about another node's state is **comparative** ... or
+       **asserted** ..., never canonical" (Part 1 l.233-237): `held by <helper>` starts and
+       ends on events this phone observed (the helper's acknowledgement, the recipient's
+       acknowledgement, the declared window counted on this phone's own clock), and no word
+       comes from the helper's account of the past (TU:108, binary presence; § Open
+       Questions 16).
+    7. *Which interaction tiers show the count and `lapsed`.* The tiers are "chosen at **Group
+       creation**": interactive, quiet-large and broadcast (P2:892). The document says, per
+       tier, whether the per-member count and `lapsed` are shown.
+    **Read (4), failing today because the document does not exist:** the document has the
+    three-row table of item 1, compared by row name; the sentences of items 2 and 3 with
+    `P2:764` and `P2:370` beside them (`grep -c` of each cite is at least 1); a stated reading
+    for each of the two cases of item 4; the view entry of item 5 with `P2:1180` cited and an
+    observable that names both halves (caught up, and a beacon heard); for item 6, no
+    observable cell of the `held by <helper>` row that names the helper's present state; and
+    the three tier names of item 7 each beside a yes or a no for the count and for `lapsed`.
+    A missing row, cite or tier fails the read.
+  - **First step (before any edit):** run reads (1) to (4), the reference loop and the
     two state reads of § Delivery shape on today's files, and write each command and its output
     into the Execution Log. Expected on the day, from the runs of 2026-12-21: read (1) prints
-    nothing; read (2) and the loop report the document missing; read (3) passes and is a guard.
+    nothing; reads (2) and (4) and the loop report the document missing; read (3) passes and is
+    a guard.
   - **Produces:** a document, no code.
   - **Call chain:** the owner's answers (parent decisions 16, 17; ledger) → the status-words and
     primary-device sections of `beta/drystone-spec/proposed-changes-2026-12-delivery-status-and-follow-rules.md` → the pointer line under "Open threads" in
@@ -380,10 +471,12 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     withhold it), what the row shows when that signal is absent (the weaker status it falls
     back to; never a stronger one), the spec section it amends, and its `State:`. A missing
     row, an empty cell, or an observable that is the author's own intent and not a received
-    signal fails the read (true-up owner decision 31). If item 39 is still held, the `lapsed`
-    row is present with `State: open`, names item 39 and the delivery-engine plan's M1.3d-ii, and
-    its observable cell says "waits on M0.2"; a `lapsed` row that is absent, or open without
-    those names, fails, so the read cannot pass by leaving the row out (§ Open Questions 3).
+    signal fails the read (true-up owner decision 31). Item 39 was settled on 2026-12-22 (parent
+    decision 68), so the `lapsed` row is walked with the other seven and is not left open for
+    the clock wording. While the true-up still reads held (until M0.2 has run), the row's
+    spec-section cell says "item 39, settled 2026-12-22, written by M0.2" and names the
+    delivery-engine plan's M1.3d-ii; a `lapsed` row that is absent fails, so the read cannot
+    pass by leaving the row out (§ Open Questions 3, now moot).
     The edges each row's observable must state, because each is where a wrong status would
     show: `offered` at zero neighbours (never `offered`; § Open Questions 11) and at one;
     `on my other devices` when the only holder is the author's own tablet (never any word
@@ -429,9 +522,10 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     (`received on another of <persona>'s devices` and a group count short of N of N are,
     § Open Questions 6; whether `lapsed` stays one after a late delivery is § Open Questions
     15).
-  - **Depends on:** M0.6 (the parent ACCEPTED; § Open Questions 1); M0.2 (`lapsed`, the hold
-    window and the hold schedule rest on the clock wording; § Open Questions 3 asks whether the
-    other seven words wait too); D1, D4 (D2 is answered, § Verified Assumptions row 29);
+  - **Depends on:** M0.6 (the parent ACCEPTED, met 2026-12-22; § Open Questions 1). Not on
+    M0.2 any longer: `lapsed`, the hold window and the hold schedule rest on the clock wording,
+    which the owner settled on 2026-12-22 (parent decision 68), so the document quotes it from
+    there and no word waits (§ Open Questions 3, moot); D1, D4 (D2 is answered, § Verified Assumptions row 29);
     § Open Questions 10, 11, 13, 14, 15 and 16 answered in the walk; for the primary-device
     rule, the persona-identity plan's IF.4 walked (its question 13, which is § Open Questions
     10 and is asked there first).
@@ -447,16 +541,21 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     so the proposal has to say which uses it leaves alone. The primary-device fact may fall inside
     the persona-root thread the owner kept out of the spec (§ Open Questions 10). True-up owner
     decision 21 has three send states and these words name one (§ Open Questions 11), while the
-    delivery-engine plan's M1.4 already says swarm-empty "is a state the shell must show". If
-    item 39 stays held, `lapsed` cannot be walked and the delivery-engine plan's M1.3d-ii
-    (`lapsed` at the window's end) is the step that stalls; its M1.3d-i (the bounds and the
-    refusal at a bound) does not wait on item 39.
+    delivery-engine plan's M1.4 already says swarm-empty "is a state the shell must show". Item
+    39 is settled (2026-12-22), so `lapsed` no longer stalls on it: the delivery-engine plan's
+    M1.3d-ii (`lapsed` at the window's end) waits on this task's walk of the word and not on
+    the clock wording. The hold window as a Group value (parent decision 69) does not match the
+    parent's scene in the owner's accepted words ("retrying on a schedule its owner declares
+    for as long as its owner declares"); the walk shows the two side by side and the owner's
+    sentence is not edited by this task.
   - **Done when:** (behavioural) the owner has answered every item of the walk; each answer is
     quoted in the committed document beside its item, in the owner's words (the ledger is
     untracked working state, § Verified Assumptions row 26); and the document carries an "Owner
     decisions" list in the true-up's one-line-per-item form, each item with its state, that the
     application pass can apply without designing anything.
-    (verification) the three reads above pass; the two state reads of § Delivery shape give
+    (verification) the three reads above and read (4) pass; the four items the alignment pass
+    filed (§ Documentation Impact) are present by name if this task creates the document; the
+    two state reads of § Delivery shape give
     their wanted output; `cd beta/drystone-spec && f=<the document> && test -s $f && echo "total $(grep -oE '§[0-9]+(\.[0-9]+)*' $f | sort -u | wc -l)" && grep -oE '§[0-9]+(\.[0-9]+)*' $f | sort -u | while read s; do n=${s#§}; grep -qE "^#+ ${n}\.? " part-2-certifiable-design.md part-1-reasoning-underpinnings.md || echo "UNRESOLVED $s"; done` prints a total above 0 and then only lines the document itself
     explains (sections it proposes to create, or references outside the spec). The `test -s`
     and the total are there because the loop alone prints nothing for a missing file or a file
@@ -476,22 +575,66 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     dots in the number are unescaped in the pattern. The hand read covers those.
   - **Validation:** narrow (a document). The owner's walk is the validation; the reference loop
     and the three reads are the mechanical floor.
-- [ ] **M0.2 T7, the held draft verbatim.** *Probe:* M0.2 carries the held draft at true-up l.134
-  word for word ("Not require a wall-clock shared or compared between nodes for any decision that
-  bears on Group standing, ordering, or the validity of a fact … MUST be few, declared on the
-  profile … The fabric plane MAY compare clocks across helpers for reachability leases (§6.5.2),
-  never for a Group act") plus the owner's sentence: *"a device can and really has to consider
+- [ ] **M0.2 T7, the settled wording written into the true-up** (titled "the held draft
+  verbatim" until the owner settled item 39 on 2026-12-22). *Probe:* M0.2 writes the settled
+  wording into the true-up word for word (parent decision 68; the ledger):
+  "Not require nodes to agree on a wall clock, or one node to bound another's clock (its
+  difference, its drift, or a duration measured on it), for any decision that bears on Group
+  standing, ordering, or the validity of a fact: between nodes a time is only an assertion
+  (Part 1 §2.0.1). A node MAY use its own clock as a private input to the mechanics of exchange
+  (leases, timeouts, freshness windows, retry); such uses MUST be few, declared on the profile,
+  and able to affect only whether and when a node is heard, never the authority or validity of
+  what it says. The fabric plane MAY compare clocks across helpers for reachability leases,
+  never for a Group act."
+  The first sentence is the owner's, from their guidance of that day (*"not require agreement
+  on a wall clock where it can only be an assertion between nodes for authority bearing
+  decisions"*). The second and third are the held draft's at true-up l.134, except that the
+  third no longer carries the draft's "(§6.5.2)". It stands beside the owner's earlier
+  sentence: *"a device can and really has to consider
   its own local time as authoritative for its own operations … it's other devices that you can't
-  ever assert time is accurate on."* T7 lives at Part 2 l.1860 today, not in Part 1 §2.0.1. Add
-  the answer to whose clock measures a Group's liveness window (plan decision 21): each member
-  counts by its own clock only what it observed itself and may propose the removal; the Group
-  accepts or refuses under its ordinary removal rules, never by comparing timestamps (P2:2158
-  does not say whose clock). *Success:* the wording accepted by the owner as item 39; `Design`
-  (rung C). *Disposition:* promote. *Gates:* true-up item 39, which is held; this is the queue
-  step "T7 wording" and happens with the owner.
+  ever assert time is accurate on."* T7 lives at Part 2 l.1860 today, as one row of the §10.3
+  transport table ("Not require a wall-clock for any authority-bearing decision"), and the same
+  rule is stated in eleven other places of Part 2. The item M0.2 writes lists all twelve, so
+  that the application pass rewords each or leaves it knowingly:
+  P2:154 (a wall-clock "**MUST NOT** appear in any identity, ordering, or authority-bearing
+  computation"); P2:1000 (R4: a bound is "an epoch boundary or membership-graph generation and
+  **not** a wall-clock interval"); P2:1180 (time-since-last-heard is tracked "*locally*");
+  P2:1646 ("Liveness is measured locally as a private input only"); P2:1745 (a disqualifier:
+  "a **wall-clock** dependency for epoch validity or ordering"); P2:1813 (an invite's lapse is
+  "never wall-clock"); P2:1827 (an admission lifetime in "**wall-clock time**" is a
+  disqualifier); P2:1860 (the T7 row); P2:2233 (token expiry is "generation- or
+  epoch-denominated, never wall-clock"); P2:2322 (precedence, then a content address: "Never a
+  wall-clock"); P2:2752 (an expiry bound is "an epoch or generation bound, not a wall-clock
+  interval"); P2:2756 ("the timestamp tiebreak is uncorroborable").
+  Two uses of a duration are checked against the settled wording, and the verdict on each is
+  written beside the list: the liveness-window table, which is in days (P2:2174-2179), and the
+  24 h cadence of the strict post-compromise posture (P2:2580). Each is either a node's own
+  clock used as a private input and declared on the profile, or it is named as a place the
+  spec must reword.
+  The same task writes the answer to whose clock measures a Group's liveness window (plan
+  decision 21, amended by parent decisions 68 and 71). Each member's device counts for itself.
+  What it counts is observed processing epochs: the key-update rounds it did not itself see the
+  other member process, never how long since that member last wrote. "Migration to cold
+  **MUST** be triggered by liveness (epoch-processing) and **MUST NOT** be triggered by
+  activity (message-authoring) alone, because migrating a silent-but-syncing reader would evict
+  a fully-functioning member" (P2:2189). The member may propose the removal. The removal is the
+  departure kind, with standing intact and no ban ceiling: "liveness machinery carries the
+  roster consequence, standing intact" (profile l.64). The Group accepts or refuses under its
+  ordinary removal rules, never by comparing timestamps. The spec already says whose
+  measurement it is (P2:1180, P2:1646), though not at the line that sets the window (P2:2158).
+  The owner's answer to this correction, 2026-12-22: "y" (parent decision 71).
+  The task also adds one new entry to the true-up's § Owner decisions, numbered on the day
+  after D4: the sentence at P2:510, "Identity is **flat, permanent, cryptographic**, the DID
+  and the rights-floor beneath it", is to be corrected to name the persona's root. The owner,
+  2026-12-22: "root key is the identity, DID is an address" (parent decision 75). True-up
+  owner decision 13 ("DID = locator, root = standing", TU:94) stands and is cited by the new
+  entry. No spec file is edited by this task; the application pass applies the entry.
+  *Success:* the settled wording, the twelve homes, the two duration checks, the whose-clock
+  rule and the P2:510 entry are in the true-up; `Design` (rung C). *Disposition:* promote.
+  *Gates:* none since 2026-12-22: the wording is settled and this task is the writing of it.
   - **Produces:** accepted wording in an existing document, no code.
-  - **Call chain:** the held draft (true-up l.134) and the owner's sentence (ledger l.107; parent
-    decisions 8, 21) → item 39 in the true-up's § Owner decisions, rewritten from "held open" to
+  - **Call chain:** the settled wording (parent decision 68), the held draft it grew from
+    (true-up l.134) and the owner's sentences (ledger l.107; parent decisions 8, 21, 71) → item 39 in the true-up's § Owner decisions, rewritten from "held open" to
     the accepted wording → the application pass → Part 2 §10.3 table row T7 (l.1860), the
     whose-clock sentence at the liveness window (l.2158) and Part 1 §2.0.1 if the owner's wording
     touches it.
@@ -525,20 +668,25 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     proposal text); or not about the held state. A line that still tells a reader item 39 is
     open fails, whatever its wording. If the count before the edit is not 19, the difference is
     read first: someone has edited the true-up since this plan was checked.
-  - **Depends on:** M0.6 (§ Open Questions 1); the owner taking up item 39 (§ Open Questions 2).
+  - **Depends on:** M0.6 (§ Open Questions 1; met 2026-12-22). The owner took up item 39 and
+    settled it the same day (§ Open Questions 2, answered), so nothing else is waited on.
   - **Write-set:** `beta/drystone-spec/proposed-changes-2026-10-implementation-trueup.md`; `alpha/plans/2026-11-29-plan-async-messaging-base-case.md` (the
     family-table State cell).
-  - **Risks:** the owner's wording may differ from the held draft, which is the point of the
-    walk; the task then records the owner's words and marks the draft superseded, it does not
-    defend the draft. The task's own quotation of the draft uses two ellipses, and the first
+  - **Risks:** the owner's wording did differ from the held draft, in its first sentence; the
+    task records the owner's words and marks the draft's first sentence superseded, it does not
+    defend the draft. A thirteenth home of the rule that the list misses would be left saying
+    the old thing: the wide sweep of the wiring test is run on Part 2 as well
+    (`grep -n -i 'wall-clock\|wall clock\|timestamp'` on `part-2-certifiable-design.md`), and
+    every hit not among the twelve is opened and marked in the pull request as a home or as
+    not about the rule. The task's own quotation of the draft uses two ellipses, and the first
     drops the permission clause and the draft's cite of Part 1 §2.0.1 (row 2): the walk shows
     true-up l.134 in full. "Not in Part 1 §2.0.1" above is true of the label T7 only; the draft
     itself points at Part 1 §2.0.1, which exists. Item 27 sits in the same tally sentence and is
     settled: the tally sentence is not edited, and the dated line added after it (wiring test)
     states item 27's settlement without reopening it. The draft requires local-clock uses to be
     "few, declared on the profile"; the rows that declare them are M0.4's, which therefore
-    depends on this task for those rows. The whose-clock answer (parent decision 21) is new relative to the held
-    draft, so it is walked as its own item, not folded in silently.
+    depends on this task for those rows. The whose-clock answer (parent decisions 21 and 71) is new relative to the held
+    draft, so it is written as its own item with its own quotes, not folded in silently.
   - **Done when:** (behavioural) item 39 is no longer held: the true-up states the accepted T7
     wording and the whose-clock rule in the owner's words, and the application pass can apply it.
     (verification) the reads above, every hit of both greps opened and marked; the accepted
@@ -547,6 +695,14 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     sentence), and item 39 says which, so a sentence lost in rewording is seen; the whose-clock
     rule is a separate quoted answer; the owner's words are quoted
     in item 39 itself (the ledger also holds them, as working state); CI green.
+    Added 2026-12-22, each a read that prints 0 on the true-up today: for each of the twelve
+    line numbers 154, 1000, 1180, 1646, 1745, 1813, 1827, 1860, 2233, 2322, 2752 and 2756,
+    `grep -c 'l\.<n>\b'` over the lines of the rewritten item 39 is at least 1; the two
+    duration uses appear as `l.2174` and `l.2580`, each with its verdict; `grep -c 'observed
+    processing epochs'` and `grep -c 'departure'` on the whose-clock item are each at least 1,
+    and that item does not give time since a member last wrote as the thing counted; and
+    `grep -c 'l\.510'` on § Owner decisions is at least 1, on a line that quotes "root key is
+    the identity, DID is an address".
   - **Validation:** narrow. The owner's acceptance is the validation.
 - [ ] **M0.3 Follow rules: a design task with its own walk (plan decision 35).** *Probe:* the
   grammar in `the-shape-of-disagreement.md:113-131` is from a parked note; only its verb list is
@@ -557,7 +713,21 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
   it, that bystanders default to both lineages and the subject MUST NOT receive "both"
   (P2:1369), and what the client shows and allows while a fork is unresolved (today's banner
   blocks sending, `android/social/…/Rendering.kt:80-86` with the whole composer disabled at
-  `SocialScreen.kt:113-115`, the opposite of this model). The
+  `SocialScreen.kt:113-115`, the opposite of this model). Since 2026-12-22 (parent decision
+  69) two parts of that are the spec's and are stated in the draft, not walked as choices.
+  What is allowed: "Reads and content-plane operations **MUST** use best-known state and
+  **MUST NOT** be gated" (P2:1080); the gate "**MUST NOT** be extended to reads or to the
+  content plane" (P2:1150); the finality gate "binds only irreversible governance acts and
+  never the content plane" (true-up decision 44, TU:125). So the composer stays on and only
+  the contested Group's governance controls are paused. No single sentence of §7.6 says that
+  sending continues during a fork; the rule is read from those three, and keeping the block
+  would be a spec change proposed here like any other. What is shown: the subject of an open
+  contradiction is `CONTESTED`, "Visible by default, not a dial" (P2:1066); both parties are
+  shown with "no presumed wrongdoer" (P2:1289) and "no editorial resolution" (P2:1064); a
+  prompt "**MUST** state the disagreement factually" (P2:1371); a standing preference is
+  "overridable in the moment" (P2:1357); there are two exits, "a `Resolution` by the Group,
+  or the fork" (true-up decision 33, TU:114). What is left for the walk is the follow rules,
+  their defaults and their worked examples. The
   owner's examples ("Alice is my wife, any split I go with her"; "drop any group left without my
   connections") are fixtures. *Success:* the owner has walked it; §7.6.5 text drafted in the
   proposals document; `Design` (rung C). *Disposition:* promote after the walk. *Gates:* none.
@@ -585,11 +755,21 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     one lineage; (b) "drop any group left without my connections", with no connection left in
     one lineage, and with at least one left in each; (c) a member with no rule (a bystander:
     both lineages, the default); (d) the subject of the contested removal with a rule that
-    says follow both (the rule cannot give "both": out where the removal succeeded, P2
-    l.1369); (e) rule (a) when Alice herself follows both lineages; (f) two of the member's
+    says follow both: the subject is "placed by the *outcome* in each lineage, not by their
+    own preference" and "**MUST NOT** be given a "both" option" (P2 l.1369), so no rule of
+    the subject's own is evaluated; (e) rule (a) when Alice herself follows both lineages; (f) two of the member's
     rules that point at different lineages (what decides is an item of the walk, § Open
-    Questions 7); (g) a rule naming a persona who is not in the Group. A case with no stated
-    outcome, or an outcome the drafted shape cannot produce, fails. On the drafted §7.6.5 text,
+    Questions 7); (g) a rule naming a persona who is not in the Group; (h) a member who voted
+    on the contested act and whose rule points the other way: voters "have effectively placed
+    themselves by voting and land in the lineage their vote implies" (P2 l.1365), so the vote
+    places them and the rule does not fire; (i) the same conflict under Croft's declared
+    posture, "**hold-on-conflict**" (profile l.142): the conflict "holds the *decision*" and
+    "**suspends enactment**: no epoch rolls" (P2 l.1381), so nothing has forked, and the case
+    states when a follow rule may fire at all (not before the Group's own `Resolution` exit
+    has been tried, true-up decision 33). Cases (h) and (i) were added by the spec alignment
+    pass of 2026-12-22. Every worked case also carries the words of its prompt, which "**MUST**
+    state the disagreement factually" (P2 l.1371): a prompt that names a wrongdoer fails. A
+    case with no stated outcome, or an outcome the drafted shape cannot produce, fails. On the drafted §7.6.5 text,
     `grep -niE 'hash|canonical|smaller' ` is run and every hit opened: a line that picks a
     lineage by a hash fails, and a line that says the protocol does not is the passing case
     (the parked note's `follow_canonical`, "smaller-hash", is the fixture this must refuse;
@@ -602,11 +782,12 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
   - **Risks:** the parked note's grammar reads as finished and is not: its match side is one
     example and one of its verbs contradicts decision 33, so drafting from it imports the
     contradiction. The screen behaviour reverses what the app does today (send blocked under the
-    banner), which is a product decision the owner has not been shown as a screen; the walk needs
-    the current screen beside the proposed one. The delivery engine waits on this task.
+    banner), which the spec requires (P2:1080, P2:1150) and the owner has not been shown as a
+    screen; the walk needs the current screen beside the proposed one. The delivery engine waits on this task.
   - **Done when:** (behavioural) the owner has walked what a rule may match on, the verb list,
-    the bystander and subject defaults, and what the client shows and allows during an unresolved
-    fork; each answer is quoted in the section beside its item; the section carries an "Owner
+    the bystander and subject defaults, and the wording of what the client shows during an
+    unresolved fork (what it allows, and most of what it shows, are the spec's and are stated,
+    not chosen); the nine worked cases (a) to (i) are present by letter; each answer is quoted in the section beside its item; the section carries an "Owner
     decisions" list with a state per item.
     (verification) the reads above; the two state reads of § Delivery shape; the reference
     loop of M0.1 on the document (with its `test -s` and total) and its hand read of line cites
@@ -617,10 +798,13 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     accepted; CI green.
   - **Validation:** narrow. The owner's walk is the validation.
 - [ ] **M0.4 The profile tells the truth about two apps.** *Probe:* split the croft reference
-  column into calling (Mode 1, relay live, no meer) and social (direct, no relay, no meer,
+  column into calling (Mode 1, relay live, no meer) and social (declared as the spec's Mode 2,
+  §6.11.2: direct, no relay, no meer,
   pairing-card discovery, local announcement from delivery-engine M2.1b), add the fan-out-model row (true-up
-  decision 23), the hold-schedule row, and one row per delivery technique (plan decision 15
-  names two: reconciliation, and a re-sealed push).
+  decision 23), the hold-schedule row, and one row per delivery technique. Plan decision 15
+  named two, reconciliation and a re-sealed push; parent decision 72 (2026-12-22) removed the
+  second, so the rows are reconciliation, and the push of one envelope sealed once and
+  retried, which is the spec's D-self floor (P2:724) and needs no proposal.
   Rides the M0.1 proposals document. *Success:* no row claims something the tree does not run;
   `Design` (rung C). *Disposition:* promote. *Gates:* M0.1.
   The mismatch at true-up l.1267 is already closed on paper by accepted true-up owner decision
@@ -646,15 +830,63 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     is opened on the day and must show the thing running in the column it is claimed for: a
     calling-app file does not support a social-column claim. The two refusing cases the section
     must get right, taken from today's sheet: "Mode 1 (relay + meer)" for the social app (no
-    file runs it; fails), and "Sealing ON, in force" (true-up §6.1: not in the client; must
-    read not realized in both columns). The rows
+    file runs it; fails), and "Sealing ON, in force". By the owner's answer of 2026-12-22
+    (parent decision 74) the sealing row reads by the spec's own condition, never "not
+    realized" in both columns: ON "for any confidentiality-regime group whose scope includes
+    non-member carriers", which here means a Group that uses a non-member storage helper, and
+    there it is declared ON and marked not realized until the helpers plan's outer-seal task
+    has passed (true-up §6.1: not in the client today); OFF "where every carrier is a member
+    (§6.11.2, Mode 2)" (P2:678), which is the social app as built, with no relay and no
+    custodian. No Group is chartered `carrier-visible`, and the row says so. The rows
     per helper (relay, meer, discovery) and the rows for the two cellular legs (the no-helper
     leg, delivery-engine M4.4; the relay leg, the helpers plan's M5.1f) are NOT written here:
     they are the helpers plan's M5.3, which lands them in its own discovery pull request.
-  - **Depends on:** M0.1; D3; M0.2 for the hold-schedule row and for the rows that declare a
-    node's local-clock uses (the held T7 draft says such uses are "declared on the profile";
-    retry, hold and liveness counting are the ones this family builds). Those rows are marked
-    open if M0.2 is not done, and the rest of the section can be walked without them.
+  - **Rows added by the spec alignment pass and the owner's answers of 2026-12-22 (parent
+    decisions 69, 70, 72, 73 and 74).** Each is present by name in the section, marked realized
+    or not realized, and walked like the others. Where a row is a helper's, the helpers plan's
+    M5.3 writes the sheet's row and this section fixes its wording, so no row has two authors.
+    1. *Durability by the spec's names:* D-self (P2:724), D-peer and D-meer, with the D-peer
+       dial: "The **Group** sets whether D-peer is allowed at all; within that, members enroll
+       individually" (P2:754). D-meer is offered for the personal inbox only; a per-group
+       queue reads "not offered" (parent decision 74; backlog row E171).
+    2. *Every use of a node's own clock,* since such uses "MUST be few, declared on the
+       profile". The list: retry; the hold window; liveness counting (observed processing
+       epochs); and, handed over by the plans that add them, the relay pass's remaining life
+       counted on the client's clock, the admit retry span and the custodian window counted on
+       the author's clock from when the receipt arrived (helpers M5.3); the stored pairing time
+       (identity-and-pairing M3.4a); the rig's `Clock` port (test-rig M1.2a's ADR); and which
+       Android clock the core's timers read, the one that counts through sleep or the one that
+       stops (a reading item of real-constraints D4, unverified today). Each row says whose
+       clock, what it can affect ("only whether and when a node is heard"), and the task that
+       adds it. A use found in a sibling task with no row here fails the read.
+    3. *Two reachability leases, one row each* (the owner, 2026-12-22: "I agree"; parent
+       decision 70). The minted relay pass: the admit service mints it and the relay checks
+       it, on one deployment's clocks, and the phone only counts its remaining life on its own
+       clock (the fabric rows the true-up adds under its decision 40 stay the true-up's; this
+       section adds the label). The call grant in the published record: its date is "the
+       issuer's assertion, read by the helper acting for her". Each row carries the sentence
+       that it is never evidence of standing in a Group.
+    4. *The kept-key window.* openmls `max_past_epochs`, which croft does not set today,
+       becomes a declared value: an envelope sealed at an epoch the recipient has moved past
+       is accepted inside the window and arrives by history reconciliation beyond it (parent
+       decision 72, case C). It is key retention, so the row states its forward-secrecy cost,
+       as the spec requires of any mechanism that retains keys: "make the retention cost
+       explicit and tunable" (P2:1720).
+    5. *Chat relay admission.* The relay is fallback carriage for chat (P2:702; T3, P2:1856).
+       Admission for chat is a stub that lets anyone through, on a listener of its own with a
+       byte budget; the production calling relay stays "enforce". The row reads "stub, not
+       authenticated" until backlog row E172 is done (parent decision 73).
+    6. *Declared limits.* Thresholds count devices, not people, until M3 (true-up owner
+       decision 12, TU:93: "non-conformant on §4.5 until the lineage work lands"). The re-entry
+       token is declared "at-join" (profile l.124) and is issued by no code of this family.
+    7. *A home for three answers of the persona-identity plan.* Its questions 9 (the
+       invite-lapse window), 10 (the credential) and 22 (the serving door and enactment for
+       returns) land on existing rows of the sheet; that plan's IF.6 names "profile row" as a
+       home and hands them here.
+  - **Depends on:** M0.1; D3. The hold-schedule row and the rows that declare a node's
+    local-clock uses rest on the T7 wording, which is settled (2026-12-22, parent decision 68:
+    such uses are "declared on the profile"), so they are walked with the rest and are not
+    left open for M0.2.
   - **Write-set:** `beta/drystone-spec/proposed-changes-2026-12-delivery-status-and-follow-rules.md`; `alpha/plans/2026-11-29-plan-async-messaging-base-case.md` (the
     family-table State cell).
   - **Risks:** the fan-out-model row rests on true-up decision 23, which the application pass
@@ -679,8 +911,11 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     with no column. Both sources are needed: §3 has "Invite-lapse window" and "Enactment for
     returns", which §6.1 never reads, and §6.1 has "Resolution threshold", "Readmission
     threshold" and "Exit voice", which §3 lacks (§ Verified Assumptions row 30). The new rows
-    are present by name: fan-out model, hold schedule, reconciliation, re-sealed push, and the
-    local-clock uses (or marked open on M0.2). CI green.
+    are present by name: fan-out model, hold schedule, reconciliation, the one-envelope push,
+    and the seven groups of rows added on 2026-12-22 (D-self, D-peer and D-meer with the
+    D-peer dial; each local-clock use; the two reachability leases; the kept-key window; chat
+    relay admission; the two declared limits; the three persona-identity answers or their
+    open state). `grep -c -i 're-sealed'` on the section prints 0. CI green.
   - **Validation:** narrow.
 - [ ] **Close-out (always last).** Outcome Summary in this file; Status updated; the parent's
   family table row 2 State column updated; deferred work listed (anything a walk left open,
@@ -703,13 +938,14 @@ small enough to live in the ring without new machinery. Whether follow policy ca
 shape while never evaluated by the protocol.
 
 **Questions this milestone is expected to raise.** Does a `lapsed` message leave a fact in the
-chain or only a local record? Recommendation: local only. Does the hold schedule belong on the
+chain or only a local record? Recommendation: local only (answered 2026-12-22: § Open
+Questions 4). Does the hold schedule belong on the
 profile or per conversation? Recommendation: the profile declares the allowed range and default;
 payload class and the owner's setting pick within it. What does the author see when the
 recipient's primary never connects to the author directly?
 
-**Exit.** The proposals document walked and accepted (`Design`, rung C); T7 worded with the owner
-(item 39); the application pass has what it needs for these items.
+**Exit.** The proposals document walked and accepted (`Design`, rung C); T7 written into the
+true-up as the owner settled it (item 39), with the P2:510 entry; the application pass has what it needs for these items.
 
 ## Open Questions
 
@@ -720,11 +956,16 @@ Owner-owned, to be walked one per message:
    looking may start and building waits, meaning the witnessed run of today's app and the phone
    measurements that need no new probe app; or looking and spec drafting may start) and answered
    *"12"*, the second: spec drafting waits. The header says so and every task lists M0.6 under
-   Depends on.
-2. **PHASE-GATED (M0.2). True-up item 39 is held.** The T7 wording is the owner's to take up;
+   Depends on. The wait is met: the parent was ACCEPTED on 2026-12-22 (parent decision 66).
+2. **ANSWERED 2026-12-22 (was PHASE-GATED, M0.2). True-up item 39 is settled.** The owner
+   accepted the wording quoted in M0.2: "yes, did you read part 1 and 2 of the current drystone
+   protocol spec?  we should do a pass over those and our current plans to ensure they align,
+   bc this is straigth from that reference" (parent decision 68). What is left is M0.2's
+   writing of it. As it stood: the T7 wording is the owner's to take up;
    nothing in M0.2 starts before that. Carried from the true-up, not new.
-3. **PHASE-GATED (M0.1). Does all of M0.1 wait on M0.2, or only the hold window and hold
-   schedule?** As written the status words and the primary-device rule wait on a held item, and
+3. **MOOT since 2026-12-22 (was PHASE-GATED, M0.1). Does all of M0.1 wait on M0.2, or only the
+   hold window and hold schedule?** Item 39 is settled and the parent is ACCEPTED, so no word
+   of M0.1 waits on the clock wording. As it stood: As written the status words and the primary-device rule wait on a held item, and
    the delivery engine (M1.3, M1.15) waits on M0.1. Recommendation: only `lapsed`, the hold-window
    paragraph and the hold-schedule row wait (`lapsed` is defined by the hold window passing, so
    it cannot be walked before the clock wording); the other seven words and the primary-device
@@ -733,18 +974,28 @@ Owner-owned, to be walked one per message:
    siblings read on 2026-12-22: the delivery-engine plan's M1.3d-ii (`lapsed`) and the cadence
    half of its M1.11d, and the helpers plan's M5.2c (from which instant a helper's window is
    counted).
-4. **PHASE-GATED (M0.1). Is a `lapsed` message a fact in the chain or a local record?** Parent
-   open question 2. Recommendation: local only.
+4. **ANSWERED 2026-12-22 by the settled clock rule (was PHASE-GATED, M0.1). Is a `lapsed`
+   message a fact in the chain or a local record?** Parent open question 2. A local record, or
+   a value the author asserts in the payload; never a chain fact, because "between nodes a
+   time is only an assertion". As it stood: Recommendation: local only.
 5. **PHASE-GATED (M0.1). Does the hold schedule live on the profile or per conversation?** Parent
    open question 3. Recommendation: the profile declares the allowed range and the default;
-   payload class and the owner's setting pick within it.
+   payload class and the owner's setting pick within it. Narrowed 2026-12-22 (parent decision
+   69): the window is a value of the Group ("**Loss-tolerance is a Group dial**", P2:714), and
+   a device may stop earlier only for its own battery. What is still asked is where the range
+   and the default are declared.
 6. **PHASE-GATED (M0.1). What does the author see when the recipient's primary device never
    connects to the author directly?** Parent open question 11. Recommendation: a ring sibling
-   relays an acknowledgement signed by the primary.
+   relays an acknowledgement signed by the primary. The spec bounds the answer (read
+   2026-12-22): the sibling may carry and may not sign, since "acknowledging on behalf of a
+   principal" is authority-bearing (P2:370), and "primary" itself carries no authority
+   (P2:764).
 7. **PHASE-GATED (M0.3). The follow-rules walk itself:** what a rule may match on, which verbs
    exist, and what the client shows and allows while a fork is unresolved (today sending is
    blocked). These are the items of the M0.3 walk, listed here so they are not mistaken for
-   settled. Pass 3 adds one item the list did not have: what decides when two of a member's
+   settled. Closed by the spec on 2026-12-22 and no longer an item of the walk: what the
+   client allows (ordinary sending is not gated, P2:1080, P2:1150, TU:125), and the fixed
+   parts of what it shows (M0.3's Probe lists them). Pass 3 adds one item the list did not have: what decides when two of a member's
    own rules point at different lineages (case (f) of M0.3's wiring test). No recommendation
    is recorded; the options are an order the member sets, or the client asking.
 8. **ADVISORY. `beta/drystone-spec/README.md` does not list the 2026-10 true-up**, so it will
@@ -757,7 +1008,10 @@ Owner-owned, to be walked one per message:
    that changes the banner that blocks sending, and M4.6 (seven on the desk) needs both on a
    screen. No task is invented now, because what is built depends on M0.3's answers. After the
    M0.3 walk the delivery-engine plan gains the rule task and the social-app plan the screen
-   task. The same question is recorded in both of those plans.
+   task. The same question is recorded in both of those plans. Narrowed 2026-12-22: the
+   screen's content is mostly fixed by the spec (M0.3's Probe); until a screen exists, a
+   visible `CONTESTED` (P2:1066) is a requirement a release does not meet, and its release
+   note says so.
 10. **PHASE-GATED (M0.1). Is the primary-device fact specified now, or recorded as direction
     outside the spec?** M0.1 proposes "a signed statement in the persona's ring" for Part 2. Who
     signs it, the persona root or a client, belongs to a thread the owner already placed: true-up
@@ -778,6 +1032,13 @@ Owner-owned, to be walked one per message:
     its design note, and is recorded there as gating M0.1. The primary-device rule of M0.1 is
     not walked before question 13 is answered; the delivery-engine plan's M1.15a waits on the
     same walk.
+    *Spec alignment pass, 2026-12-22:* the spec already answers who signs in general, and the
+    walk shows it as a fact: "an assertion is **authored and signed per client**" (P2:192),
+    and the root's one job is the credential, "the principal signs each client's credential"
+    (P2:194; true-up owner decision 13, TU:94). So a primary-device statement, if there is
+    one, is signed by a client whose credential the root signed. What stays the owner's:
+    whether the "primary" mark enters the spec at all, and whether any statement carries an
+    extra root signature.
 11. **PHASE-GATED (M0.1). What does the sender see for the two send states the eight words do
     not name?** True-up owner decision 21 (accepted) has three: refused or failed; accepted with
     a neighbour (`offered`); and swarm empty, which the sender "MUST treat … as not sent
@@ -786,7 +1047,10 @@ Owner-owned, to be walked one per message:
     builds the swarm-empty state and needs the answer: its step M1.4a-i takes what a line that
     read `offered` at one neighbour reads at zero from this answer (that plan's D2 (c)) and
     does not guess it. Recommendation: `held` with a reason, so
-    the status set stays the owner's eight.
+    the status set stays the owner's eight. Narrowed 2026-12-22: the rule is fixed by the
+    accepted decision and only the word is walked; whatever is shown may not imply the message
+    was sent, and the test-rig and real-constraints plans stop treating a silent loss here as
+    an observation.
 12. **PHASE-GATED (M0.4). Does the two-column split replace the correction the owner already
     accepted for the profile's Deployment row?** True-up owner decision 28: "profile Deployment
     row corrected", worded at true-up l.1267 as "Mode 1: relay live; meer designed, not
@@ -821,6 +1085,9 @@ Owner-owned, to be walked one per message:
     stated in the walked document: the group count's denominator when a member has been
     removed since the message was sent, and an acknowledgement that arrives after a helper's
     window has closed (the helpers plan's M5.2c, case 5). No recommendation is recorded here.
+    Read 2026-12-22: the first edge is bounded by the spec, "Current membership only, exit is
+    final" (P2:752), so a removed member acknowledges nothing afterwards and the denominator is
+    the current membership (M0.1, added item 4).
 15. **PHASE-GATED (M0.1). A message read `lapsed`, and reconciliation later delivers it: what
     does it read?** Handed over by the delivery-engine plan (its D2 (b) and its open question
     8). Fixed already: a message that reached `delivered to <persona>` never becomes `lapsed`
@@ -829,7 +1096,11 @@ Owner-owned, to be walked one per message:
     or a `lapsed` message is withheld from reconciliation. A message with two resting states
     fails the delivery-engine plan's M1.3e-i on an honest run, and its M1.15d leaves the case
     open until this is answered. Bears on § Open Questions 4. No recommendation is recorded
-    here.
+    here. Narrowed 2026-12-22 (parent decision 69): the second option is ruled out by the spec
+    for an ordinary message. It cannot be withheld from reconciliation (P2:276, P2:714; "a real
+    message is never silently treated as throwaway", P2:846), so a `lapsed` message that later
+    arrives leaves `lapsed` for the delivered word, and only the wording of that move is
+    walked. The one class the spec lets opt out is § Open Questions 17.
 16. **PHASE-GATED (M0.1; BLOCKING for the helpers plan's M5.2c). What does the author's screen
     say once a helper's declared window has closed and the recipient has not acknowledged?**
     This is the helpers plan's open question 9, the owner's, asked there; the word it settles
@@ -840,7 +1111,16 @@ Owner-owned, to be walked one per message:
     `held by <helper>` is acceptable between accept and window, when the screen can know only
     "accepted, and kept until" a time. A ninth word changes the named set of M0.1's read (2)
     and read (3) in the same commit (the decided-by-agent line on the eight rows). No
-    recommendation is recorded here.
+    recommendation is recorded here. Narrowed 2026-12-22: the rule is fixed and the wording is
+    what is asked. The words start and end on events this phone observed, and none comes from
+    the helper's account of the past (M0.1, added item 6). From which instant the window is
+    counted is answered by the settled clock rule: on the author's own clock, from when the
+    receipt arrived. An accept receipt or an "is it still there" query, if built, is a new
+    artifact and comes through this document as a proposal.
+17. **ADVISORY (added 2026-12-22). Does a self-destruct class of message exist in this
+    iteration?** It is the one class the spec lets out of history: it "deliberately chooses
+    *less* durability" (P2:854). No task of the family builds one. Asked only if the owner
+    wants it; until then every message is ordinary and § Open Questions 15 reads as narrowed.
 
 Decided by agent (engineering-internal; the owner may override):
 
@@ -853,7 +1133,8 @@ Decided by agent (engineering-internal; the owner may override):
   Part 2 or the profile (cross-plan ruling R10).
 - Decided by agent: profile rows per helper and for the cellular legs are the helpers plan's
   M5.3; M0.4 writes the two-column split, the fan-out row, the hold-schedule row and one row
-  per delivery technique only, because M5.3 already owns "profile rows per helper" and two
+  per delivery technique only (since 2026-12-22 also the rows listed in M0.4 under "Rows
+  added", with the helper rows' wording fixed here and written to the sheet by M5.3), because M5.3 already owns "profile rows per helper" and two
   plans writing one row is the overlap D3 exists to prevent (cross-plan ruling R11).
 - Decided by agent: sibling plans are cited by task id and plan name, never by line number,
   and a decision is cited as "true-up owner decision N" or "parent decision N", because both
@@ -919,6 +1200,14 @@ Decided by agent (engineering-internal; the owner may override):
   per read is the trace.
 - Decided by agent (Pass 3): the changelog entry for the new document is left to the
   application pass and asked for by a line in each section's "Owner decisions" list.
+- Decided by agent (spec alignment pass, 2026-12-22): the four items that pass files with the
+  document (§ Documentation Impact) are stubs written by the task that creates it, and the
+  P2:510 correction is one more entry M0.2 writes into the true-up; no new task id is made for
+  either, because M0.5 to M0.7 belong to other plans and a filed item is walked like any
+  other.
+- Decided by agent (spec alignment pass, 2026-12-22): the word for a view that may be behind
+  is not a ninth status, because it describes a view and not a message; it has its own entry
+  and its own read (4), and the eight-row set of reads (2) and (3) is unchanged.
 
 ## Review Log
 
@@ -1267,6 +1556,66 @@ Only this file was edited.
   application pass's, not a task here; the three handed-over questions are recorded and not
   answered, because each is the owner's.
 
+### Spec alignment pass — 2026-12-22
+
+Applied by a fresh agent from the worktree file `ALIGNMENT-ITEMS.md` (items AL-1 to AL-59 and
+its minor rows) under the owner's instruction of 2026-12-22 (parent decision 69), and from the
+owner's four further answers of that day (parent decisions 72 to 75). Every spec line cited
+was opened and its words confirmed before it was written here. No task id was renamed, merged
+or removed; no spec file was edited.
+
+- AL-1: M0.4, added row 3 (two reachability leases, one profile row each; never standing).
+- AL-2: M0.2's whose-clock rule says "observed processing epochs" and names the removal as the
+  departure kind with no ban ceiling; a read in its Done when.
+- AL-3: the header, Problem Statement, Grounding, M0.2 (retitled; the settled wording
+  verbatim; the twelve Part 2 homes and the two duration uses), M0.1 (Gates, Depends on, read
+  (2), Risks), M0.4 (Depends on), § Open Questions 2, 3 and 4, Exit, Next pass. Minor row 5:
+  § Open Questions 1 and 3 say the parent is ACCEPTED.
+- AL-4: M0.4, added row 2 (the full list of local-clock uses, with the plans that hand rows
+  over).
+- AL-5 (the owner's "seal late, then never again", parent decision 72): no proposal and no
+  profile row for a re-sealed push (§ Documentation Impact; M0.4 Probe and Done when); the
+  kept-key window is M0.4's added row 4.
+- AL-7: M0.1, the hold window and hold schedule are a Group value; `lapsed`; § Open Questions
+  5; a Risk naming the parent's scene sentence.
+- AL-9: M0.1's `lapsed`; § Open Questions 15 narrowed; § Open Questions 17 added.
+- AL-10: M0.4, added row 1 (D-self, D-peer, D-meer and the D-peer dial).
+- AL-13: M0.3 Probe, Risks and Done when; § Open Questions 7.
+- AL-14: M0.1, added item 6; § Open Questions 11.
+- AL-15: M0.3 Probe; § Open Questions 9.
+- AL-16: M0.1, added item 6; § Open Questions 16.
+- AL-18 and minor row 31: M0.1, added item 5 and read (4); Success no longer cites true-up
+  decision 31 for message status.
+- AL-19: M0.1, added items 1 to 4; § Open Questions 6 and 14.
+- AL-20: M0.3's worked cases: (d) tightened, (h) and (i) added, the factual-prompt check.
+- AL-25: § Open Questions 10.
+- AL-26: M0.4, added row 6 (no at-join token issued).
+- AL-29, AL-51, AL-52 and minor row 21: four items filed with the document (§ Documentation
+  Impact).
+- AL-32 (parent decision 75): M0.2 writes the P2:510 correction as a new true-up entry.
+- AL-35: M0.4, added row 6 (thresholds count devices until M3).
+- AL-42 with AL-43 (parent decision 74): M0.4's sealing reading; D-meer for the personal
+  inbox only.
+- AL-44 (parent decision 73): M0.4, added row 5 (chat relay admission is a stub).
+- AL-57: M0.4 (the social column as Mode 2; rows by the spec's names; added row 7, a home for
+  three persona-identity answers).
+- Minor row 32: M0.1, added item 7 (interaction tiers).
+
+Not applied, and why:
+- § Verified Assumptions rows, earlier Review Log entries and the "held" wording inside them
+  are dated records and are left; one note under the table says what has changed.
+- AL-7 against the parent's scene sentence: not this file's to edit; carried as a Risk of M0.1.
+- AL-11, AL-12, AL-17, AL-23: no line of this file is named by them.
+
+Two items pull on one passage. AL-57 has the sealing row read "by the spec's condition" and
+AL-42 asked what a custodian needs; the owner's answer (parent decision 74) settles both the
+same way, and M0.4's wiring test carries the one reading. And M0.4 says helper rows are the
+helpers plan's M5.3 while AL-1 and AL-4 put lease and clock rows here: this file fixes the
+wording and M5.3 writes the sheet's row.
+
+Awaiting the owner: none of the five items first held (each is decided). From this pass:
+§ Open Questions 17, and the wording questions 5, 11, 15 and 16.
+
 ## Execution Log
 
 (empty; nothing is started)
@@ -1292,26 +1641,27 @@ Paste to resume: `/phase-plan execute /Users/cpettet/git/chasemp/CroftC/worktree
   no asking; merging does.
 - **Locked decisions:** parent decisions 8, 15, 16, 17, 21, 23, 35, 39; true-up owner decisions
   12, 13, 21, 23, 24, 26, 28, 31, 33, 42 as accepted (28 is amended only if the owner says so,
-  § Open Questions 12); item 27 is settled and not reopened; item 39 is held; the status words
+  § Open Questions 12); item 27 is settled and not reopened; item 39 is settled (2026-12-22)
+  and M0.2 writes it; parent decisions 68 to 75; the status words
   as quoted in M0.1 are the owner's starting text.
 - **What must be answered before the first task starts:** § Open Questions 1 is answered
   (walk item P1-1, "12"): this plan waits, and nothing below starts until the parent's Status
-  says ACCEPTED. Before M0.2 starts: the owner takes up item
-  39 (§ Open Questions 2). Before M0.1's walk: § Open Questions 3 (does all of M0.1 wait on
-  M0.2), since it decides whether M0.1 can start while item 39 is held.
+  says ACCEPTED, which it does since 2026-12-22. Nothing further: item 39 is settled (§ Open
+  Questions 2) and § Open Questions 3 is moot, so M0.2 and M0.1 can each start.
 - **Order of the first tasks:** (1) Phase 0: D4 (the T-series greps, on the day), D1 (the rest
   of the probe: §4.5, §4.5.1, §10.2 and the identity-and-pairing plan's M3.1; start from
   § Verified Assumptions row 31), D3 (the proposed column for each row of both row sets, row
   30). D2 is answered (row 29). Phase 0 needs no owner answer and writes only this file's
   Execution Log, but it is still inside § Open Questions 1. (2) Then, by what the owner has
-  answered: M0.3 depends on neither M0.1 nor M0.2 and can be walked first; M0.2 when the owner
-  takes up item 39; M0.1 after D1 and D4, in full if M0.2 is done, or its seven other words
-  and the primary-device rule if § Open Questions 3 is answered as recommended; M0.4 after
+  answered: M0.3 depends on neither M0.1 nor M0.2 and can be walked first; M0.2 at any time
+  (it writes settled wording and needs no walk beyond the owner's read of the result); M0.1
+  after D1 and D4, in full; M0.4 after
   M0.1 and D3. (3) Close-out last. Each task begins with its "First step (before any edit)":
   run its reads on the files as they stand and log the output.
-- **Open items:** § Open Questions 1 to 16. BLOCKING: none (1 is answered). PHASE-GATED:
-  2 (M0.2); 3, 4, 5, 6, 10, 11, 13, 14, 15, 16 (M0.1); 7 (M0.3); 12 (M0.4); 9 (before
-  delivery-engine M1.5d and M4.6). ADVISORY: 8. Question 13 and the last item of 7 were added
+- **Open items:** § Open Questions 1 to 17. BLOCKING: none (1 is answered). Answered or moot
+  since 2026-12-22: 2, 3 and 4. PHASE-GATED:
+  5, 6, 10, 11, 13, 14, 15, 16 (M0.1; 5, 11, 15 and 16 narrowed to wording); 7 (M0.3); 12 (M0.4); 9 (before
+  delivery-engine M1.5d and M4.6). ADVISORY: 8 and 17. Question 13 and the last item of 7 were added
   by Pass 3, and 14, 15 and 16 by the cross-plan reconcile of 2026-12-22 (handed over by the
   delivery-engine and helpers plans); none of these has been put to the owner. Question 16 is
   the helpers plan's open question 9 and is asked once, there or here. Question 10 is walked

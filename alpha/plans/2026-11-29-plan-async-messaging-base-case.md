@@ -34,6 +34,10 @@ writes (M0.1, M0.3, M0.4), numbered P-1 onward so that no third list starts at 1
 with local authority and no central component, before any helper.
 **Standing principle (first line of every milestone):** all with local authority, REQUIRING no
 central authority or processing, BUT able to leverage it when desired.
+*Gloss (2026-12-22, row 69): the sentence is the owner's and stands as written. "It" is central
+processing, a helper's capability, and never central authority: a helper with access "holds no
+authority by virtue of that access" (Part 1 l.693-695), and an operator "holds no authority over
+any persona" (Part 1 l.710-711).*
 **Bound by:** `beta/impl/delivery-layer/08-experiment-methodology.md` (fidelity rungs; a bare
 CONFIRMED is inadmissible); `beta/drystone-spec/conventions-and-decisions.md` A.9 (evidence
 ladder); `CroftC/.claude/VERIFICATION.md` (four false-green shapes); `CroftC/.claude/PATTERN.md`
@@ -53,8 +57,11 @@ functional realities."*
 The Drystone spec says the no-helper path is first-class: a meer is optional (Part 2 §5.4:316),
 two clients on one network with no internet are "not a degraded mode" (§6.5.1:694-698), and
 "Alice, or any node on the path, buffers the sealed bytes and retries when Bob returns"
-(§6.6.1:722-724, tagged `Verified`). Part 1 §2.4:476-478 makes participation on a bare node a
-MUST and says the no-helper path "MUST stay exercised and real."
+(§6.6.1:722-724, tagged `Verified`). Part 1 §2.4 makes participation on a bare node a
+MUST (l.478) and says the no-helper path "MUST stay exercised and real" (l.495). Part 2 names
+what that path consists of: every cell's no-helper fallback "is always **D-self with P-none**,
+direct carriage, participant durability, and recipient-polls presence" (P2:842). A measured
+number can change a default or a profile row; it cannot remove the path without a spec proposal.
 
 The reference implementation does not do this. `croft`'s social app exchanges MLS-sealed chat
 between two phones on one Wi-Fi after a typed pairing code (S2 runbook rungs 1–6 green,
@@ -139,8 +146,8 @@ against.
 | B+2 | self ring: 2–3 clients of one persona; sent on one appears on all; a week-off client catches up from a sibling by range reconciliation, verifying never trusting | the rule is written (§6.6.5, §6.8.1); none of its tags is earned on a real stack (true-up l.279; EVIDENCE-MAP grades §6.8.1 `Modeled`); construction `Modeled` at loopback in discovery; absent in croft |
 | B+3 | the group of seven forms from the social graph: a persona-bound invite (signed by a member the newcomer has already bound) carried out of band, verified against the stored binding, then chain admission | admission chain + MLS ops exist; Welcome rides gossip; `Vouch` is a fact type, not an admission input |
 | B+4 | partial presence: 3 of 7 online; absent members catch up from whoever holds | 2-node D-peer measured; §11.6:2160 names the gap |
-| B+5 | partition and heal, 4 and 3 | no >2-node partition test anywhere |
-| B+6 | governance conflict: mutual expulsion → fork not verdict → local follow policy; the governance harness | CONTESTED detected and projected with tests; fork projection and follow policy absent |
+| B+5 | partition and heal, 4 and 3 (the heal is the spec's re-plant, §7.6.2, P2:1301) | no >2-node partition test anywhere |
+| B+6 | governance conflict: mutual expulsion → fork not verdict → local follow policy; the governance harness (the fork is the same re-plant at another arity, §7.6.2, P2:1301) | CONTESTED detected and projected with tests; fork projection and follow policy absent |
 | B+7 | departure vs ban, dormancy → cold, re-entry with a peer serving GroupInfo | kind discriminant exists; liveness/dormancy code absent; peer serving planned, not started. Split 2026-12-21 (row 59): departure against ban is M1's; dormancy and re-entry are later work with no task yet |
 | B+8 | helpers used by some members, not all; base case still passes with all off | relay live for calling; meer designed, not deployed |
 
@@ -150,6 +157,26 @@ serving state move out of M1 to later work; their tasks are written when that wo
 and none is invented here, so no milestone below claims them and nothing in the family depends
 on them.
 
+**Three spec requirements the ladder has no rung for, and who carries each (spec alignment
+pass, 2026-12-22).** No rung is added and none is renumbered. Each is named with the child plan
+that carries it; the task is stated by that plan.
+
+1. A view is never shown as current on silence. A view that is not caught up, or has heard no
+   beacon inside its freshness horizon, "**MUST** surface as "behind" or "unverified." Silence
+   **MUST NOT** be rendered as currency" (P2:1180). The word is spec-proposals M0.1's; the
+   state is the delivery-engine plan's, shown with its M1.16 strings; the invariant is a row of
+   the test-rig plan's owed table.
+2. A member is caught up and corroborated before it signs a Group decision. "To originate or
+   co-sign an add, remove, or policy-change, a participant **MUST** be (a) caught up and (b)
+   corroborated-fresh" (P2:1184). It bears on rungs B+3 to B+6 and is the delivery-engine
+   plan's to carry.
+3. A role left vacant with nobody able to fill it, the second of the spec's two escalation
+   shapes: "**Under-determination: too few valid claims.**" (P2:1293, §7.6.1). Rung B+6
+   exercises the first shape only (too many claims). The second is the delivery-engine plan's
+   to carry beside B+6.
+
+M0.7 row 7 confirms a task id stands beside each of the three before the family closes.
+
 **What this work leaves out, and where each is tracked (owner, 2026-12-22, row 67).** Eight
 things a person might expect are not in hand when the family is done. Each has a backlog row
 in `alpha/ROADMAP_TODO.md` with the trigger for picking it up: a dormant member returning
@@ -157,7 +184,15 @@ in `alpha/ROADMAP_TODO.md` with the trigger for picking it up: a dormant member 
 (E166); push as a wake hint (E167); more than one mobile carrier (E168); what the product does
 about two idle phones (E169); and an atproto account linked to a persona as a built feature
 (E120, filed 2026-08-20; designed by the persona-identity plan, built by no plan of this
-family). When the family closes, M0.7 confirms each row still says what was left.
+family). When the family closes, M0.7 confirms each row still says what was left. Two more were
+found by the spec alignment pass of 2026-12-22 (row 69). No group formed by this family's code
+issues the re-entry token the spec mints at the add and has the member keep ("the member holds
+it in their own store", P2:2227; the profile declares issuance "at-join", l.124); row E163 says
+so. And the
+spec's conformance vectors other than the fold vectors are run by no task of the family; row
+E170 names who runs them and when. Two more follow from the owner's answers of the same day: a
+storage helper's per-group queue is not offered (row 74; E171), and the chat relay admits
+anyone until real authentication is tied in (row 73; E172).
 
 **The harness is a first-class deliverable (plan decisions 4 and 26; owner 2026-12-21: *"extend
 the plan and build the test rig in a robust way as a first class citizen"*).** One scenario
@@ -170,8 +205,15 @@ pass), and stays in CI after this plan.
 
 **Evidence is stated in the spec's terms, never by tier (plan decision 23).** A.9 keys `Verified`
 on real crypto or real transport in a running reference implementation, not on device count;
-`Modeled` is a reasoning-complete model not backed by real crypto; `Measured` is a kind of
-evidence (a number someone took), not a rung. Every Success and Exit line below states
+`Modeled` is a reasoning-complete model not backed by real crypto; `Measured` is one of A.9's
+status flags in its own right, "an empirical or benchmark measurement" (P2:27). The fidelity
+rungs A, B and C are a separate scale, from the methodology note, and a line states both. A
+result got at loopback reads `Modeled`, as the spec grades its own (P2:824, P2:1301). It may
+read "`Verified` at loopback grade" only where real cryptography runs over a real connection
+with nothing stood in (P2:1920), and the line then names the relay and real-NAT path as still
+owed (P2:1678). A reading of a vendor's documentation is never tagged `Design`, which in A.9
+means "a design decision the part commits to" (P2:31): it is tagged as anchored to its source,
+or `[confirm]`. Every Success and Exit line below states
 `tag (fidelity rung A real-library / B model-form / C static, per 08-experiment-methodology;
 stand-ins named)`. A line with a stand-in for the seal or the transport cannot read `Verified`.
 
@@ -186,14 +228,14 @@ worst cases, and confirmed once in real time.
 
 | # | Milestone | Contains |
 |---|---|---|
-| 1 | M0 words and decisions | status words and the primary-device rule as a walked proposals document; T7 gated on item 39; the follow-rules design walk; the release workflow for the social app |
+| 1 | M0 words and decisions | status words and the primary-device rule as a walked proposals document; T7 as settled on 2026-12-22 (row 68), written into the true-up's item 39; the follow-rules design walk; the release workflow for the social app |
 | 2 | MR real constraints | eight experiments on the phones, no outbox code |
 | 3 | MH the test rig | transport seam, wake-model clock, real MLS at T1, the invariant checker with the invariants checkable today (row 61), real partition, seed replay, the all-helpers-off gate, tracing, the endpoint stall diagnosed |
-| 4 | M1 the delivery core | late-accept rule, MLS probe, commit carriage, several groups per identity, the robust queue with declared bounds, client-to-client reconciliation, the re-sealed push, acknowledgements and status strings; each task that builds code an invariant checks adds that invariant and its must-catch fixture in the same task (row 61). Exit: rungs B0 to B+6 and the departure-against-ban half of B+7 (row 59) |
+| 4 | M1 the delivery core | late-accept rule, MLS probe, commit carriage, several groups per identity, the robust queue with declared bounds, client-to-client reconciliation, the push of the one sealed envelope (sealed late, then never again, row 72; this cell said "the re-sealed push" until 2026-12-22), acknowledgements and status strings; each task that builds code an invariant checks adds that invariant and its must-catch fixture in the same task (row 61). Exit: rungs B0 to B+6 and the departure-against-ban half of B+7 (row 59) |
 | 5 | M2 real copies and first phones | stable port and local announcement, restart and address-change recovery, local take-back, the first two-phone absence run, first release |
 | 6 | M3 identity and pairing | gated on the walked draft of the "identity flows from the persona" plan (family row 12, written 2026-12-21, design only; row 58); the one card; the invite decision table; the ring on hardware |
 | 7 | M4 phones in the real world | the cellular leg that needs no helper, the hotspot rung, seven on the desk, time checks by clock with one confirmation each |
-| 8 | M5 helpers | ADR for relay in the social transport; the cellular leg with our relay as meeting point only (helpers M5.1f), beside the relay work of M5.1 (row 60); helper-on variants beside the helpers-off gate |
+| 8 | M5 helpers | ADR for relay in the social transport; the cellular leg with our relay (helpers M5.1f; fallback carriage for chat since row 73, where this cell said "as meeting point only"), beside the relay work of M5.1 (row 60); helper-on variants beside the helpers-off gate |
 
 MR and MH do not depend on each other and run side by side (phones and laptop); MR's wake numbers
 feed the rig's wake model (test-rig M1.2c, the part that takes the measured numbers in; it does
@@ -208,6 +250,17 @@ re-entry work that left M1. Every rung runs at T1 and T2 before a phone sees it,
 task states why not (plan decision 31). The group of seven runs in T1 from MH on and on the real
 client once M1's structural prerequisites land (plan decision 24).
 
+**Until M3 a threshold counts devices, and that is a declared non-conformance (spec alignment
+pass, 2026-12-22).** The spec counts people: "Governance thresholds **MUST** count distinct
+personae by lineage, never clients" (Part 1 l.384-386), and thresholds "count **one persona per
+rooting key pair** and never clients or devices" (P2:186). Before M3 a principal is a device
+(§ Problem Statement), so the code cannot tell that two devices are one person, and the true-up
+already records croft as "non-conformant on §4.5 until the lineage work lands" (true-up owner
+decision 12, TU:93). M1 and M2 run in that state. Two rules follow, each checked by reading the
+scenario library and the Exit lines: no M1 or M2 scenario puts two devices of one person into
+one threshold; and no tag earned before M3 cites §4.5, §5.7 or the admission clause of §6.6.5.
+The profile row that declares it is spec-proposals M0.4's.
+
 **The two-way contract between protocol and reference implementation.** The owner's framing:
 *"the practicals are gonna tell us about where the protocol is being naive or ill-informed, and the
 protocol will tell us what needs to define what the boundaries are, regardless of the reference
@@ -220,7 +273,8 @@ teaches the spec, and what the spec must define even if Android cannot do it.
 - **Why the pair first and the group from M1.** The owner: *"yes there is the base case but that
   expands to base case group built on top of the social graph quickly."* N is a harness parameter,
   so the group costs nothing extra in T1 and the self ring (B+2) is the first group the system
-  forms, trusted because every member is you. Deferring the group would have hidden the §11.6:2160
+  forms, trusted because every member is you (by default: the spec calls even this edge "a
+  dial, not a fixed truth", Part 1 l.435). Deferring the group would have hidden the §11.6:2160
   gap until the phones.
 - **Why harness before phones, and why it has its own milestone.** Every rung is proven in T1,
   then T2, before a phone sees it, so a device failure always has a fixture to drop into.
@@ -260,11 +314,15 @@ teaches the spec, and what the spec must define even if Android cannot do it.
   and exchanges interface addresses only, by design. The owner had already said direct "will
   sometimes fail without the iroh meeting point, that's okay, we want to look at both cases". M4
   measures the leg with no helper; the leg with our relay as meeting point only is measured in M5,
-  beside the relay code it needs (row 60); n0's discovery service is not tested.
+  beside the relay code it needs (row 60); n0's discovery service is not tested. Since row 73
+  (2026-12-22) that second leg's relay also carries the chat when no direct path forms, behind
+  a stub admission on a listener of its own.
 - **Why several delivery techniques, not one (plan decision 15).** The owner: *"I think it's b but
   it isn't necessarily one answer, it could be several techniques depending on the need."*
   Reconciliation is the complete mechanism between two trusted clients; a re-sealed push fits a
-  short wake window; both feed one acceptance rule and one set of status words.
+  short wake window; both feed one acceptance rule and one set of status words. Since row 72
+  (2026-12-22) the push is of one envelope, sealed late and never sealed again, so the spec's
+  floor (P2:724, P2:676, P2:736) holds as written; there are still two techniques.
 
 ---
 
@@ -424,8 +482,12 @@ header. A decision is recorded once, here, and cited by row from the children.
      left in the delivery-engine, helpers, identity, social-app or test-rig plans.
   6. What the family leaves out (row 67): at the family's close, read backlog rows E120 and
      E163 to E169 and confirm each still says what was left and when to pick it up; amend a
-     row whose trigger has moved.
-  *Depends on:* M0.6. *Done when:* rows 1–6 are each either done or cited from the child task
+     row whose trigger has moved. E170 (the conformance vectors, row 69), E171 (per-group
+     queues, row 74) and E172 (authentication on the chat relay, row 73) are read with them.
+  7. The three spec requirements the ladder has no rung for (§ Approach, under the ladder): a
+     child task id stands beside each, or a backlog row does, read from the children at the
+     time.
+  *Depends on:* M0.6. *Done when:* rows 1–7 are each either done or cited from the child task
   that carries them, checked by reading the children at the time, not from this list.
 
 ---
@@ -435,15 +497,15 @@ header. A decision is recorded once, here, and cited by row from the children.
 | Cannot | Proxy | Tag earned | Stays unearned |
 |---|---|---|---|
 | a year of retries | 365 simulated days under MR's wake model (T1, real seal); a multi-day hold by date change plus one real-time run (M4.5) | `Modeled` for the year; `Measured` for the real days | the year; Android over months |
-| a fleet of phones | T2 at 7/14/21; two phones + five headless peers | `Verified (rung A, loopback)`; on devices, for the two phones named | any device count above two |
-| a hostile internet | MH faults at the transport seam; real partition at the network level | `Verified (rung A, loopback; injected faults)` | real NAT shapes; faults are loss and separation, not topology |
-| every carrier's NAT | the Pixel on one carrier, two legs: no helper in M4.4, our relay as meeting point in M5 as the helpers plan's M5.1f (row 60) | `Measured`, one carrier | every other carrier |
+| a fleet of phones | T2 at 7/14/21; two phones + five headless peers | `Verified` at loopback grade (rung A; real MLS over real iroh on one host, nothing stood in; P2:1920); on devices, for the two phones named | any device count above two; the relay and real-NAT path (P2:1678) |
+| a hostile internet | MH faults at the transport seam; real partition at the network level | `Modeled` where a fault is injected at the seam (rung A libraries, loopback; the spec grades its own such runs so, P2:824, P2:1301); `Verified` at loopback grade for the network-level partition between real peers, where nothing is stood in | real NAT shapes; faults are loss and separation, not topology |
+| every carrier's NAT | the Pixel on one carrier, two legs: no helper in M4.4, our relay (meeting point and, since row 73, fallback carriage) in M5 as the helpers plan's M5.1f (row 60) | `Measured`, one carrier | every other carrier |
 | every OEM's battery killer | One UI and Pixel stock: forced states, then real time (MR.1, MR.7, M4.3) | `Measured`, two OEMs | the rest; stated as a limit |
 | real phones' on/off patterns | MR.3's 48 h overlap run; wake models in T1 | `Measured` for the run; `Modeled` beyond it | real people's patterns (owner: the test environment "will not mirror the real devices in real life on/off patterns") |
 | real people's group dynamics | scripted personas; the owner's follow-rule examples as fixtures | `Modeled` | whether rules match intent |
 | losing a phone | archive → emulator wipe → import; then the Samsung reinstall | `Verified (rung A, restore target named)` | an old archive vs a newer app (M1.8 covers versions, not years) |
-| dormancy of 14–90 days | simulated time; proposed by a member's own clock, effected as a Group act. Later work since row 59: no task of the family builds it yet | `Modeled`, when built | nothing further |
-| iOS | reading only (MR.8) | `Design` (rung C) | all behaviour; maybe the first stop after this plan |
+| dormancy of 14–90 days | simulated time; proposed from the key-update rounds a member's own device did not see the other process, never from silence alone (P2:2189; row 71), effected as a Group act of the departure kind. Later work since row 59: no task of the family builds it yet | `Modeled`, when built | nothing further |
+| iOS | reading only (MR.8) | none earned: a reading anchored to Apple's documentation, `[confirm]`, rung C. Not `Design`, which is a decision the spec commits to (P2:31) | all behaviour; maybe the first stop after this plan |
 | gossip at hundreds | out of scope; 21 is the ceiling | none | hot-N stays `Load-bearing, unearned` |
 
 ---
@@ -459,38 +521,38 @@ header. A decision is recorded once, here, and cited by row from the children.
 | 5 | 2026-11-29 | proxies | the table above ("That's fine") | — |
 | 6 | 2026-11-29 | maintainability deliverables | ACCEPTED as the five items ("a"); items 1–3 in M1, item 4 in MH (moved there with row 28; this cell said "1–4 in M1" until the index check of 2026-12-21), item 5 from M4 | (a) |
 | 7 | 2026-11-29, amended 2026-12-21 | release signing | ACCEPTED (a): the release keystore and its passwords live in **GitHub Actions secrets** (owner: "make sure you use github secret storage"), names recorded in `ops/RELEASING.md`, values never, one offline backup held by the owner. The first draft's "one key for the life of the app" had no owner words behind it and is removed. Supersession of the 2026-09-28 decision: row 18 | (a) |
-| 8 | 2026-11-29 | T7 and retry | "a device … has to consider its own local time as authoritative for its own operations … every n I want to retry this thing, that doesn't violate the principle" → M0.2 | — |
+| 8 | 2026-11-29 | T7 and retry | "a device … has to consider its own local time as authoritative for its own operations … every n I want to retry this thing, that doesn't violate the principle" → M0.2. *Since 2026-12-22 (row 68): the clock rule is settled; this answer is its within-a-node half.* | — |
 | 9 | 2026-11-29, amended 2026-12-21 | Welcome carriage with no server | DECIDED at plan review: the ONE mechanism for now is the **persona-bound invite carried out of band** — signed by a persona the recipient has bound, carried by any channel, verified locally against the stored pairing record ("the trust is basically accepting the package but we can sign it and we have foreknowledge"). The first draft wrote "bound in person"; scan, typed and archive pairings all count (row 39). The five paths are replaced by M3.7's decision table (row 33). "The rest is mostly reasoning on how to surface decisions being made to the user and trust boundaries." | — |
 | 10 | 2026-11-29 | gossip at 7 | "stick with what we got; add a 7 / 14 / 21 test case" → M2.5 | — |
-| 11 | 2026-11-29 | cellular | measure both cases; store-and-forward means it delivers when it can connect, a level of service that is the user's choice; iroh's meeting point is a foundational helper to be declared | — |
+| 11 | 2026-11-29 | cellular | measure both cases; store-and-forward means it delivers when it can connect, a level of service that is the user's choice; iroh's meeting point is a foundational helper to be declared. *Superseded in part 2026-12-22 (row 73): the relay is not a meeting point only; it is fallback carriage for chat when a direct path will not form. The owner's words above stand as said on the day.* | — |
 | 12 | 2026-11-29 | iOS | "maybe our first stop after all this — platform-specific configuration and optimization" (the first draft dropped "maybe") | — |
 | 13 | 2026-11-29, corrected 2026-12-21 | self-ring catch-up safety | researched: the rule is written in §6.6.5/§6.8.1; none of its tags is earned on any real stack; this plan is the first to earn them (M1.13). See row 22 | — |
-| 14 | 2026-12-21 | review B1: a late record | "a and it seems we need to build out the mechanism, maybe we can accept late messages WITHIN the epoch window from standard transit and the history reconciliaation is a separate all encompasing mechanism for syncing history between two trusted clients" → accept a dataplane record below the high-water mark when the signature verifies and the slot is empty; governance keeps strict order (M1.9) | (a) |
-| 15 | 2026-12-21 | review B2: what delivers a held message | "these deliveries … are eventually consistent, we can only deliver if both devices overlap for online and rechable, and fine, then we have to make the offline queuing and handling robust … I think it's b but it isn't necessarily one answer, it coudl be several techniques depending on the need" → reconciliation AND a re-sealed push; `Hold` holds the signed plaintext record, never sealed bytes; techniques selected by need (M1.3, M1.13, M1.14) | (d) defer; the owner chose (b) |
-| 16 | 2026-12-21 | review B3: `delivered` | "what is considered "delivered" for someone shoudl be their self-device-ring choice w/ a default … default is an advertised "primary" device receives as delivered, then any self ring device maybe as an optin", then "a" → the recipient's ring decides; primary by default, any-device opt-in, first-joined when none named; own ring and helper custody get their own words; a group shows a count (M0.1, M1.15) | (a) |
+| 14 | 2026-12-21 | review B1: a late record | "a and it seems we need to build out the mechanism, maybe we can accept late messages WITHIN the epoch window from standard transit and the history reconciliaation is a separate all encompasing mechanism for syncing history between two trusted clients" → accept a dataplane record below the high-water mark when the signature verifies and the slot is empty (M1.9). *Amended 2026-12-22 (row 69): this cell ended "governance keeps strict order (M1.9)". That clause was the reviewing agent's addition, not the owner's words, and is removed. In its place, from the spec: an order-required fact (a governance fact, or a commit) that arrives before its predecessor is held as a named gap and applied when the predecessor arrives, never refused for lateness (P2:1060, P2:2366, P2:2368, P2:2631). And "the slot is empty" does not mean first arrival wins: two different records for one position from one author are both kept, each under its own content address, and the sender is shown to have said two things (the content plane "converges by set union", P2:1593).* | (a) |
+| 15 | 2026-12-21 | review B2: what delivers a held message | "these deliveries … are eventually consistent, we can only deliver if both devices overlap for online and rechable, and fine, then we have to make the offline queuing and handling robust … I think it's b but it isn't necessarily one answer, it coudl be several techniques depending on the need" → reconciliation AND a re-sealed push; `Hold` holds the signed plaintext record, never sealed bytes; techniques selected by need (M1.3, M1.13, M1.14). *Superseded 2026-12-22 (row 72) in its reading, not in the owner's words: there is no re-sealed push. A message is sealed once, at the first moment it goes out to anyone, and that one sealed envelope is what is held and retried. Before that moment what is held is the signed record. Reconciliation stands as the second technique.* | (d) defer; the owner chose (b) |
+| 16 | 2026-12-21 | review B3: `delivered` | "what is considered "delivered" for someone shoudl be their self-device-ring choice w/ a default … default is an advertised "primary" device receives as delivered, then any self ring device maybe as an optin", then "a" → the recipient's ring decides; primary by default, any-device opt-in, first-joined when none named; own ring and helper custody get their own words; a group shows a count (M0.1, M1.15). *Gloss 2026-12-22 (row 69), for this row and row 17: "primary" is a presentation and acknowledgement convention and carries no authority; the ring "adds no leaf-to-leaf hierarchy" (P2:764). What `delivered to <persona>` reads under each of the three fan-out models of true-up owner decision 23 (TU:104) is a table of M0.1.* | (a) |
 | 17 | 2026-12-21 | B3 addendum | "we could idnetify that a non-primary device has acked receipt and indicate that and it's a status, just not a "delivered", and if the primary device comes up and pulls in teh message from teh other devcie in the ring, then it could ack to the sending device in some implict way as part of a reachable status like connecting" → a status of its own; implicit acknowledgement on the primary's next connection. Offered "in theory": a direction for M0.1, not a fixed design | — |
 | 18 | 2026-12-21 | review B4: which key signs | "a is fine" → one new key in GitHub secret storage signs both apps; this plan's workflow signs the social app only; the calling app moves at v0.6.0 with a planned uninstall. SUPERSEDES the triage queue's 2026-09-28 "from CI with the key that signed v0.5.0", whose premise was wrong: that key is this laptop's debug keystore | (a), built as social-only |
 | 19 | 2026-12-21 | release hygiene | reviewer-decided, stated to the owner, no objection: M0.5's checklist items 1–8 | — |
-| 20 | 2026-12-21 | review M1: cellular | "b" → two declared legs, no helper and our relay as meeting point only; n0 discovery not tested (M4.4) | (b) |
-| 21 | 2026-12-21 | review M2: whose clock measures the liveness window | "a" → each member counts by its own clock what it observed and may propose; the Group decides under its removal rules, never by timestamp. M0.2 carries the held T7 draft verbatim, gated on item 39 | (a) |
-| 22 | 2026-12-21 | review M3: the self ring's tags | "a" → "the rule is written; none of its tags is earned on any real stack; this plan is the first to earn them"; P2:822 and P2:824 join the retag list | (a) |
-| 23 | 2026-12-21 | review M4: evidence terms | "a" → A.9's own terms; every Success and Exit states tag, rung and stand-ins | (a) |
+| 20 | 2026-12-21 | review M1: cellular | "b" → two declared legs, no helper and our relay as meeting point only; n0 discovery not tested (M4.4). *Superseded in part 2026-12-22 (row 73): the second leg's relay is fallback carriage for chat, not a meeting point only. The two declared legs stand.* | (b) |
+| 21 | 2026-12-21 | review M2: whose clock measures the liveness window | "a" → each member counts by its own clock what it observed and may propose; the Group decides under its removal rules, never by timestamp. M0.2 carries the held T7 draft verbatim, gated on item 39. *Amended 2026-12-22 (rows 68 and 71): the clock rule is settled, and M0.2 writes the settled wording, not a held draft. What a member counts is the key-update rounds its own device did not see the other member process, never how long since they last wrote (P2:2189); the removal it may propose is the departure kind, standing intact, with no ban ceiling (profile l.64). The spec already says whose measurement it is: liveness is tracked "locally" (P2:1180) and "measured locally as a private input only" (P2:1646).* | (a) |
+| 22 | 2026-12-21 | review M3: the self ring's tags | "a" → "the rule is written; none of its tags is earned on any real stack; this plan is the first to earn them"; P2:822 and P2:824 join the retag list. *Gloss 2026-12-22 (row 69): before M3 a principal is a device, so M1.13 earns no tag that cites §4.5, §5.7 or the admission clause of §6.6.5 (§ Approach, "Until M3").* | (a) |
+| 23 | 2026-12-21 | review M4: evidence terms | "a" → A.9's own terms; every Success and Exit states tag, rung and stand-ins. *Gloss 2026-12-22 (row 69): in A.9's own usage a loopback result reads `Modeled`, and "`Verified` at loopback grade" only where real cryptography runs over a real connection with nothing stood in (P2:1920; compare P2:824, P2:1301); `Measured` is one of A.9's flags, and the rungs are the methodology note's scale.* | (a) |
 | 24 | 2026-12-21 | review M5: the group of seven's prerequisites | "a" → a structural-prerequisites group at the head of M1 (M1.9–M1.13, M1.16). As the delivery-engine plan now orders it, the first five are the structural prerequisites and M1.16, the status strings of row 28, comes later in M1 and before M2.6 | (a) |
 | 25 | 2026-12-21 | review M6: finding the peer again | "a" → stable port plus local announcement; the no-helper floor stated plainly (M2.1) | (a) |
 | 26 | 2026-12-21 | review M7: the rig | "Ideally I think we extend teh plan and build the test rig in a robust way as a first class citizen" → milestone MH; the 14/21 runs stay after the stall is diagnosed. The reviewer's message recommended two different options; the owner caught it | the owner's own |
 | 27 | 2026-12-21 | review M8: the ring's extra device | "a is fine for now and let's look to do the desktop app as part of testing down teh line" → `croft-peer` now (M3.9); a desktop chat app later | (a) |
 | 28 | 2026-12-21 | review M9: what the first phone run shows | "a is fine" → tracing once, early (MH.8); text status strings before M2.6 (M1.16) | (a) |
 | 29 | 2026-12-21 | review M10: hotspot | "a" → a device rung (M4.8) and a T2 address-change event (M1.1) | (a) |
-| 30 | 2026-12-21 | review M11: the 2026-09-08 pairing decisions | "a" → one card with a chat section (M3.2); a minimal local take-back before the first release (M2.7). Reviewer-decided, no objection: ordering cites the workspace Current focus; `Binding` renamed `PairingRecord`; M3.1 gates on the identity plan's draft ("the identity plan" in this row and in row 32 is the "identity flows from the persona" plan, never the family's identity-and-pairing plan; it was unwritten when this gloss was made and was written on 2026-12-21 as family row 12, row 58; open question 18) | (a) |
+| 30 | 2026-12-21 | review M11: the 2026-09-08 pairing decisions | "a" → one card with a chat section (M3.2); a minimal local take-back before the first release (M2.7). Reviewer-decided, no objection: ordering cites the workspace Current focus; `Binding` renamed `PairingRecord`; M3.1 gates on the identity plan's draft ("the identity plan" in this row and in row 32 is the "identity flows from the persona" plan, never the family's identity-and-pairing plan; it was unwritten when this gloss was made and was written on 2026-12-21 as family row 12, row 58; open question 18). *Gloss 2026-12-22 (row 69): the take-back drops a removed person's messages only in a two-person chat. In a group still shared with them, their messages are recorded as normal and not shown, which is a mute (P2:1349), and this phone stops offering them history (P2:754), so every member's record of the group stays the same. Whether the person is told, what waiting messages read, and whether it can be undone stay the owner's.* | (a) |
 | 31 | 2026-12-21 | review M12: rung by tier | "a" → every rung at T1 and T2 or a stated reason; M3 re-runs the library on signed credentials | (a) |
-| 32 | 2026-12-21 | review M13: loss, abuse, limits | "a" → bounds and the restored-client limit are tasks here; revocation, rotation and invite expiry go to the identity plan by name; flooding and the retention duty are out of scope with reasons | (a) |
+| 32 | 2026-12-21 | review M13: loss, abuse, limits | "a" → bounds and the restored-client limit are tasks here; revocation, rotation and invite expiry go to the identity plan by name; flooding and the retention duty are out of scope with reasons. *Gloss 2026-12-22 (row 69): the spec leaves no clock rule for the identity plan to write. An invitation is single-use (P2:1802) and lapses only as "a never-active leaf, expired by the ordinary liveness-window machinery", "never wall-clock" (P2:1813); a wall-clock lifetime is a disqualifier (P2:1827). And the restored-client limit is that live-plane keys are not restored: reading one's own earlier history is intended by the spec (P2:276, P2:1227, P2:2271) and is not built in this family.* | (a) |
 | 33 | 2026-12-21 | review M14: an unsigned invite | "I thikn it's a by deault w/ an ability to turn on b like enabling install via apk on android etc I think" → refused by default; a local setting, off by default, enables a warned override (M3.7) | (a); the owner added the setting |
 | 34 | 2026-12-21 | review M15: keeping the base case exercised | "a" → the all-helpers-off library is a permanent CI gate (MH.6); an ADR before relay in the social transport | (a) |
-| 35 | 2026-12-21 | review M16: follow rules | "a" → design work with its own owner walk (M0.3), not an application-pass item | (a) |
+| 35 | 2026-12-21 | review M16: follow rules | "a" → design work with its own owner walk (M0.3), not an application-pass item. *Gloss 2026-12-22 (row 69): what is walked is the follow rules and their examples. Most of the fork screen is fixed by the spec already (`CONTESTED` is "Visible by default, not a dial", P2:1066; both parties and "no presumed wrongdoer", P2:1289; a prompt states the disagreement factually, P2:1371; no "both" for the subject, P2:1369), and ordinary sending is not paused by a fork (P2:1080, P2:1150).* | (a) |
 | 36 | 2026-12-21 | review M17: the rig's remaining additions | "a" → all six (MH.1, MH.2, seed replay in M1.1, MH.5, the clock lint in M1.2, three scenario events), and the MLS probe first (M1.10) | (a) |
 | 37 | 2026-12-21 | real constraints before the queue | "I wonder if we should restack this list to do some experimentation and do some real testing"; "those experiments make sense, honestly I think we should add several more, let's see real behavior in action so we are building to real constraints"; then "ok to b" on the set → milestone MR with eight experiments; push measurement to M5.5; the multi-day hold after the queue (M4.5). Recorded by session 934af3 as ledger decision 14 | (b) |
 | 38 | 2026-12-21 | time spans by clock | owner: "we should be able to mock even these time spans by local clock manipulatoin right?" → yes for what the client decides by its own clock; no for what the OS grants. Rule: a fast variant by clock or forced state, plus one real-time confirmation. Stated by the reviewer, not put as a question | — |
-| 39 | 2026-12-21 | review M18 and the minors | "a makes sense to me, they are legit pairings all, even if they have additinal context" → scan, typed and archive pairings all count; provenance shown, never a gate. Minors: "agreed" to all eighteen, including M0.1/M0.4 through a walked proposals document and the owner's go-ahead for dates on M4.5. The reviewer again recommended two options in one message; recorded | (c); the owner chose (a) |
+| 39 | 2026-12-21 | review M18 and the minors | "a makes sense to me, they are legit pairings all, even if they have additinal context" → scan, typed and archive pairings all count; provenance shown, never a gate. *Gloss 2026-12-22 (row 69): the spec's rule agrees: a trust signal "**MUST** be graded, **MUST** be indexed by purpose" and is never "an automatic grant" (Part 1 l.172-173), so no mark may read as the system having verified a person.* Minors: "agreed" to all eighteen, including M0.1/M0.4 through a walked proposals document and the owner's go-ahead for dates on M4.5. The reviewer again recommended two options in one message; recorded | (c); the owner chose (a) |
 | 40 | 2026-12-21 | the milestone order | "a" → M0, MR, MH, M1, M2, M3, M4, M5, with MR and MH side by side | (a) |
 | 41 | 2026-12-21 | seeing what works today | The owner had not personally seen the current app send and receive. "b" → an owner-witnessed baseline run sits with the phone experiments (MR.0) and gates nothing | (a) now; the owner chose (b) |
 | 42 | 2026-12-21 | an open messenger as the base | "I think arcane chat is maybe our best bet on adopting as a starting place for app design on android in terms of flow and usability …", then, after the fork was measured as feasible (about 137 engine calls): "can we just use lessons from their app to start our own from scrach and put in onlyl what we need for each milestone but lean on their UI/UX thinking?" → our own Android shell on the existing core, built per milestone, informed by ArcaneChat / Delta Chat and Briar; read for approach, never copy; no fork | a trial of the fork first; the owner chose our own app |
@@ -519,6 +581,14 @@ header. A decision is recorded once, here, and cited by row from the children.
 | 65 | 2026-12-22 | merging the pull requests this work opens | "great, let's assume any PR we put up is the for the purpose of being merged" → reading: a pull request this work opens is merged once its checks are green, without asking each time | — |
 | 66 | 2026-12-22 | M0.6: this plan ACCEPTED | "ok, let's accept parent plan, BUT I want to go through it together still and start with what we plan to have in hand at the end of the current plans" → ACCEPTED. The children's wait on M0.6 is met; each still waits on its own stated gates. The owner asked in the same message for a walk-through of the plan (what is in hand at the end; each section, what part it is and what testing it gets; whether the test corpus is robust enough to keep maintenance sane; where manual testing is needed; outcomes and features in plain language). The walk is held with the owner section by section and its changes are rows after this one. |
 | 67 | 2026-12-22 | the walk, part 1: are the things not in hand at the end tracked for the next iteration | "and of the \"will not have thigns\" are those in a todo for our next iteration?" then, to the offer to file the untracked ones in the backlog with a trigger each: "yes do that" → seven backlog rows filed (E163 to E169) beside the existing E120; the Approach names all eight; M0.7 confirms them at close. |
+| 68 | 2026-12-22 | the clock rule (true-up item 39, T7), held open since the true-up walk | The owner's guidance: "ok, I thikn teh real guidance is, not require agreement on a wall clock where it can only be an assertion between nodes for authority bearing decisions.  meaning, we can't have node 2 require the delta or drift or duration on some external clock element bc that's anathama to our decentralized-authority needs". Then, to the wording drafted from it: "yes, did you read part 1 and 2 of the current drystone protocol spec?  we should do a pass over those and our current plans to ensure they align, bc this is straigth from that reference" → SETTLED, with this wording: "Not require nodes to agree on a wall clock, or one node to bound another's clock (its difference, its drift, or a duration measured on it), for any decision that bears on Group standing, ordering, or the validity of a fact: between nodes a time is only an assertion (Part 1 §2.0.1). A node MAY use its own clock as a private input to the mechanics of exchange (leases, timeouts, freshness windows, retry); such uses MUST be few, declared on the profile, and able to affect only whether and when a node is heard, never the authority or validity of what it says. The fabric plane MAY compare clocks across helpers for reachability leases, never for a Group act." Spec-proposals M0.2 writes it into the true-up. The same answer directed the pass that checked the plans against Part 1 and Part 2 (rows 69 to 71). Amends rows 8 and 21 | accept the draft; the owner gave the first sentence |
+| 69 | 2026-12-22 | the spec alignment items (AL-1 to AL-59 and the minor rows; worktree file `ALIGNMENT-ITEMS.md`): where an item only asks the plans to be consistent with the spec, is there anything to decide | "for these where I'm nto sure what there is even to decide, you are basically just asking if we should be consistent, the answer is yes, can we look at the remaining 56 from this perspctive and reduce/combine?" → reading: every item that only asks a plan to follow the spec is applied without a walk, and each plan's Review Log lists what changed under "Spec alignment pass — 2026-12-22". Applied by the same rule on the reviewer's judgment, told to the owner, who may override: AL-6 (two different records for one position are both kept and the equivocation shown); AL-7 (the retry window is a Group value; a device may stop earlier only for its own battery); AL-8 (a fact that arrives early is held, never refused); AL-22 (a fresh key package for each showing of the card); AL-37 (removing a person you still share a group with hides them and stops serving them; its three sub-questions stay open); AL-45 (the no-custodian-offer rule is the helpers plan's own, not true-up decision 27's); AL-52 (the spec's own labels for a loopback result); AL-53 (the fold vectors are run in this iteration; the other categories are backlog row E170); AL-58 (the one-line gloss under the standing principle). Not settled by the rule, and put to the owner the same day as four decisions: AL-5 (row 72), AL-44 (row 73), AL-42 with AL-43 (row 74), and which reading of "DID" stands, AL-32 (row 75) | apply the consistency items; walk the rest |
+| 70 | 2026-12-22 | AL-1: is the expiry of a relay pass, and of a call grant, a reachability lease (where a clock is allowed) or an authority (where it is not) | The owner first: "I guess my understanding was is we're minting the token for it and that has like an in-service from from the admin server and the admin service also, you know, basically it's it is referencing a clock, but I think it's its own clock in both cases, right?" Then, to the reading put back: "I agree" → both are reachability leases. The minted relay pass: the admit service mints it and the relay checks it, on one deployment's clocks, and the phone only counts the pass's remaining life on its own clock. The call grant in the published record: its date is the issuer's assertion, read by the helper acting for her. Each gets its own profile row (spec-proposals M0.4); neither is ever evidence of standing in a Group | (a) a reachability lease |
+| 71 | 2026-12-22 | AL-2: a quiet member. What is counted before a removal may be proposed, and what kind of removal it is | "y" → reading: no objection, the correction is applied as written. The count is the key-update rounds each device itself did not see the other member process, never how long since they last wrote: "Migration to cold **MUST** be triggered by liveness (epoch-processing) and **MUST NOT** be triggered by activity (message-authoring) alone" (P2:2189). The removal is the departure kind, standing intact, with no ban ceiling (profile l.64). Amends row 21; carried by spec-proposals M0.2 | the correction, unless the owner objects |
+| 72 | 2026-12-22 | AL-5: a waiting message. Held as signed plaintext and sealed again on each push (the reading of row 15), or held as sealed bytes (the spec, P2:724) | Neither as written. After a talk-through of three cases the owner: "yes seal late then never again seems like a good starting rule to work from, there may be exceptinso but I agree from this dicussion it's where we shoudl start and work backwards from on outcome" → the rule: a message stays unsealed, as the signed record, only until the first moment it actually goes out to anyone. It is sealed then, at the sender's current epoch, after the sender has caught up with the peer it is connected to, and that one sealed envelope is what is held and retried from then on. It is never sealed again. Exceptions, if found, are worked backwards from the outcome and recorded. The three cases: (A) the recipient is behind: the held envelope opens after the recipient replays the missed commits in order, so the reconnecting phone hands over missed commits before messages (with no helper this is new ground: the spec calls it "a mechanism no experiment has exercised", P2:2160); (B) the sender is behind: nothing was sealed yet, so it seals after catching up and no stale envelope exists; (C) the recipient is ahead of the envelope's epoch: accepted inside a kept-key window (openmls `max_past_epochs`, which croft does not set today; it becomes a declared profile value, and it is key retention, a forward-secrecy cost that must be "explicit and tunable", P2:1720); beyond the window the message arrives by history reconciliation. A partial send is the same rule: one peer received the envelope and another did not, and the same envelope is held for the other. The spec's floor holds as written (sealed bytes buffered and retried, P2:724; wrapped "once, at origin", P2:676; byte-identical copies, P2:736). No spec-change proposal and no divergence row for a re-sealed push. Supersedes the "re-sealed push" reading of row 15; delivery-engine M1.3 and M1.14 keep their ids and change shape | keep the 2026-12-21 decision and name the departure; the owner chose a third rule |
+| 73 | 2026-12-22 | AL-44: our relay for chat. A meeting point only (rows 11 and 20), or fallback carriage when a direct path will not form (the spec, P2:702; T3 at P2:1856) | "I think it's 2 but we stub it for now and allow any folks for chat and integrating the authN part comes after" → the relay is fallback carriage for chat, as the spec says. For now admission for chat is a stub that lets anyone through; tying it to real authentication is later work (backlog row E172). Guard: the stub is not made by lowering admission on the production calling relay (`relay.croft.ing:8443` stays "enforce"). It is a separate open listener or instance with a byte budget, and standing it up is its own owner-authorized deploy step. Supersedes "meeting point only" in rows 11 and 20; carried by the helpers plan | (a) meeting point only, declared as a limit; the owner chose (b) with a stub |
+| 74 | 2026-12-22 | AL-42 with AL-43: what a storage helper (the spec's meer) is offered for in this iteration | "3" → three things. (1) The outer seal (P2:672-682: the mechanism, the epoch rule and the wrap-once rule) is a named task of the helpers plan that must pass before any storage helper is switched on for a group. (2) The helpers plan's M5.2 is scoped to the personal inbox; per-group queues are not offered in this iteration (backlog row E171). (3) No group is chartered carrier-visible. The profile rows: sealing ON where a group's scope includes a non-member storage helper; OFF by the spec's own condition "where every carrier is a member" (P2:678) | (b) or (c) for AL-42 and (a) for AL-43, the owner's call |
+| 75 | 2026-12-22 | AL-32: which reading of "DID" stands: the DID is the identity (P2:510), or the DID is the locator and the root is the identity (true-up owner decision 13) | "root key is the identity, DID is an address" → true-up owner decision 13 (TU:94) stands. The older sentence at P2:510 ("the DID") is to be corrected to the persona's root; spec-proposals carries that as one more true-up entry, and no plan edits the spec file. Plans state it plainly wherever they ask | none given; the two records were shown side by side |
 
 ## Open questions (living)
 
@@ -527,9 +597,17 @@ Each with the recommendation that lets work proceed; the decision, when taken, m
 1. **Background execution on Android** — answered by MR.1–MR.3 before the queue is shaped, then
    confirmed on the built app (M4.3). Recommendation: ship the posture as a user setting with
    honest strings, never promise "forever".
-2. **`lapsed` visibility** — local record or chain fact. Recommendation: local.
+2. **`lapsed` visibility** — local record or chain fact. Recommendation: local. ANSWERED by
+   the settled clock rule (2026-12-22, row 68): a local record, or a value the author asserts in
+   the payload, and never a chain fact, because "between nodes a time is only an assertion". It
+   means the author's phone stopped actively retrying; it never means the message left the
+   history, since "the protocol must never allow *invisible* loss" (P2:714).
 3. **Hold schedule scope** — profile-wide or per conversation. Recommendation: profile declares
-   range and default; payload class and owner setting pick within it.
+   range and default; payload class and owner setting pick within it. Narrowed 2026-12-22
+   (row 69): how long an undelivered message keeps being retried is a value of the Group
+   ("**Loss-tolerance is a Group dial**", P2:714), not of each author; a device may stop
+   earlier only for its own battery, and says so. What stays open is where the range and the
+   default are declared.
 4. **Discovery without local announcement** — Recommendation: persisted address + pull-on-connect
    are the floor; mDNS a realization (M2.1).
 5. **Out-of-band Welcome** — DECIDED (rows 9, 33, 39); the screens are the social-app plan's A4.
@@ -539,14 +617,29 @@ Each with the recommendation that lets work proceed; the decision, when taken, m
    that check length only); `lineage-sim`'s root-signed credential on openmls 0.8.1 is read first.
 7. **Push-to-wake and the principle** — hint only, declared (M5.5), if measured at all.
 8. **Minimum dial-home cadence** — recommendation: no number in the spec; declared and reported.
+   The true-up already fixes the form (owner decision 27, its third call, TU:108): the hold
+   duration is "declared and readable".
 9. **A held message to a forked group** — offered to the author's followed lineage only.
+   The spec bounds this (read 2026-12-22): a fork "carries the full shared history up to the
+   point of departure onto every side" (P2:1333), so a message written before the split belongs
+   to every resulting side; the recommendation above can hold only for a message written after
+   it. The delivery-engine plan carries the question.
 10. **Default queue bounds** — depth, bytes, per-peer rate; put to the owner at M1.3 with MR's
     numbers.
 11. **The primary that never connects to the author** — how its acknowledgement reaches the
     author (M0.1). Recommendation: relayed by a ring sibling, signed by the primary.
 12. **Retention duty for absent members** — who serves history and commits, and for how long.
-    Recommendation: any present member serves what it holds; the profile says so.
-13. **Protection of reconciled records on the wire** between two clients (M1.13).
+    Recommendation: any present member serves what it holds; the profile says so. Mostly
+    ANSWERED by the spec (2026-12-22, row 69). Serving history to others is no duty: "acting as
+    a sync peer is a service a member opts into, not a duty the Group imposes. The **Group**
+    sets whether D-peer is allowed at all" (P2:754). For how long: "retention ≥ the liveness
+    window, a per-Group governance value and never a service constant" (P2:2158). Left for the
+    owner: whether it defaults on for Croft's small groups (the spec suggests on for "small
+    high-trust Groups"), and the margin above the window, which the profile sets later by
+    measurement (profile l.85).
+13. **Protection of reconciled records on the wire** between two clients (M1.13). Bounded
+    since row 72 (2026-12-22): a pushed message travels as its one sealed envelope; this
+    question is now only about records exchanged by reconciliation.
 14. **Does a date change move Android's usage ranking or Samsung's sleeping-apps?** Unknown;
     MR.7 measures it before any fast variant relies on it.
 15. **The UI/UX plan.** ANSWERED 2026-12-21: it is the social-app plan (family row 6), walked
@@ -594,6 +687,9 @@ M3.1, both now questions of the persona-identity plan.
       departure-against-ban half of B+7; dormancy and re-entry are later work.
     - The ring of one's own devices is used by M1.15 and M1.5 and first defined by M3.1 (P1-7).
       OPEN, re-pointed: it is question 12 of the persona-identity plan (IF.4 is walked first).
+      Narrowed 2026-12-22 (row 69): what the ring is, is the spec's already, "an **ordinary
+      first-order Group**" whose admission is lineage-restricted by default (P2:764, P2:768).
+      What stays open there is the build order.
     - How a second device joins a persona (P1-4). OPEN, re-pointed: it is question 4 of the
       persona-identity plan; identity-and-pairing's question on it points there.
 20. **Decision 6's two uncarried parts** (OPEN; not an item of the owner's walk; ADVISORY here,
@@ -623,7 +719,11 @@ M3.1, both now questions of the persona-identity plan.
     plan's own open questions on the M0.3 walk, and closes there. M0.3 walks the rules; no task in the
     delivery engine builds the rule and none in the social app draws the screen, and M4.6 needs
     both. PHASE-GATED before M4.6: after the M0.3 walk the delivery engine gains the rule task
-    and the social app the screen task. No task is invented before the walk.
+    and the social app the screen task. No task is invented before the walk. Narrowed
+    2026-12-22 (row 69): the screen's content is mostly the spec's (row 35's gloss); the walk
+    is of the follow rules and their examples. Until a screen exists, `CONTESTED` being
+    visible (P2:1066) is a spec requirement a release does not meet, and each release note
+    says so.
 23. **Parent items the index check found with no carrier, each handed to a child.** The ADR for
     the `Clock`/`Rng` ports to test-rig M1.2a; a T3 runner task or question to the test-rig
     plan; the missing scenario-event executors to the delivery-engine tasks that introduce the
@@ -714,13 +814,17 @@ identified academic versus functional realities."*
 - **Part 1 / Part 2 / profile:** M0.1, M0.3 and M0.4 as entries of the new proposals document
   (`beta/drystone-spec/proposed-changes-2026-12-delivery-status-and-follow-rules.md`, the name
   the spec-proposals plan gives it), each cited "proposals decision P-n" as that plan now cites
-  them; M0.2 as the true-up's own item 39, edited in place. Both are applied in the application
+  them; M0.2 as the true-up's own item 39, edited in place (the wording is settled, row 68). Both are applied in the application
   pass (work of the `drystone-apply` feature, outside the twelve plans; § The family of plans);
   §6.7 is NOT re-tagged from M4's evidence (corrected by the index check: M4.3 measures what two
   OEMs grant a backgrounded app, a different claim from §6.7's `Verified` on a backgrounded
   device presenting identical history, which stays unearned per true-up l.277-278; no decision
-  row promises the retag); §6.6.1 re-earned on croft's stack (decision 22); EVIDENCE-MAP
+  row promises the retag); §6.6.1 re-earned on croft's stack (decision 22; by the spec's own mechanism, sealed bytes held and retried, since row 72); EVIDENCE-MAP
   rows for every `Measured`/`Verified` this plan produces, each pointing at a scenario and a RUN.
+- **Since rows 72 to 75 (2026-12-22):** no proposal and no divergence row for a re-sealed push;
+  one more true-up entry, written by spec-proposals, correcting P2:510's "the DID" to the
+  persona's root; profile rows for sealing, the kept-key window and the chat relay's stub
+  admission (spec-proposals M0.4); backlog rows E170 to E172.
 - **croft:** `TODO.md` rows for M1–M5 as they open; `WIRE-REGISTER.md` (hold table, blob v3, RBSR
   fingerprint); `ops/RELEASING.md` rewritten for CI releases of both apps; S2 runbook rungs 8–10;
   `docs/PLATFORM-POSTURE.md` dated measurements (its Measured tables are the citable home of MR's results; a sibling that said "MR's results file" means these); `CHANGELOG.md` for `social` under
@@ -991,3 +1095,60 @@ Q3, delivery-engine 18, helpers 12) are counted as answered in open question 24 
 of row 64; their own files were not yet marked when read. The real-constraints plan still shows
 six device tags inside code spans; each read as a description of the syntax, not a tag, and is
 that plan's to judge.
+
+### Spec alignment pass — 2026-12-22
+
+Applied by a fresh agent from the worktree file `ALIGNMENT-ITEMS.md` (items AL-1 to AL-59 and
+its minor rows), under the owner's instruction recorded as row 69, and from the owner's four
+answers of the same day (rows 72 to 75). Every spec line cited below was opened and its words
+confirmed before it was written here. No task id was renamed; the Status line is unchanged.
+This file is still the index and was not run through the three passes.
+
+- AL-1: row 70 added (the relay pass and the call grant are both reachability leases).
+- AL-2: row 71 added; row 21 amended; the dormancy row of the proxies table says what is counted.
+- AL-3: row 68 added (the clock rule settled, the wording verbatim); rows 8 and 21 glossed;
+  the order table's M0 row; open question 2 answered; Documentation impact.
+- AL-5 (row 72, the owner's "seal late, then never again"): row 15 marked superseded in its
+  reading; the order table's M1 row; the delivery-techniques paragraph of Reasoning; open
+  question 13 bounded; Documentation impact.
+- AL-6: row 14 (two records for one position are both kept).
+- AL-7: open question 3 narrowed (the retry window is a Group value).
+- AL-8: row 14. The clause "governance keeps strict order" is removed and the row says it was
+  the reviewing agent's addition.
+- AL-9: open question 2 (a lapsed message never leaves the history).
+- AL-10: open question 12 mostly answered by P2:754 and P2:2158.
+- AL-15, AL-13: row 35 glossed; open question 22 narrowed.
+- AL-17 and minor row 3: row 39 glossed with Part 1 l.172-173.
+- AL-18, AL-59: a paragraph under the ladder names three spec requirements with no rung and
+  the child that carries each; rungs B+5 and B+6 cite §7.6.2; M0.7 gains row 7.
+- AL-19: rows 16 and 17 glossed (primary carries no authority).
+- AL-23, AL-27: row 32 glossed.
+- AL-26: § Approach, "What this work leaves out" (no at-join token; backlog row E163).
+- AL-31 and minor row 2: Reasoning, the self ring "by default"; open question 19's ring bullet.
+- AL-32 (row 75): the root key is the identity and a DID is an address.
+- AL-35: a paragraph after the order table; row 22 glossed.
+- AL-37: row 30 glossed.
+- AL-42 with AL-43 (row 74): per-person inboxes only; the outer seal first; backlog row E171.
+- AL-44 (row 73): rows 11 and 20 marked superseded in part; the order table's M5 row; the
+  cellular paragraph of Reasoning; the proxies table; backlog row E172.
+- AL-50 and minor row 1: Problem Statement (Part 1 l.478 and l.495; P2:842).
+- AL-52: the evidence paragraph; two rows of the proxies table; row 23 glossed.
+- AL-53: § Approach names backlog row E170 for the vectors other than the fold vectors.
+- AL-54: the evidence paragraph (`Measured` is an A.9 flag); the iOS row of the proxies table.
+- AL-58: the gloss under the standing principle.
+- Minor row 4: open question 8 cites TU:108.
+- Beyond the list: open question 9 (a held message to a forked group) gained P2:1333, because
+  its recommendation was the same question AL-11 answers for the delivery-engine plan.
+
+Not applied, and why:
+- AL-3 names the Authoring note 1 line "Not done by this pass: ... the T7 wording (item 39)".
+  It is a dated record, true when written, and is left.
+- AL-7 against § Approach, the scene: "retrying on a schedule its owner declares for as long
+  as its owner declares" is the owner's accepted sentence (row 1) and is not edited. It now
+  reads beside open question 3, where the window is a Group value. The two are shown to the
+  owner in spec-proposals M0.1's walk.
+- AL-45, AL-22: no line of this file states either rule; recorded in row 69 only.
+
+Awaiting the owner: none of the five the brief first held; each is rows 72 to 75. Still the
+owner's from this pass: the three sub-questions of AL-37 (row 30's gloss), and whether history
+serving defaults on for Croft's small groups (open question 12).
