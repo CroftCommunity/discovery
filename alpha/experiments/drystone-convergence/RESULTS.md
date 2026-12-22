@@ -10,6 +10,9 @@ establishes that the *specified* conflict-resolution model is order-independent
 and causally correct. It does not establish that a production implementation
 exists or is correct; no production fold is present in this repository.
 
+A production fold exists in `croft/core/social-tree-core` (E117 P2, 2026-08-23);
+this harness tests the specification's reference fold, not that implementation.
+
 ---
 
 ## Stage 1 v2 — R1-R4 + A12 properties (A through F, D6/D7)

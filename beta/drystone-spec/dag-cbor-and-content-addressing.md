@@ -1,6 +1,6 @@
 # DAG-CBOR and content addressing (reference primer)
 
-`Status: reference primer, companion to Part 2 §4 (data model) and the forward-only history DAG (§7.7, §11.1). Not a normative change to the spec. DAG-CBOR / IPLD facts are Established primitives; Drystone pinning its own canonical byte layout is a [gates-release] item (Part 2 Appendix B), not yet frozen.`
+`Status: reference primer, companion to Part 2 §4 (data model) and the forward-only history DAG (§7.7, §11.1). Not a normative change to the spec. DAG-CBOR / IPLD facts are Established primitives. Part 2 §4.6 requires a canonical, deterministic encoding and names dag-cbor as the reference realization; the pinned byte layout is a [gates-release] item (Part 2 Appendix B), not yet frozen.`
 
 ---
 
@@ -8,7 +8,7 @@
 
 Drystone's data model is content-addressed: the signed message is the unit of history, and identical content must hash to the same identifier no matter who serializes it or when. This primer explains DAG-CBOR, the encoding the IPLD ecosystem uses to get that property, and the plain Merkle-tree framing behind it. The purpose is to make the discipline legible, so a reader understands why Part 2 §4.6 requires canonical bytes on the wire and why the exact encoding is held as a release-gating item rather than assumed.
 
-This is a reference primer, not a specification of Drystone's wire format. Drystone is CBOR-DAG-shaped: it inherits the same determinism-for-content-addressing discipline, but its exact canonical byte layout is an open, release-gating item (Part 2 Appendix B), not a frozen artifact.
+This is a reference primer, not a specification of Drystone's wire format. What Part 2 §4.6 requires is the property: one valid byte sequence per fact on every node. dag-cbor is the reference realization of that property, and the exact canonical byte layout is an open, release-gating item (Part 2 Appendix B), not a frozen artifact.
 
 ## What DAG-CBOR is
 
@@ -36,7 +36,7 @@ In summary: the Merkle tree is the abstract network of data pointing to data via
 
 Drystone's content-addressed history DAG (the forward-only mode, Part 2 §7.7 and §11.1) rests on the same discipline. The spec's rule that state is canonical on the wire and free in local storage (§4.6) is the determinism-for-content-addressing rule stated in Drystone's own terms: a message must serialize to one fixed byte string so that every participant computes the same identifier for it and the forward-only history converges rather than fragmenting on encoding differences.
 
-The place this discipline is pinned is Appendix B: the byte-level wire encodings carry the `[gates-release]` flag, meaning they must be frozen before a publication-final release and before two independent implementations can interoperate. Drystone does not adopt DAG-CBOR's bytes wholesale; it pins its own canonical byte layout there. Until that item is closed, Drystone is CBOR-DAG-shaped in intent (Established discipline) but its exact encoding is not yet frozen (`[gates-release]`).
+The place this discipline is pinned is Appendix B: the byte-level wire encodings carry the `[gates-release]` flag, meaning they must be frozen before a publication-final release and before two independent implementations can interoperate. The requirement is determinism, and the form is a `[wire]` pin; dag-cbor is the reference realization, chosen because the ecosystem the history store composes with already canonicalizes in it. Until the pin is closed, another deterministic encoding is a conforming realization (the Croft client carries a fixed-layout envelope, declared on the implementation profile, and migrates to dag-cbor at the wire-freeze), and the exact encoding is not yet frozen (`[gates-release]`).
 
 ## What this establishes (and does not)
 
@@ -46,4 +46,4 @@ The place this discipline is pinned is Appendix B: the byte-level wire encodings
 
 - It does not change the spec. Nothing here is normative.
 
-- It does not freeze Drystone's wire encoding. That Drystone pins its own canonical byte layout is a `[gates-release]` item (Part 2 Appendix B), still open. Drystone is CBOR-DAG-shaped; the exact bytes are not yet frozen.
+- It does not freeze Drystone's wire encoding. The pinned canonical byte layout is a `[gates-release]` item (Part 2 Appendix B), still open. dag-cbor is the reference realization of the §4.6 determinism requirement; the exact bytes are not yet frozen.

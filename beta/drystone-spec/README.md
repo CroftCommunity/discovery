@@ -2,13 +2,12 @@
 
 **Version:** 0.1.0 (beta maturity, draft / defensive-publication track)
 
-**Status:** Draft, consolidated (Part 1 = the p10 principles set; Part 2 = the p11 rebuild; document-pass-8):
-self-contained and consistent, with the transport/delivery and deep-MLS designs folded in, and the §7.6
-reconcile/fork treatment expanded (ten subsections incl. ban-as-fork and the re-plant instantiation
-mechanism at §7.6.11). **Pending design review**: the remaining open work is the design decisions and
-`ENABLING` wire encodings tracked in Part 2, Appendix B, not editorial cleanup. Build-against shape complete.
-(The prior batch-9 p9 consolidation was superseded here after a content-loss audit; the full p10/p11 corpus
-is frozen at `../../alpha/seeds/p10-p11-corpus/`.)
+**Status:** beta; Part 2 revised through 2026-08-25 (E133/E136); the A-series admission interface and the
+implementation profile landed 2026-08-19. Open where the spec says so: the completeness-ahead beam, the
+`[gates-release]` encodings, the BLAKE3 re-proof (Appendix B). The 2026-10 implementation true-up
+(`proposed-changes-2026-10-implementation-trueup.md`) was applied to both Parts and the companions on
+2026-12-22; `CHANGELOG.md` and the two per-part changelogs carry the entries. (The full p10/p11 corpus the
+consolidation came from is frozen at `../../alpha/seeds/p10-p11-corpus/`.)
 
 **License (text):** CC0 1.0 Universal (Public Domain Dedication).
 
@@ -40,16 +39,17 @@ application layer, no product surface):
   └───────────────────────────────────────────────────────────────┘
 ```
 
-- **Part 1**: `part-1-reasoning-underpinnings.md` (the consolidated "p9" set; document-pass-6)
-- **Part 2**: `part-2-certifiable-design.md` (the consolidated "p9" set; transport + MLS folded in;
-  identity model at §5.2, open items / `ENABLING` at Appendix B, external-fact confirmations at Appendix C,
+- **Part 1**: `part-1-reasoning-underpinnings.md`
+- **Part 2**: `part-2-certifiable-design.md` (transport + MLS folded in; identity model at §5.2, open
+  items and the `[gates-release]` encodings at Appendix B, external-fact confirmations at Appendix C,
   term definitions at Appendix D)
 - **Conventions + decisions**: `conventions-and-decisions.md` (the synthesis conventions and the
   cross-session design decisions; includes the vocabulary discipline)
 - **Large-group scaling (Part 2 §11)**: the section-length treatment of large-group scaling, dormancy,
   and re-entry, folded into `part-2-certifiable-design.md` as **§11** (cost-scales-on-the-live-set, scaled
   post-compromise security, the hot/cold split, the two-part re-entry credential, the governance chain and
-  lineage-scoped bans, delivery under scale, the encryption posture and the two forces at §11.9.1, the
+  lineage-scoped bans, delivery under scale, the encryption posture and the two forces at §11.9.1 (which also carries
+  the exploratory public-regime variant, `Synthesis`), the
   optional public-projection cache at §11.9.2 and the experimental public-by-default regime above ~7k at
   §11.9.3, tiered performance with a buildable experiment matrix at §11.10.1, the empirical basis at
   §11.13, and the research obligation at §11.14). It builds on Part 2 §7 (Synchronization and
@@ -66,7 +66,8 @@ application layer, no product surface):
   and sealing attributes, sizing values, wire pins — such that a filled-in sheet *is* an implementation's
   compliance declaration; Croft's settled defaults are the reference profile. Engine: the
   attribute-conditioned MUST, E96/§6.4. Sizing cells gated on §11.11; wire pins on `[gates-release]`.)
-- **Changelogs**: `CHANGELOG.md` (filing-side revision log, document-pass-0..10, newest first) plus
+- **Changelogs**: `CHANGELOG.md` (filing-side revision log, document-pass-0..10 and the dated landings
+  since, newest first) plus
   `part-1-changelog.md` and `part-2-changelog.md` (the consolidation's detailed per-part content-pass logs)
 
 **Superseded companions** are moved to **`superseded/`** and kept as provenance, marked superseded and
@@ -105,7 +106,7 @@ third party's patent; implementers are responsible for their own due diligence.
 
 > **Sequencing (do not mint a DOI off this draft).** The defensive disclosure becomes *enabling*, and
 > therefore protective as prior art, only once a skilled implementer can build the synchronization layer
-> from the text alone. Part 2 §7.2 (message formats) is not yet field-by-field, and the `ENABLING`
+> from the text alone. The §4.3 / §7.3.1 byte encodings are not yet field-by-field, and the `[gates-release]`
 > encodings in Part 2 Appendix B are open. Mint the v0.1 archival DOI off the first version where those
 > are closed, not off this one. (Spec-text license `CC0 1.0`; reference-code license `AGPL-3.0-or-later + DCO`, C13.)
 
@@ -113,32 +114,42 @@ third party's patent; implementers are responsible for their own due diligence.
 
 - Normative keywords **MUST / MUST NOT / SHOULD / SHOULD NOT / MAY** are to be read as in BCP 14
   (RFC 2119 / RFC 8174) when in all capitals.
-- **Proof / status flags** travel with each carried claim: `green-real` (demonstrated with real
-  crypto/transport), `green-model` (proven in the reference model), `design` (specified, not yet
-  proven), `ENABLING` (a byte-level encoding that must be pinned before two implementations can
-  interoperate; these gate a publication-final release). Where a claim rests on an external fact not
-  yet independently confirmed, it carries **[confirm before publish]**.
-- **External facts.** For atproto / iroh / iOS facts, the source of truth is the FACTCHECK SoT (iroh
-  `1.0.0`); cite it, do not re-verify. Several comparative claims about other protocols (Matrix State
-  Resolution, Willow, Meadowcap, Keyhive) are load-bearing for the design rationale and carry
-  **[confirm before publish]** until verified against their primary sources.
+- **Status flags** travel with each carried claim, one per claim, on a single ladder: `Verified`
+  (demonstrated against real crypto or real transport), `Verified-RFC` (checked against a normative
+  primary), `Modeled` (a reference model exists, not yet backed by real crypto), `Measured` (an
+  empirical or benchmark measurement), `Established` (an inherited primitive or literature result),
+  `Design` (specified, not yet proven), `Synthesis` (assembled across several sources),
+  `Load-bearing, unearned` (leaned on, not yet earned), `[gates-release]` (a byte-level encoding that
+  must be pinned before two implementations can interoperate; these gate a publication-final release),
+  and `[confirm]` (rests on an external fact not yet independently verified). The single ladder both
+  Parts defer to is `conventions-and-decisions.md` A.9; the legacy words `green-real` / `green-model` /
+  `ENABLING` are alpha-tier only (B.6) and never appear in a live Part 1 or Part 2 sentence.
+- **External facts.** For atproto and iOS facts, the source of truth is the FACTCHECK SoT; cite it, do
+  not re-verify. For iroh, Part 2 §6 verifies the transport-plane claims against the iroh primaries
+  directly and scopes its remaining `[confirm]` flags to the separately-versioned crates (the gossip
+  crate and the address-lookup crates). This README carries no version numbers: the versions an
+  implementation pins are declared on its profile sheet (`implementation-profile.md`), and a version
+  named there is that implementation's, never the protocol's. Several comparative claims about other
+  protocols (Matrix State Resolution, Willow, Meadowcap, Keyhive) are load-bearing for the design
+  rationale and carry `[confirm]` until verified against their primary sources.
 
 ## Terminology (defined once, used consistently)
 
-| term | meaning |
-|---|---|
-| **principal** | The genus of the identity model: a role-holding entity identified by one key-lineage (Part 2 §5.2). A persona or a group is a principal. Rights, roles, and weight attach to principals. |
-| **persona** | The entity a human is manifested as: a principal that folds one human's clients and devices to a single identity by lineage (Part 2 §5.2; `persona-definition.md` is the vocabulary of record). One human may hold several personae across systems. Personae differ in *capabilities*, never in *rights* or *standing*. |
-| **peer** | The **relation** of equal standing across an edge, not the entity (Part 2 §3.1, §5.2). *Peer* names the relation; the entity in relation is a persona. The word also carries a distinct transport-plane sense (peer = iroh EndpointId, §6.1); see `bounded-contexts-and-vocabulary.md`. |
-| **client / device** | A **client** is software that is a group member: one MLS leaf, one signature key, one credential (Part 2 §5.2). A **device** is hardware (a node, §5.4). The hosting chain is human → devices → clients, folded to one persona; client-count and device-count are not persona-count (§4.5). |
-| **scope** | The unit of shared state a set of principals holds in common (the "common pasture"); a group. A principal's own local store is its private croft. |
-| **right** | A claim every principal is entitled to, universal and never delegated (Part 2 §5.3). |
-| **capability** | A delegated, additive, revocable means to *do* something, sitting on top of the rights floor (Part 2 §5.4). |
-| **role** | The descriptive, free-composing set of capabilities a principal holds right now (Part 2 §5.5). |
-| **Group Role Set** | A named, pinned, Group-recognized bundle of Group Roles and the capabilities they imply, with a required *and* forbidden composition, drift-checked against the governance log (Part 2 §5.5). The compound is always the defined concept, never the ordinary "set." (Formerly "PrincipalSet," earlier "PeerSet.") |
-| **governance fact** | A signed, append-only entry recording a governance decision (admit / expel / grant / revoke / amend). Authority is a fold over these (Part 2 §7). |
-| **meer** | Infrastructure, **not** a principal: a blind store-and-forward node offering availability capacity, configured by a scope to serve ciphertext (Part 2 §5.4, §6). Holds no rights, no role, no identity; the legacy labels "blind peer / blind member" are retired. |
-| **fork / re-formation** | A persona or minority's lossless-in-rights exit into a differently-shaped scope, preserving history and provenance. The backstop that makes delegation exitable. |
+The vocabulary of record is `conventions-and-decisions.md` Part A (A.1 to A.8) and Part 2 Appendix D (the
+term lattice and its invariants). The rows below are the one-line form of A.1 to A.8, so a newcomer meets
+the nouns here; where a row and its source differ, the source governs. Every other term (right, capability,
+client and device, Group Role Set, governance fact, meer, fork) is defined in Part 2 Appendix D.
+
+| term | meaning | source |
+|---|---|---|
+| **group** / **Group** | Lowercase **group** is the social sense: a body of people who communicate and govern together. Capital-G **Group** is that same collective once it is a principal in the system: a bounded entitlement-and-governance unit that holds assets, is granted to, and forks with its history intact. | A.1 |
+| **role** / **Group Role** | Lowercase **role** is the genus: delegated authority as a category, the thing a right is contrasted with. A **Group Role** is a concrete grant inside a Group (admit or remove, moderate, act for the Group, issue capabilities), granted by member consent, scoped, attenuating, and revocable. | A.2 |
+| **scope** | The exposure envelope of a Group's messaging, wider than the Group: the reach of routing and metadata across the delivery fabric. A relay or a meer sits in the scope and not in the Group. Governance and entitlement facts attach to the Group; exposure and routing-reach facts attach to the scope. | A.3 |
+| **principal** | The broad frame: a permission-holding entity identified by one key-lineage. Inside a Group's governance it is a role-holding entity. A meer is a principal in the broad sense and holds no Group Role, right, or weight in any Group. | A.4 |
+| **the two revocation planes** | **Group-governance revocation** acts inside a Group on a Group Role or on membership, through the k-of-n threshold, and is global to the Group. **Node-local withdrawal of use** is one persona ceasing to rely on a non-Group helper; it needs no threshold and does not remove the helper from the scope. | A.5 |
+| **persona** | The human layer's manifestation in the system: a principal by virtue of one root key pair, from which its devices' and clients' membership keys descend by signed credential, counted one per root key pair. Whether a persona is a distinct human is a Group's judgment, never a protocol fact. | A.6 |
+| **coinages** | **Delivery Fabric** (the blind routing overlay that moves sealed messages); the **C- / D- / P-** plane prefixes (Carriage, Durability, Presence); **gap-aware history convergence** (detect a nameable gap, fill it from a self-verifying source); and the fixed **node-role cast** (relay, swarm node, meer, durable history store, push notifier, read/search helper), each holding a capability or offering a resource and no standing. | A.7 |
+| **peer** | A relation, never a principal: the symmetric standing between two endpoints on the transport plane. The entity that decides, holds rights and weight, and is escalated to is a persona. | A.8 |
 
 ## Provenance of this synthesis
 

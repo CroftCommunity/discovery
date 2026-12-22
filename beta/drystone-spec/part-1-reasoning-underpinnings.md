@@ -1281,7 +1281,7 @@ The component-by-component mechanism prior-art map is in Part 2 Appendix C, and 
 
 `A per-section index with scope, dependencies, and orthogonality, maintained as sections change; kept here at the back and pointed to from the front matter, so the opening page stays prose. Part 1 is the reasoning: §1 positions the system, §2 states the principles the mechanics must satisfy, and §3 shows they are corroborated rather than invented, closed by a coda on what Part 1 does and does not establish and the reference list. Cross-part references name the part (Part 1 §… / Part 2 §…), so this §3 and Part 2's §3 overview are distinct. Each entry states what the section covers and, where it matters, what it depends on and what it is orthogonal to, so a reader can follow the argument's structure without treating independent principles as if one rested on another.`
 
-- **§1. Introduction.** What the document is and where it sits. §1.1 scope (the mechanics are Part 2; the substrate's ownership form is in scope for motivation, out of scope for mechanics); §1.2 where Drystone sits, the complement-to-ATProto positioning and the one move that is genuinely its own. Frames everything below.
+- **§1. Introduction.** What the document is and where it sits. §1.1 scope (the mechanics are Part 2; the substrate's ownership form is in scope for motivation, out of scope for mechanics); §1.2 where Drystone sits, between the data-layer camp and the governance-layer camp, and the one move that is genuinely its own. Frames everything below.
 
 - **§2. Design Principles.** The principles, each ending on an obligation the wire must satisfy.
 

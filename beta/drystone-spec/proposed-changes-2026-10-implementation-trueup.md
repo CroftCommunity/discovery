@@ -1,10 +1,11 @@
 # Proposed Part 1 / Part 2 changes — implementation true-up (2026-10, for review)
 
-`Status: REVIEWED, not applied. The owner walked all 46 items on 2026-10-29 and 2026-11-06; the
-decisions are in § Owner decisions below and supersede every per-item "Decision" line. Part 1 and
-Part 2 are still untouched: the application pass that edits them, the companions and the owning
-repos' TODOs follows this document and lands separately, each accepted item as a changelog entry
-(house style: "§X, done. <what> (evidence)"). The retention thread (item 27) was settled on
+`Status: REVIEWED and APPLIED to the spec on 2026-12-22. The owner walked all 46 items on 2026-10-29 and
+2026-11-06; the decisions are in § Owner decisions below and supersede every per-item "Decision"
+line. The application pass edited Part 1, Part 2 and the companions on 2026-12-22, each accepted
+item as a changelog entry (house style: "§X, done. <what> (evidence)"); what it left open is in
+the Part 2 changelog. Line numbers in this document refer to the files BEFORE that pass (commit
+`8075f46`). The owning repos' TODO pointers are filed separately. The retention thread (item 27) was settled on
 2026-11-29; T7 (item 39) was settled on 2026-12-22, and two items were added that day (47, 48). Brief:
 alpha/seeds/generated-prompts/drystone-implementation-trueup-prompt.md.`
 

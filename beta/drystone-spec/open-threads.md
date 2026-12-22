@@ -13,11 +13,12 @@ references without a part prefix are Part 2.
 One property is load-bearing and everything else is smaller. The **completeness-ahead beam** is the single
 `Load-bearing, unearned` property the governance and scaling claims rest on. The **harness** is the vehicle
 that discharges the beam's experimental half and, in the same build, the capped-root soundness question,
-the tenure-under-re-key check, and the MLS stress-tests, so building it is the highest-leverage move. The
+the tenure-under-re-key check, and the MLS stress-tests, so extending it is the highest-leverage move. The
 `[gates-release]` encodings gate a publication-final release and two-implementation interop but not the
 design's correctness. The presets are 80/20 polish over settled structure. The document set is near
-complete. So the honest next moves, in order: build the harness; within it run the convergence and
-gap-detection experiment (the beam) and the capped-root coverage; then pin the `[gates-release]` encodings.
+complete. So the honest next moves, in order: extend the harness (Stages 1, 2, and 4 ran on the reference
+fold; Stages 3, 5, 6, 7, and 8 remain, §5); within it carry the beam's remaining obligations and the
+capped-root coverage; then pin the `[gates-release]` encodings.
 
 ## Weighting follow-up by spec footprint
 
@@ -58,6 +59,15 @@ Footprints, heaviest first:
   still owed, a corroboration-on-latest request answered by a governed standard-of-care over head
   attestations from distinct personae. That primitive now has a candidate design in
   `../impl/drystone-design/liveness-freshness.md` (the `LocateLatest` mechanism), still a proposal to talk through.
+  **What ran (true-up T-B-1, owner decision 44).** The permutation half ran green on the reference fold
+  (2026-10-27, `drystone-convergence/tests/convergence.rs`). The gap half ran and *reproduced* the limit: a
+  referenced gap is detected (`stage2.rs`, `stage2_referenced_gap_detected`), an unreferenced tail gap is
+  not (`stage2_unreferenced_tail_gap_not_detectable`, the documented case). Demonstrating the gap does not
+  discharge it, and the status stays `Load-bearing, unearned`. The handling mechanisms the spec already
+  holds are the ceiling (§7.3.5), the finality gate (§7.3.8, which binds only irreversible governance acts
+  and never the content plane), freshness (§7.4), the stamp (§7.4.3), and the corroboration dials. The
+  open obligation is therefore not detection, which the harness reproduced, but Appendix B (2): the
+  liveness-under-partition argument for the fail-closed stall.
 
 - **Status discipline (hold these lines; do not upgrade on the strength of a run).** Two statuses stay
   load-bearing and must not drift upward. The fold's order-independence is constructive and exercised (the v2
@@ -197,7 +207,12 @@ Footprints, heaviest first:
 - **iroh crates past core-1.0 (§6.5, §6.9, §6.10, §10.3).** iroh core 1.0 is verified. The
   separately-versioned crates remain: `iroh-gossip` (the `Event` surface, the absence of per-recipient
   delivery confirmation, HyParView and PlumTree constants) and the address-lookup crates (republish and
-  expiry behavior, the Pkarr integrity model). `[confirm.]`
+  expiry behavior, the Pkarr integrity model). `[confirm.]` **Narrowed (true-up T-6-7, owner decision 21):**
+  the `Event` surface (`NeighborUp`, `NeighborDown`, `Received`, `Lagged`) and the send-side behaviour (a
+  broadcast into a swarm with no neighbours is accepted, delivered to nobody, and reports success) were
+  checked against iroh-gossip 0.101.0 and are pinned in §6.10.4, which now states the send seam as three
+  states including **swarm empty**. The HyParView view sizes and the PlumTree PRUNE/GRAFT behaviour stay
+  `[confirm]`.
 
 - **MLS hard cases.** Each a specific stress-test, not a design gap: external-join far-behind node
   (§7.4.2), in-place-secret-restore-never (§7.4.2), re-plant-intent-recorded-before-freeze (§7.6.3),
@@ -246,7 +261,13 @@ Footprints, heaviest first:
   §7.4), and the data-plane governance-generation stamp (§7.4.3, counter alone versus full governance head
   hash).
 
-- **Reconciliations, folded into one wire-freeze.** Two signed-encoding changes that both re-open the §4 signature proofs, so they land together, not piecemeal. Vendor-neutral naming: the `croft-*` domain-separation tags move to a `drystone-*` namespace. Hash function: the choice is now decided, BLAKE3 is the committed suite (§7 is designed on it and it matches Willow's Earthstar payload hash, tracking Willow's planned WILLAM3), with SHA-256 the legacy side §4 is proven on today. What remains open is the validation, not the choice: proving §4 out end-to-end on BLAKE3, re-deriving the §4 proofs and re-running the §9 conformance suite on it, after which §4's verified status moves from SHA-256 to BLAKE3.
+- **The canonical fact encoding (true-up T-4-4, owner decision 11).** The §4.6 MUST is now the property,
+  one valid byte sequence per fact on every node, and the form is a `[wire]` pin. dag-cbor is the reference
+  realization; the Croft client's fixed-layout envelope is a second conforming realization until the
+  `[gates-release]` pin and migrates to dag-cbor at the wire-freeze (a croft item). Which fields the
+  envelope carries is a profile pin (T-4-3).
+
+- **Reconciliations, folded into one wire-freeze.** Two signed-encoding changes that both re-open the §4 signature proofs, so they land together, not piecemeal. Vendor-neutral naming: the `croft-*` domain-separation tags move to a `drystone-*` namespace. Hash function: the choice is now decided, BLAKE3 is the committed suite (§7 is designed on it and it matches Willow's Earthstar payload hash, tracking Willow's planned WILLAM3), with SHA-256 the legacy side §4 is proven on today. What remains open is the validation, not the choice: proving §4 out end-to-end on BLAKE3, re-deriving the §4 proofs and re-running the §9 conformance suite on it, after which §4's verified status moves from SHA-256 to BLAKE3. **State of the build (true-up T-4-1, T-4-2, owner decisions 8 and 9):** the Croft client's production fold already hashes BLAKE3 and has run only the signing slice of the §9 vectors, never the fold vectors, so the re-base is under way in production code and unproven against the vectors; and brand-namespace tags are still being minted, each registered in croft's `WIRE-REGISTER.md` so the rename stays one enumerated pass.
 
 ## 5. Build work (the largest actual effort)
 
@@ -254,7 +275,29 @@ Footprints, heaviest first:
   Remaining: Stage 3 (adversarial), Stage 5 (real crypto; enactor and commit idempotence is still
   `Design`), Stages 6 through 10 (integration against real iroh and real MLS), Stage 7 (the capped-root
   soundness question in section 2 above), and Stage 8 (the bounded key-recovery primitive, stubbed at
-  §7.3.9). Building this is what turns the beam and several `Design` claims into results.
+  §7.3.9). Extending this is what turns the beam and several `Design` claims into results. The harness is
+  in-tree at `alpha/experiments/drystone-convergence` (27 tests green, gated in `smoke.yml` since
+  2026-10-27) and tests the specification's **reference** fold. A production fold also exists, in
+  `croft/core/social-tree-core` (E117 Phase 2, 2026-08-23); `EVIDENCE-MAP.md` §F carries both.
+
+- **Harness backlog, added by the 2026-10 true-up.** Three rows, each a bounded extension:
+  - *Re-earn the delivery-layer tags on the openmls stack* (T-6-8, T-6-9, owner decisions 22 and 23).
+    §6.6.1, §6.6.3, §6.6.5, the poll half of §6.7, and §6.8.3 are `Measured`, report only: their evidence
+    is the round 1 to 3 runs on mls-rs 0.55.2, whose crates are not retained. Re-run them on the reference
+    stack, including the device fan-out models §6.6.5 now enumerates.
+  - *A stage for the conflicted-subgraph closure* (T-7-6, owner decision 35). §7.5.2 requires the input set
+    closed under two relations; the harness has no stage for the second, and croft realizes only the
+    frontier half at ingest.
+  - *A stage for the stall's liveness under partition* (T-B-1, owner decision 44): the Appendix B (2)
+    obligation named in §1 above.
+
+- **Two things the fold's evidence rests on that a test does not yet pin (true-up §6.3).** The §7.3.1
+  key-1 equivalence between the tiered resolution and the production fold's replay plus projection plus
+  hard-stop rests on a module header and a test header in croft (T-7-5); §7.3.1 now states the tiers as
+  the required resolved state and names both realizations, so the equivalence wants a test of its own.
+  And the key-2 question is unresolved: whether croft's lamport is bumped past its antecedents' lamports
+  (a Lamport clock) or is a bare per-device counter, which decides whether replay order honours
+  happens-before across devices or key 2 rests on the ingest gate alone (true-up §8, item 1).
 
 ## 6. Document-set threads
 
@@ -333,7 +376,85 @@ lost. These are `needs-content` items awaiting a reasoned home in a spec §/appe
   before they harden. Source: `../../alpha/seeds/transcripts/raw/drystone-peers-rights-governance-matrix-dialogue-2026-06-24.md`
   (~38, 152–154) + `beta/CLOSED-THREADS.md`. `needs-content`, open.
 
+## 8. Threads opened or moved by the 2026-10 implementation true-up (walk of 2026-10-29 and 2026-11-06; settled items to 2026-12-22)
+
+The record is `proposed-changes-2026-10-implementation-trueup.md`, § Owner decisions. Listed here so the
+threads it opened outside the spec text are not lost; the owning repositories' items are filed there, not
+here.
+
+- **Identity flows from the persona (owner decisions 12, 13, 42).** A design thread opened outside the
+  spec, as a discovery plan: the persona is its own self-signed root, a user-generated key pair and the
+  one backup; the root signs each client credential; an external identity (a DID, an account) is mapped to
+  the root by a signed record and is a locator, never the root of standing; trust is attested by other
+  personae at their own comfort. §5.2's open seam is unchanged in the spec, and the spec says nothing
+  about directory binding. This is the home of the two grounding questions in §2 above (what binds a human
+  to a persona) and of the signing-key-to-persona binding.
+
+- **Key custody: Option A ratified (owner decision 42).** The meer is always blind and never becomes the
+  recovery role; the root is the backup. The floor the owner set is a protected archive that can be
+  exported, stored away and re-imported, carrying the root and the signed identity mappings. It is a croft
+  item at high priority, and it sharpens the total-device-loss thread in §2 above: the trust predicate
+  (Tier 2) stays open.
+
+- **The capability-mechanism track, split by issuer (T-A11, owner decision 41).** **A11a, persona-issued**
+  (one issuer, one key; revocation is the issuer deleting or rotating its own grant): Track A in fact, and
+  realized by the call grant in the published record and by the fabric camping pass; the lifetime bound of
+  each is a reachability lease declared on the profile, under T7 as settled. **A11b, Group-issued** (the
+  issuer is a quorum; revocation is a governed act that survives an authority change): open. Its only
+  evidence is the §5.10 seam, and Appendix A's prerequisite, defining Drystone's revocation needs
+  concretely, stands.
+
+- **The public regime past the confidentiality ceiling (T-11-1, owner decision 43).** §11.9.1 is kept as
+  the public-regime variant, `Synthesis`, exploratory: at scale, keep the MLS packaging and drop the
+  encryption, and move carriage to broadcast and rebroadcast. The threshold is unknown. A design thread,
+  not a settled mechanism. **Owed (2026-12-22):** the application pass gave §11.9.1 its status line and a
+  closing paragraph that states this thinking, and left the earlier two-forces text above it; rewriting
+  that text, and the §11.12 Force 1 row, to match is still to do.
+
+- **Helper realizations the reference has chosen or explored (T-6-14, T-6-15, owner decisions 28, 29).**
+  The meer is a mode of Croft's storage server (the CISS custodian queue): `Design`, not deployed; the
+  two-target shape (a group queue and a personal inbox) is `Measured` in a spike at loopback. The durable
+  history store's requirement is realized three ways, the G-hist mirror group, the PDS-repo store and the
+  CISS consumer, and a profile declares which. The G-hist mirror group's resumption-PSK binding is
+  examined by none of them (the §3 MLS hard cases).
+
+- **Device fan-out (T-6-9, owner decision 23).** §6.6.5 enumerates three models as mutually inclusive:
+  race delivery, deliver-once through the device-Group, and pull-on-wake by the §6.8.1 range query. Which
+  an implementation uses is declared on its profile; the reference has not declared one. The S4/E92 question
+  is therefore no longer which model is right but which of these an implementation runs, declared.
+
 ## Recently closed (so they are not re-opened)
+
+- **T7, the clock rule (true-up T-10-1, owner decision 39, settled 2026-12-22).** Between nodes, a time
+  is only an assertion: no node is required to agree on a wall clock or to bound another node's clock for
+  any decision that bears on Group standing, ordering, or the validity of a fact. Within a node, its own
+  clock is a private input to the mechanics of exchange, in uses that are few, declared on the profile,
+  and able to affect only whether and when the node is heard. The fabric plane may compare clocks across
+  helpers for a reachability lease, never for a Group act. The accepted text is the T7 row of §10.3; the
+  relay pass and the call grant are declared leases on the profile.
+
+- **Whose measurement a liveness window is (true-up T-10-3, owner decision 48).** Each member's device
+  counts for itself, and what it counts is observed processing epochs, never time since another member
+  last wrote. A member may propose the removal; the Group accepts or refuses under its ordinary removal
+  rules. The removal is the departure kind.
+
+- **Meer retention (true-up T-6-13, owner decision 27, settled 2026-11-29).** The meer is an optional
+  helper. Erasure at the owner-declared window is a MUST of the role; manifest release is the MAY for
+  early erasure; presence on dial-home is binary; what a returning member is told about aged-out mail is a
+  declared service level; the hold duration is readable by the client.
+
+- **Mutual expulsion: fork, not verdict (true-up T-7-4, owner decision 33).** §7.3.2 contradicted itself;
+  it now reads one way. Mutual expulsion is the canonical contradiction, both subjects project
+  `CONTESTED`, the tiebreak never applies to a §7.6.1 shape, and the two exits are a `Resolution` by the
+  Group or the fork. Which lineage a member follows after a fork is that member's local policy.
+
+- **The E12 validation set ran (true-up T-7-1, owner decision 30).** §7.6.11 is folded into §7.6.2 with a
+  grade per experiment and no longer exists as a subsection. The two mls-rs library questions are moot on
+  the reference stack.
+
+- **"Tier-0 helper holds no payload key", restated (true-up T-8-1, owner decision 36).** A Tier-0 helper is
+  blind by construction: it holds no leaf, so no key exists for it to hold. The assert-and-log line is
+  hygiene, never the proof.
 
 - **Fork-versus-recreation consequence enumeration.** Landed in §7.6.4 as a four-way comparison of a Drystone fork against a Matrix room recreation, across history, governance, membership and standing, and provenance of the split. Verified against MSC1501 (the room-upgrade tombstone and predecessor mechanism, with the continuation link being a mutable, power-level-authored pointer) and room version 12 with MSC4291 (room-id as the hash of the create event, creator holding infinite power). The load-bearing point is now precise: a Drystone fork carries full history and an intact governance chain onto every side and leaves every member whole, whereas the Matrix remedy strands prior history behind a mutable pointer, re-establishes governance from a fresh create-event root, and makes continued standing depend on re-admission by the recreator. Was flagged inline in §5.7.
 

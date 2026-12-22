@@ -7,6 +7,10 @@ verification flags pending a pass against redb's own documentation; the no-linea
 standing crash-safety risk that travels with the choice. This is the home the redb layer (open thread T25)
 is now given: the abstract pattern named the shape, this document pins the engine.`
 
+`Trued up 2026-12-22 (the 2026-10 implementation true-up, §6.3): the section "What the reference build
+runs" is new. The [confirm against redb docs] flags below are re-dated, not resolved: as of 2026-12-22 none
+has been checked against redb's documentation, and each stands as written.`
+
 ## Overview
 
 The impl layer already carries the storage *pattern* in the abstract: an authoritative tier of signed,
@@ -144,6 +148,28 @@ crash-safety evidence bites hardest. So the caveat stands as an open risk on the
 durability path, to be discharged by either primary evidence of redb's crash-safety or a node-level
 integrity check over the authoritative family — not by assuming ACID-by-design is equivalent to
 ACID-verified-under-fault.
+
+## What the reference build runs (true-up 2026-10, read 2026-10-28)
+
+The contract above was written before the Croft client existed. The true-up
+(`../../drystone-spec/proposed-changes-2026-10-implementation-trueup.md`, matrix 1.2 and §6.3) read the
+build against it. Paths are in the croft repository of the same workspace, with the true-up's line numbers.
+
+- **Five table families, not two.** The build's store carries `auth_`, `idx_`, `state_`, `meta_` and
+  `local_` (`ports/store-redb/src/tables.rs:93-215`). The two-family rule above is the boundary that must
+  hold (authoritative durable, derived rebuildable); the build keeps it and adds three families beside it.
+  Facts are stored canonical-with-signature (`tables.rs:93-98`), and the derived tier rebuilds
+  (`fold_derived.rs:983`, `prop_i3_rebuild`).
+- **MLS provider state is also in redb.** The key layer keeps its MLS state in the on-device store
+  (`ports/keylayer-openmls/src/store.rs:1-30`), which this contract did not anticipate.
+- **No iroh-blobs in croft.** The client has no iroh-blobs dependency; it records blob presence only
+  (`state_blob_presence_v1`). The rule "blobs live in iroh-blobs, never in redb" is therefore realized in
+  the storage server (CISS, `ciss-iroh/src/lib.rs:1-14`) and not yet in the client.
+- **The redb major split.** croft builds against redb 2.6.3; croft-stack and CISS build against 4.1.0.
+  The pins are declared on `../../drystone-spec/implementation-profile.md` §3.2.
+- **A crash-shaped persistence pin exists.** `a_write_survives_a_process_that_never_gets_to_clean_up`
+  (`ports/store-redb/tests/persistence_pins.rs`). It is one test of one crash shape; it does not discharge
+  the linearizability caveat above.
 
 ## Where this sits under the abstract storage pattern
 
