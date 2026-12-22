@@ -3,8 +3,9 @@
 date: 2026-12-21
 **Status: DRAFT.** Pass 1 and its gap-analysis step done 2026-12-21, the owner's Pass 1 walk
 answers applied the same day, Pass 2 done 2026-12-21, and Pass 3 done 2026-12-21: confirmed
-ready, with every owner question PHASE-GATED or ADVISORY and none BLOCKING. Next is execution
-(§ Next pass), which waits on the parent ACCEPTED. Nothing below is started. The messaging family is
+ready, with every owner question PHASE-GATED or ADVISORY and none BLOCKING. Spec alignment pass
+applied 2026-12-22 (§ Review Log). Next is execution
+(§ Next pass), which waited on the parent ACCEPTED (given 2026-12-22, parent decision 66). Nothing below is started. The messaging family is
 twelve plans (the parent, nine children, the people plan and this one); this one was written on
 2026-12-21 at the owner's direction (ledger item P1-3, answered "8": write the design plan the
 spec true-up named, as its own plan, now). It is DESIGN ONLY: its tasks produce sections of one design note, each walked with
@@ -128,7 +129,7 @@ those tasks assume. A second set of build tasks here would own the same code twi
 Direction recorded outside the spec (item 42's plan)" (`TU:94`). The spec already states the
 shape this design must fit: the principal key is its own certificate authority for its clients
 (`P2:194`, §4.5.1), a persona is one key-lineage (`P2:250, 252`, §5.2), a persona's devices form
-a lineage-restricted device-Group (`P2:764, 768`, §6.6.5), and recovery restores parent-key
+a device-Group that is lineage-restricted by default (`P2:764, 768`, §6.6.5; "by default" is load-bearing, Part 1 l.435 calls even this edge "a dial, not a fixed truth"), and recovery restores parent-key
 material and rotates the lineage forward to a fresh device key (`P2:1164`, §7.3.9, mechanism
 pending). Whether any walked
 answer should later become spec text is itself a question for the owner (IF.6), asked per
@@ -212,7 +213,7 @@ being written). It added V32 to V36. Anything not listed is unverified.
 | V33 | croft's types can already say "this device acts for that principal", and nothing uses them to put two devices under one principal. The port is `CredentialResolver::resolve(device, principal)`; its one implementation, `RegistryCredentialResolver`, is an in-memory map from a device to a set of principals, filled by `register(device, principal)`; the fold checks the pair (`author_device`, `author_principal`) of every envelope against it. Every `register` call in the session passes the same 32 bytes for both, except the one at ingest, which registers whatever pair the incoming envelope claims before the fold checks it. The registry is rebuilt at open and is not stored. So the type that carries the fact exists; what is missing is a source for the pairing other than the envelope's own claim | `croft:core/social-tree-core/src/ports/mod.rs:100-102`; `croft:core/social-tree-core/src/ports/ed25519.rs:96-140`; `croft:ports/store-redb/src/fold_derived.rs:285-290`; `croft:ffi/src/session.rs:137-144, 384-396, 716-728, 922-932` |
 | V34 | What the spec's two-phase revocation section fixes, and what it does not. Fixed: phase 1, "The moment a ban fact crosses the governance threshold and folds, every honest client MUST auto-filter the revoked party"; phase 2, the revoked party loses new content "only when the enforcing commit rolls the epoch to a fresh key it does not hold"; a group "MAY at any time force an immediate epoch roll"; between the phases the party "can still decrypt new content in that window", which "UX and governance MUST state explicitly"; a client "MUST NOT present phase 1 as cryptographic exclusion". All tagged `Design`. The section is written for a ban fact in a Group. It does not say which key authors the ban of a persona's own lost client, nor whether one act covers every Group the client is in | `P2:1507-1513` (§7.6.12, three paragraphs, read in full) |
 | V35 | The 2026-07-09 recovery experiments plan, read in full (670 lines). It is a plan of proofs, none run. It repeats the register's calls (V23) and adds, as "confirmed 2026-07-09 with the maintainer": for a lost device, the two-phase ban is reused, "reuse that mechanism, do not build a second one"; the Case 2 backup target "is pluggable" (a QR or printed sheet, a file export, a blind encrypted vault on the person's PDS), under three invariants (the store holds ciphertext only and never a decryptor; a target an attacker can copy must resist offline guessing; the backup is portable). It records one lean as "the user's stated instinct": recovery shares default to the person's own devices first, a social recovery group only on opt-in. Every other choice in it is headed "Proposal (for review)" and marked "the maintainer's call to accept or adjust"; those are proposals, not decisions. It has no case for a root that is stolen and not lost; its must-reject list covers a recovery fired "while the holder is in fact fine" and an impostor vouch | `alpha/plans/2026-07-09-proof-experiments-a11-and-recovery.md:233-274, 276-311, 345-366, 445-451, 487-536`; the spec carries the targets and invariants at `P2:1164, 1172` |
-| V36 | Three more owner answers on record that bear on questions here and decide none of them. Parent row 8, on clocks: "a device … has to consider its own local time as authoritative for its own operations … every n I want to retry this thing, that doesn't violate the principle"; the spec's clock rule itself is "held open for discussion" (`TU:120`), and the lifetime of a persona-issued capability "waits on T7" (`TU:122`). Parent row 39: the eighteen minors were "agreed", "including M0.1/M0.4 through a walked proposals document". Parent row 46: the social app is "designed as the eventual single Croft app", and the calling app retires when the one-stream plan lands calling in it | parent Decision log rows 8, 39 and 46 (`grep -n '^\| <row> \|'`); `TU:120, 122` |
+| V36 | Three more owner answers on record that bear on questions here and decide none of them. Parent row 8, on clocks: "a device … has to consider its own local time as authoritative for its own operations … every n I want to retry this thing, that doesn't violate the principle"; the spec's clock rule itself is "held open for discussion" (`TU:120`), and the lifetime of a persona-issued capability "waits on T7" (`TU:122`). Parent row 39: the eighteen minors were "agreed", "including M0.1/M0.4 through a walked proposals document". Parent row 46: the social app is "designed as the eventual single Croft app", and the calling app retires when the one-stream plan lands calling in it | parent Decision log rows 8, 39 and 46 (`grep -n '^\| <row> \|'`); `TU:120, 122`. Stale since 2026-12-22: the owner settled the clock rule that day (parent decision 68); `TU:120` and `TU:122` read held only until spec-proposals M0.2 writes the settled wording |
 
 Not verified, and carried as discovery tasks: where a key can rest on Android and whether it
 can be exported from there; what the did:webvh method requires; what connect's contract says
@@ -227,7 +228,8 @@ record holds only a register's, the true-up's or a reviewer's wording, the item 
 design note opens with this list and with the pairs shown side by side after it. Items 9 to 12
 were added by Pass 2: they were decided on 2026-07-09 and an earlier draft of this plan asked
 them again as open questions. Item 13 was added by Pass 3 from the same day's record, which
-Pass 2 had not read in full.
+Pass 2 had not read in full. Items 14 and 15 were added by the spec alignment pass of
+2026-12-22: item 14 from the spec and the true-up, item 15 from the owner's answer of that day.
 
 1. **Identity starts with a self-signed persona root.** *"the directory binding to me seems like
    a consequence of the broader client to persona assertion, and is rooted in a persona have root
@@ -265,7 +267,9 @@ Pass 2 had not read in full.
    decision 33).
 8. **Every pairing counts, with its provenance shown.** *"they are legit pairings all, even if
    they have additinal context"* (plan decision 39).
-9. **A lost device, while others remain, is not recovery: the lost client is banned.** Decided
+9. **A lost device, while others remain, is not recovery: the lost client is revoked** (the
+   register's word is "ban"; the spec's is "revoked", and in Part 2 a ban covers a whole
+   lineage, `P2:2022`, so this file says revoked outside quotations). Decided
    2026-07-09, labelled A2 and A12, in the register's wording (V23): "Case 1 (lose a device,
    others remain) = *not recovery* — the two-phase BAN of the lost client."
    (`beta/DECISIONS.md:49`). The spec carries it: the lost client "is revoked by ordinary
@@ -305,6 +309,18 @@ Pass 2 had not read in full.
     `Design`; V35). This is about where the sealed backup is kept. It does not say where the
     root rests on a phone between uses, which is question 2, and question 2 does not ask where
     a backup may be kept.
+14. **A persona needs no outside account.** "Participation **MUST** be possible on a bare
+    node" (Part 1 l.478); a persona is "a principal by virtue of its key pair" (`P2:252`); and
+    the true-up's record of the owner's direction is that "the persona is its own self-signed
+    root, not the ATProto identity; external identities are mapped to it by signed records"
+    (`TU:123`). Those are the spec's and the true-up's words. Question 17 is closed by them
+    and is not walked.
+15. **The root key is the identity; a DID is an address.** The owner, 2026-12-22: *"root key
+    is the identity, DID is an address"* (parent decision 75). True-up owner decision 13
+    stands ("DID = locator, root = standing", `TU:94`). The older sentence at `P2:510`, which
+    calls the identity "the DID", is to be corrected to the persona's root; the spec-proposals
+    plan's M0.2 writes that as a true-up entry, and this plan edits no spec text. Point a of
+    question 14 is closed by it.
 
 **Shown side by side, not reconciled.** Three pairs of decisions on record may be one design or
 two. The plan does not choose a reading. Each is put to the owner, in the question named, as
@@ -338,7 +354,12 @@ two. The plan does not choose a reading. Each is put to the owner, in the questi
   (`beta/cairn/cross-platform-identity-provenance.md:129-132`). Beside it, the later record:
   "the ATProto DID maps to the root through a did:webvh document; DID = locator, root =
   standing" (`TU:94`), and "the persona is its own self-signed root, not the ATProto identity;
-  external identities are mapped to it by signed records" (`TU:123`).
+  external identities are mapped to it by signed records" (`TU:123`). A third record reads the
+  other way, and no pass of this plan had put it beside them: "Identity is **flat, permanent,
+  cryptographic**, the DID and the rights-floor beneath it" (`P2:510`). The owner ruled on
+  2026-12-22 (item 15): the root key is the identity and a DID is an address. So point a of
+  question 14 is no longer asked; point b (asserted from both ends, or by the root's record
+  alone) still is.
 
 ## Documentation Impact
 
@@ -621,7 +642,11 @@ Added by Pass 3, common to every design task and to IF.7 and IF.8:
   `Status: DRAFT` or `Status: WALKED`. Each question has one entry that opens with a line of
   the form `Question <n> | <answer id or none> | <OPEN, ANSWERED or DEFERRED>`, followed by the
   owner's words in quotation marks and the date. One entry may read `NOT ASKED` in place of a
-  state: question 10, and only when the D1 build says yes (IF.3). An answer id is written only on an ANSWERED
+  state: question 10, and only when the D1 build says yes (IF.3). A question closed by the
+  record and not walked (question 17, § Decided already item 14) has the entry line
+  `Question 17 | none | CITED`, followed by the citations in place of an owner's quote; it
+  has no answer id and is not counted by any check that counts ANSWERED entries (agent
+  decision 23). An answer id is written only on an ANSWERED
   entry, in § 6's table, and where a later entry cites it. Decided by agent (agent decision
   19).
 - **Counting ids.** Where a check counts answer ids it counts distinct ids, with
@@ -693,6 +718,14 @@ Added by Pass 3, common to every design task and to IF.7 and IF.8:
   marked answered with the answer id. Section 2 ends with a small table headed "Items other
   plans sent here": one row per item below, with the question that covers it, its state and
   its answer id. The table is what makes the check below a plain grep.
+  Added by the spec alignment pass (2026-12-22). The section states how each answer sits
+  against the spec's eight admission rules, A1 to A8 (`P2:1802-1809`), which no task of this
+  plan cited: in particular A2 ("a member's right to return must not depend on an active
+  member paying for it", `P2:1803`) for questions 4 and 22, and A8 ("**Deposit an admission
+  fact** on the governance chain for every admission", `P2:1809`) for any path by which a
+  device or a restored client gets into a group. The check: `grep -c 'P2:180[2-9]'` over
+  section 2 of the note is at least 2, and the rows of the table for questions 4 and 22 each
+  name the A-rule their answer rests on or departs from.
   **Wiring check:** that table carries each of these strings as a row label, on a row that
   also carries a state word, so that
   `grep -cE '<string>.*(OPEN|ANSWERED|DEFERRED)'` over the note is at least 1 for each:
@@ -728,6 +761,14 @@ Added by Pass 3, common to every design task and to IF.7 and IF.8:
   different keys in croft today, as that plan's Verified Assumptions record): the entry is
   the third result of the D1 build, cited. If that build reports "two shapes that both work",
   the choice is put in this walk after question 8, with the build's result as its facts.
+  Added by the spec alignment pass (2026-12-22). The invitation row cites the spec's
+  admission rules: A1, "a **key-bound, single-use invitation artifact**" (`P2:1802`), realized
+  as an MLS KeyPackage and Welcome (`P2:1833`), and the governance fact the add emits, "who
+  invited, who committed, at what position" (`P2:2227`). The client credential row's "binds"
+  cell also states the cost the spec names for a client being its own member: other members
+  can tell which of a persona's devices sent a message (client-level metadata exposure,
+  `P2:1759`). The check: the invitation row contains `P2:1802` and the client credential row
+  contains `P2:1759`.
   **Wiring check:** the table has a row for each of: client credential, invitation, the card's
   chat section, the primary-device statement, an identity mapping, a pairing record, a
   persona-issued capability: seven rows, compared as a set of labels, so a missing row and an
@@ -766,7 +807,7 @@ Added by Pass 3, common to every design task and to IF.7 and IF.8:
   **Wiring check:** three parts, because this task also creates the note. (1) The opening
   table: IF.D1's quote check passes on it (every quote found at the lines its row cites), and
   the note's list of decided items has the same item numbers as § Decided already here, 1 to
-  13 today, compared as a set. (2) The three pairs are each present with both records quoted:
+  15 today (13 until the spec alignment pass of 2026-12-22), compared as a set. (2) The three pairs are each present with both records quoted:
   `grep -c '^- \*\*Pair [123]'` over the note is 3. (3) The count of distinct ids matching
   `IF-4\.[0-9]+` equals the number of questions 12 and 13 that read ANSWERED (2 when both
   are), the line under `## 4.` reads `Status: WALKED`, and the cell for who signs the
@@ -791,12 +832,14 @@ Added by Pass 3, common to every design task and to IF.7 and IF.8:
   **Goal:** settle what a mapping is, where it lives, and what another persona does with it,
   within whatever share of this ground the owner gives this plan in question 21.
   - **IF.5a The walk.**
-    **Changes:** section 5; walk question 21 first, then questions 14 to 17 as its answer
-    leaves them. Question 14 is put as pair 3: which stands.
+    **Changes:** section 5; walk question 21 first, then questions 14 to 16 as its answer
+    leaves them. Question 17 is closed by the record (§ Decided already item 14): its entry is
+    written `CITED` and it is shown in the walk as a fact. Question 14 is put as what is left
+    of pair 3: point a is decided (item 15, the root key is the identity), point b is asked.
     **Wiring check:** question 21's entry is the first entry of section 5 and reads ANSWERED
     before any of questions 14 to 17 does (its line comes first, and its id is the lowest
     `IF-5.` id); the count of distinct ids matching `IF-5\.[0-9]+` equals the number of
-    questions 21 and 14 to 17 that read ANSWERED; a question that question 21's answer moved
+    questions 21 and 14 to 16 that read ANSWERED, and question 17's entry reads `CITED`; a question that question 21's answer moved
     to the product-shell plan reads DEFERRED and names phase S3. What it shows if the work is
     wrong: a section that answers question 14 while question 21 is OPEN fails on the order,
     which is the case IF.5's first risk describes. Today (Pass 3): exit 2, the note does not
@@ -827,9 +870,15 @@ Added by Pass 3, common to every design task and to IF.7 and IF.8:
     (verification) the grep above.
     **Validation tier:** narrow.
 - [ ] **IF.6 What is recorded where.**
-  **Goal:** for every walked answer, one of three homes: a spec proposal (through the
+  **Goal:** for every walked answer, one of four homes: a spec proposal (through the
   spec-proposals plan's document), a croft ADR (next free number at write time; `docs/adr/`
-  holds 0001 to 0004 today), or direction that stays outside the spec in the design note.
+  holds 0001 to 0004 today), a profile row, or direction that stays outside the spec in the
+  design note. The profile row was added by the spec alignment pass (2026-12-22): "a
+  legitimate deviation is a declared attribute on the sheet, never a silent exception"
+  (`P2:1688`), and the answers to questions 9 (the invite-lapse window), 10 (the credential)
+  and 22 (the serving door and enactment for returns) each set or confirm a row the sheet
+  already has. A profile-row answer is handed to the spec-proposals plan's M0.4, which lists
+  it.
   **Changes:** section 6, a table of answer against home; walk question 18 once, then any
   answer whose home is not obvious from it.
   **Wiring check:** every ANSWERED id in sections 1 to 5 has exactly one row in the table,
@@ -839,7 +888,9 @@ Added by Pass 3, common to every design task and to IF.7 and IF.8:
   the first cell of each row of section 6's table:
   `awk '/^## 6\./{f=1} f' <note> | grep -oE '^\| IF-[1-5]\.[0-9]+' | grep -oE 'IF-[1-5]\.[0-9]+' | sort`.
   `diff` of the two is empty, the second has no repeated line (`uniq -d` prints nothing), and
-  each row's home cell is one of three words: `spec proposal`, `croft ADR`, `design note`. What
+  each row's home cell is one of four: `spec proposal`, `croft ADR`, `profile row`, `design note`;
+  and the rows for the answers to questions 9, 10 and 22, where those are ANSWERED, read
+  `profile row` or say in the row why not. What
   it shows if the work is wrong: an answer with no home appears on one side of the `diff`;
   an answer given two homes is printed by `uniq -d`. Today (Pass 3): exit 2, the note does
   not exist.
@@ -932,16 +983,26 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
    signs each client credential (decided). If it also signs invitations or mappings it is in
    use daily. The 2026-06-16 decision kept a seed "purely as a lose-all-devices backup". Options:
    rare-use only (credentials and mappings; everything daily is signed by a client), or
-   daily-use. PHASE-GATED (IF.1); gates identity-and-pairing M3.1a and M3.1d.
+   daily-use. A fact from the spec, shown in the walk (read 2026-12-22): it gives the root the
+   certifying job only. "an assertion is **authored and signed per client** ... The
+   client-to-principal binding is a credential, not key-sharing" (`P2:192`), and "the
+   principal signs each client's credential" (`P2:194`). Which of pair 1's readings stands is
+   still the owner's. PHASE-GATED (IF.1); gates identity-and-pairing M3.1a and M3.1d.
 2. **Where does the root rest on a phone?** Facts: IF.D2 part (b) says whether a hardware-backed
    key can leave the hardware; the root is "the one backup", so it must be exportable to the
    archive. Decided already and not asked: a store-and-forward helper never holds usable keys
    (item 11); where the sealed backup may be kept, and the three rules on it (item 13).
    Options: in app storage under a device-bound wrapping key; in hardware if exportable; shown
-   once as words and not stored at all between uses. PHASE-GATED (IF.1); gates
+   once as words and not stored at all between uses. Bounds from the spec, shown as facts and
+   deciding none of the options: the recovery ladder's rungs, among them "reassemble from k of
+   the persona's own nodes" (`P2:1166`), and that a backup store "**MUST** hold ciphertext
+   only and never a decryptor" (`P2:1172`). PHASE-GATED (IF.1); gates
    identity-and-pairing M3.1d and M3.5a.
 3. **What does a person see and do at first run?** A persona is made silently, or the person is
-   told they are making an identity and asked to back it up before or after. PHASE-GATED (IF.1);
+   told they are making an identity and asked to back it up before or after. A bound from the
+   spec, shown as a fact: the person's own passphrase as a second factor is what the recovery
+   ladder leans on against collusion (`P2:1170`), so a first run that never asks for one
+   forecloses that rung. PHASE-GATED (IF.1);
    gates identity-and-pairing M3.1d and the social-app plan's onboarding flow (flow 2 of its
    A0 study; that plan points at this question since its 2026-12-22 reconcile, and IF.7c carries
    the answer). Two
@@ -967,11 +1028,21 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
    each new device in an add-a-device exchange (the spec's "scanning a code, that the principal
    then attests", `P2:194`). Consequence: the first makes every device able to mint devices and
    a stolen phone a stolen persona; the second makes the first device special and its loss a
-   restore. PHASE-GATED (IF.2); gates identity-and-pairing M3.1c, M3.5b and M3.9, and whether
+   restore. Facts from the spec, added 2026-12-22 and shown beside the options. The spec's way
+   to add a device is the second: "Adding a device or a client is the deliberate, high-trust
+   act, for example scanning a code, that the principal then attests" (`P2:194`), and the
+   joining device "must prove cryptographic descent from the persona's rooting key"
+   (`P2:768`). The backup is for when every device is lost; beside the copy option stands the
+   spec's sentence that recovery "never re-materializes the whole authority as a single
+   stealable point" (`P2:1164`). A third shape exists and was not listed: the root is split
+   and can be put together "from k of the persona's own nodes" (`P2:1166`). What is left for
+   the owner is where the root rests between attestations (on one device, on each, or split
+   among them) and whether that third shape is wanted. PHASE-GATED (IF.2); gates identity-and-pairing M3.1c, M3.5b and M3.9, and whether
    M3.9's first rung moves ahead of M3.5d (that plan's open question 11).
-5. **Is a release allowed to add devices before a lost one can be banned, and how does the ban
-   reach everywhere the lost client stands?** Decided already and not asked: a lost device,
-   while others remain, is the two-phase ban of the lost client and is not recovery (item 9).
+5. **Is a release allowed to add devices before a lost one can be revoked, and how does the
+   revocation reach everywhere the lost client stands?** (Until 2026-12-22 this said "banned"
+   and "the ban"; see item 9.) Decided already and not asked: a lost device,
+   while others remain, is the two-phase expulsion of the lost client and is not recovery (item 9).
    Facts: parent decision 32 sent revocation here as work to design; the 2026-09-08 rule says
    not to offer what cannot be taken back, or to say plainly that it cannot. Two things remain.
    Part a, the release: ship added devices with no way to ban one and say so on the screen and
@@ -983,7 +1054,18 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
    mechanism (item 9); the spec's section on it is written for a ban fact that "crosses the
    governance threshold and folds" in a Group, and neither it nor the 2026-07-09 record names
    the author of the ban of a persona's own client or says whether one act covers every
-   Group. So part b is open and is not a "which stands" question. PHASE-GATED (IF.2); gates
+   Group. So part b is open and is not a "which stands" question. Narrowed by the spec
+   alignment pass (2026-12-22): the mechanism is the spec's and only its wording for a single
+   client is missing. Removal authority acts "*inside* a Group" (`P2:308`), so it is one act
+   in each Group, under that Group's own removal rule; the threshold is "counted by distinct
+   persona (by lineage), never by client: the default is 1-of-any" (`P2:428`), so by default
+   the persona's remaining client suffices; and the persona is untouched, since a ban, unlike
+   this, is lineage-wide ("Bans are lineage-scoped and cover all of a lineage's clients",
+   `P2:2022`) and "a self-authored *ban* is malformed" (`P2:1327`). The spec has no removal
+   kind scoped to one client; that gap is filed with the spec-proposals plan's document and
+   is not decided here. Part a stays the owner's, with two of the spec's sentences beside it:
+   any default delegation "**MUST** be revocable" (Part 1 l.479), and the device ring keeps
+   "the ongoing ability to cut *future* convergence" (`P2:768`). PHASE-GATED (IF.2); gates
    identity-and-pairing M3.6 (its open question 9) and delivery-engine M2.7's coverage of an
    added device.
 6. **When everything is lost, or the root is stolen: which recorded decision stands, and what
@@ -1008,6 +1090,13 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
    root. Open; the options are stated in the walk, after IF.D1's table.
    Part c, what the people who paired with the persona see after any of these (people open
    question 7 names this question as its home).
+   Facts from the spec for all three parts, added 2026-12-22: a persona is rooted in "exactly
+   one root key pair at a time" (`P2:2906`), so a new root key is a new lineage; whether it is
+   the same person is "not a lookup but an adjudication" (`P2:264`), a human judgment; and
+   the only bridge the spec gives to a fresh lineage is other people vouching for it
+   (`P2:1164-1166`). For part c, what may be shown meanwhile is bounded by true-up owner
+   decision 31 (`TU:112`): no identity state that has not been confirmed against a live
+   signal. Part a's choice stays open.
    PHASE-GATED (IF.2); gates identity-and-pairing M3.5d. It informs, and does not gate, what
    a person's row shows after their root changes: the people plan's open question 7 names
    this question as its home and is ADVISORY there, and that plan has decided that no PP task
@@ -1015,7 +1104,8 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
 7. **Who carries the rename of `DeviceId` to "client"?** True-up owner decision 10 files it as
    croft work; no plan or TODO carries it; it is 156 occurrences in 19 files by the
    identity-and-pairing plan's count. Options: one mechanical pull request before M3.1c; or the
-   design and the code keep `DeviceId` until the wire-freeze. PHASE-GATED (IF.2); gates
+   design and the code keep `DeviceId` until the wire-freeze. The rename itself is decided
+   (`TU:91`); what is asked is only who carries it and when. PHASE-GATED (IF.2); gates
    identity-and-pairing M3.1c (its open question 2).
 22. **What does a restore give back inside a group?** Added by Pass 3, and numbered last
     because question numbers are stable. It is the identity-and-pairing plan's open question
@@ -1026,6 +1116,30 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
     group again, someone already in it must add the new client, which needs the new client's
     key package to reach that person; no task in the family builds that; the archive holds the
     root, the mappings and the pairing records, and a pairing record holds no address.
+    Corrected by the spec alignment pass (2026-12-22); the three sentences above are that
+    plan's, and two of them say more than the spec does.
+    First, "can open nothing sealed before it rejoined" is true of the live message keys only.
+    The spec intends the same person to read their own earlier history by another road: a
+    member has "the history of a Group you are a member of, for the period of your membership"
+    (`P2:276`); old content returns out of band, "never re-injecting into the live MLS stream"
+    (`P2:1227`); and the spec keeps "a re-grantable archival key so a returner can read the
+    dormancy gap" (`P2:2271`). That road is not built in this family. The screen and the
+    release note say that this version does not bring earlier messages back, not that it
+    cannot be done.
+    Second, "someone already in it must add the new client" is not a fact of the design. The
+    spec makes return the member's own right: "a member's right to return must not depend on
+    an active member paying for it" (A2, `P2:1803`); "a device binding would break the
+    legitimate new-device return" (`P2:2219`). Croft's profile declares the self-service door:
+    "**B — token**", "**at-join**", and "**self-service** (returner fires its own external
+    commit)" (profile l.123-128). What is true today is narrower: no code of this family
+    issues the token that door needs.
+    So option (a) below is, in the spec's terms, declaring door C on the profile, the invite
+    door, which "surrenders self-service" (`P2:2241`); it is put to the owner in those words.
+    One more thing is asked in the same walk, as its own message: does the archive carry the
+    two things a restored device needs to let itself back in, the re-entry token ("the member
+    holds it in their own store", `P2:2227`) and "the MLS re-provision material" (`P2:1168`)?
+    The true-up says only that the archive "carries the root and the signed identity mappings"
+    (`TU:123`).
     Options, as that plan states them: (a) the second release restores the persona and the
     people only, each group is entered again by a fresh invitation from a member, and the
     screen and the release note say so; (b) getting back into groups is part of that release
@@ -1039,7 +1153,14 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
 
 8. **Which key signs an invitation?** The root (a reader needs only the root's public key; the
    root is in daily use) or a client credential (a reader checks descent; the root stays out of
-   daily use). Two more cells of IF.3's table are asked in the same walk, each as its own
+   daily use). Largely answered by the spec (read 2026-12-22), and the walk opens with it as a
+   fact: each device signs what it says with its own key, "an assertion is **authored and
+   signed per client**" (`P2:192`); a reader accepts that the device speaks for the persona
+   because "the principal signs each client's credential" (`P2:194`; true-up owner decision
+   13, `TU:94`); and the add emits "the invitation's governance fact (who invited, who
+   committed, at what position)" (`P2:2227`). So an invitation is signed by a client. What is
+   left for the owner on this cell is whether an invitation also carries an extra root
+   signature beyond what the spec requires. Two more cells of IF.3's table are asked in the same walk, each as its own
    message: who signs the primary-device statement (the cell IF.4 leaves open; spec-proposals
    open question 10), and which of the persona's keys issues a persona-issued capability (the
    issuer is decided, item 5; helpers open question 1 waits on the fact). A third cell, added
@@ -1049,15 +1170,24 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
    a second phone would not hold the root.
    PHASE-GATED (IF.3); gates identity-and-pairing M3.7a (its open question 7) and, through the
    third cell, M3.2b (its open question 14).
-9. **What makes an invitation stale?** A time limit by the inviter's own clock, single use, a
-   count, or until withdrawn; clocks are assertions in this design, so a time limit needs its
-   wording. On record, and deciding none of the options (V36): the owner's answer that a
-   device "has to consider its own local time as authoritative for its own operations"
-   (parent row 8); the spec's own clock rule is "held open for discussion" (`TU:120`), and the
-   lifetime of a persona-issued capability "waits on T7" (`TU:122`). Whether a time limit
-   stamped by the inviter and judged on the reader's device falls under the between-nodes half
-   of that rule is part of what is held open, and the walk says so.
-   PHASE-GATED (IF.3); gates identity-and-pairing M3.7a and M3.7b (its open
+9. **What makes an invitation stale?** ANSWERED BY CITATION, 2026-12-22, apart from one dial
+   the owner confirms. An invitation works once and never goes stale by a clock. It is "a
+   **key-bound, single-use invitation artifact**" (A1, `P2:1802`). "**Invite lifecycle unifies
+   with liveness rather than adding an expiry system**: a committed-but-unredeemed invite is a
+   never-active leaf, expired by the ordinary liveness-window machinery", and "any lapse is
+   denominated in epochs or governance generations, never wall-clock" (`P2:1813`). A design
+   that "Denominates any admission-relevant lifetime in **wall-clock time**" is disqualified
+   (`P2:1827`). The clock rule this question called held was settled by the owner the same day
+   (parent decision 68): between nodes a time is only an assertion, so a reader's phone never
+   judges an invitation by a date the inviter stamped. The options this question offered
+   until then, "a time limit by the inviter's own clock" and "a count", are struck; offering
+   either would be a departure from the spec, routed through the spec-proposals plan. So a
+   refusal is one of two: replayed (the single-use artifact is already used), or lapsed (the
+   invitation's seat was removed by the Group's ordinary rule, read from the folded record).
+   What the walk still asks is one thing: does the owner confirm Croft's declared dial,
+   "**ordinary liveness window** (no faster lapse)" (profile l.127)? The answer's home is a
+   profile row (IF.6).
+   PHASE-GATED (IF.3) for that dial only; gates identity-and-pairing M3.7a and M3.7b (its open
    question 6).
 10. **If a bare credential cannot carry the proof of descent, what is the credential?** Asked
     only if the build half of identity-and-pairing D1 says no. On openmls 0.8.1 a proof of
@@ -1066,7 +1196,9 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
     are results of the build. A read cannot give that result,
     so it is not IF.D2's; IF.3 does not put this question until the result is recorded (IF.3,
     Depends on), and the rest of IF.3 is walked without it. It is a wire-format choice ahead of
-    the freeze. PHASE-GATED (IF.3); gates identity-and-pairing M3.1a (its open question 3).
+    the freeze. Facts from the spec and the profile, added 2026-12-22: membership keys descend
+    "by signed credential" (`P2:184`), and Croft's sheet pins the "bare-signature credential"
+    (profile l.139), so a change of credential is a wire row on the profile (IF.6). PHASE-GATED (IF.3); gates identity-and-pairing M3.1a (its open question 3).
 11. **Who owns the format of the one card?** Its calling half belongs to connect's contract; its
     chat half is croft's. The envelope is in neither today. PHASE-GATED (IF.3); gates
     identity-and-pairing M3.2a (its open question 5).
@@ -1079,7 +1211,16 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
     (ledger, 2026-12-21). It is the first question walked, and the same question as
     delivery-engine open question 3, which points here; it stays open until IF.4's walk.
     Facts: IF.D2 part (c), the code half of delivery-engine D8, says whether today's types can
-    express it. Three options, and what each leans on:
+    express it. What the ring is, is already the spec's and is not asked (read 2026-12-22): it
+    is "an **ordinary first-order Group**" that "adds no leaf-to-leaf hierarchy" (`P2:764`),
+    its admission lineage-restricted by default (`P2:768`); "Receivers **MUST** fold by
+    following each client's lineage back to its root" (`P2:186`), and lineage is "not a
+    maintained registry" (`P2:2006`). That every member is you is "a dial, not a fixed truth"
+    (Part 1 l.435), and this plan has no question on that dial; none is added, and the note
+    records it as a dial left at its default. So what is asked is build order only. Option 1
+    below is a ring fact not derived from lineage, and if chosen it is labelled as the interim
+    non-conformance the true-up already records: croft is "non-conformant on §4.5 until the
+    lineage work lands" (`TU:93`). Three options, and what each leans on:
     Option 1, the first milestone builds a minimal ring fact of its own and the third replaces
     it. This option has to say what marks two devices as one persona while one key is both
     principal and device (V14). That is question 4 in small, asked before IF.1 and IF.2. An
@@ -1098,6 +1239,11 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
     kept this thread out of the spec (`TU:93`, `TU:94`). Options: specified now without naming a signer; specified with the signer left to
     this design; or recorded as direction, with first-joined as the default until the third
     milestone. Who signs the statement is not part of this question; it is asked in IF.3.
+    Bounds from the spec, added 2026-12-22 and shown as facts: "primary" can only be a
+    presentation and acknowledgement convention, because the ring "adds no leaf-to-leaf
+    hierarchy" (`P2:764`); and the true-up lists three ways a persona's devices receive mail,
+    "mutually inclusive, profile declares" (`TU:104`), so "the primary has it" must mean one
+    stated thing under each (the spec-proposals plan's M0.1 carries that table).
     PHASE-GATED (IF.4); gates spec-proposals M0.1 (its open question 10).
 
 **IF.5, external identities**
@@ -1105,7 +1251,10 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
 14. **What is a mapping, and where does it live?** Decided already and not asked: mappings ride
     in the archive (item 3); custody of the atproto rotation key is pluggable (item 12). The
     rest is pair 3 of § Decided already, and the owner is asked only which stands, or whether
-    they are one thing, on two points. Point a: is the root itself a did:webvh identity with an
+    they are one thing, on two points. Point a is DECIDED, 2026-12-22 (§ Decided already item
+    15; parent decision 75): *"root key is the identity, DID is an address"*. The root is a
+    keypair, and a did:webvh document is one address that points at it. It is kept below as
+    it was asked. Point a: is the root itself a did:webvh identity with an
     address of its own (2026-06-20, and decision A9 of 2026-07-09), or a keypair that a
     did:webvh document points an account at (`TU:94`)? Point b: is a mapping asserted from both
     ends, the account naming the root and the root naming the account (A9's reasoning home), or
@@ -1119,9 +1268,18 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
     section is versioned and holds no entries until this answer).
 15. **What does "attested at the comfort level of other personas" become in the product?**
     People open question 8 names this question as its home. Whether it is walked here or in the
-    product-shell plan's phase S3 depends on question 21. A
-    person marks a contact as verified; a pairing by scan counts as attestation and a typed
-    code does not; or nothing is shown until there is a use for it. PHASE-GATED (IF.5). It
+    product-shell plan's phase S3 depends on question 21. Reworded by the spec alignment pass
+    (2026-12-22). The options this question offered, "a person marks a contact as verified"
+    and "a pairing by scan counts as attestation and a typed code does not", are struck,
+    because no mark may read as the system having verified a person. Trust signals "**MUST**
+    be graded, **MUST** be indexed by purpose ("trusted for *what*"), and **MUST NOT** be
+    treated as automatically transitive or as an automatic grant" (Part 1 l.172-173); the spec
+    avoids "personhood-verified" (`P2:228`); "to *recognize* is to decide to *treat as*, never
+    to *verify*" (`P2:2948`); and a scan "**binds existing trust to a key**" (Part 1
+    l.166-167). What is asked: whether any mark is shown at all, and for which purposes.
+    Whatever is shown is worded as the person's own act ("you paired with Ben in person on
+    this phone"), with how the pairing happened shown as context; or nothing is shown until
+    there is a use for it. PHASE-GATED (IF.5). It
     informs, and does not gate, the people plan's row (its open question 8 is ADVISORY, PP.2a
     "shows provenance as recorded and claims nothing about attestation", and no PP task waits,
     V29) and the social-app plan's people view (A4); the answer is carried by IF.7a and
@@ -1131,8 +1289,13 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
     also cross-references to people open question 4 on mute; the connections plan stays PARKED
     as the calling-side rule by the owner's P1-2 answer). Options: the
     mapping is what relates them; or calling keeps its own list keyed by account until then.
+    A bound from the spec, shown as a fact: relating a key to a person is "not a lookup but an
+    adjudication" (`P2:264`), so a mapping the rule reads is one a person recorded.
     PHASE-GATED (IF.5); gates connections C6c.
-17. **Is a persona allowed to have no external identity at all?** The standing principle says
+17. **Is a persona allowed to have no external identity at all?** ANSWERED BY CITATION,
+    2026-12-22: yes (§ Decided already item 14; Part 1 l.478, `P2:252`, `TU:123`). It is not
+    walked; its entry in the note reads `CITED`. Every feature that reads a mapping therefore
+    states its behaviour without one. As it stood: The standing principle says
     no central authority is required. If yes, every feature that reads a mapping needs its
     behaviour without one. On record, and shown in the walk as facts: the persona "is its own
     self-signed root, not the ATProto identity" (`TU:123`); the family's end goal is two phones
@@ -1140,7 +1303,7 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
     account of any kind today (the helpers plan's open question 1); and the people plan builds
     its projection "for a person with a pairing and no external identity". No sentence of the
     owner's says in so many words that a persona may have none for good, which is why this is
-    still asked. PHASE-GATED (IF.5). It informs, and does not gate, people PP.1a and PP.3:
+    still asked. (Was PHASE-GATED, IF.5.) It informs, and does not gate, people PP.1a and PP.3:
     that plan has decided that no PP task waits on it (V29), and its open question 6 is the
     one that waits on this answer.
 
@@ -1278,6 +1441,11 @@ Decided by agent (listed so the owner can override):
 22. Decided by agent (Pass 3): a spec chapter is written `Part 2 §N` in the design note and
     the note has no dotted heading, because the site build tries the note's own numbered
     headings before the spec's, and a bare whole number would link to the note in silence.
+23. Decided by agent (spec alignment pass, 2026-12-22): a question the record already answers
+    is not walked and gets no answer id; its entry in the note reads `CITED` with the
+    citations, because an answer id stands for the owner's quoted words and a citation is not
+    one. Today that is question 17 only. Question 9 keeps an ordinary entry, because one dial
+    of it is still walked.
 
 ## Review Log
 
@@ -1744,6 +1912,53 @@ edited. No design question was answered.
   gates on answer ids; and the disagreement above on who walks its question 13.
 - people: the "Still disagreeing" line of its Pass 3 entry can be closed.
 
+### Spec alignment pass — 2026-12-22
+
+Applied by a fresh agent from the worktree file `ALIGNMENT-ITEMS.md` (items AL-1 to AL-59 and
+its minor rows) under the owner's instruction of 2026-12-22 (parent decision 69), and from the
+owner's answer on AL-32 the same day (parent decision 75). Every spec line cited was opened
+and its words confirmed before it was written here. No task id and no question number
+changed; no owner quote in § Decided already was reworded; no spec file was edited.
+
+- AL-3 and minor row 18: V36 marked stale; question 9 no longer says the clock rule is held.
+- AL-17: question 15 reworded; the two "verified" options struck.
+- AL-19: question 13 gains the spec's bounds on "primary".
+- AL-23: question 9 answered by citation; the time-limit and count options struck; what is
+  left is the owner's confirmation of the declared dial.
+- AL-25: questions 1, 8 and 10 state the spec's answer (devices sign; the root certifies).
+- AL-26: IF.2 and IF.3 cite the admission rules A1 to A8, each with a check.
+- AL-27: question 22, "can open nothing sealed before it rejoined" scoped to live-plane keys.
+- AL-28: question 4 gains the spec's add-a-device path, the cite beside the copy option, and
+  the third shape.
+- AL-29: item 9 and question 5 say "revoked"; question 5 part b narrowed to the missing
+  client-scoped removal kind, which is filed with the spec-proposals plan.
+- AL-30: question 22, the "someone must add the new client" fact corrected; option (a) named
+  as declaring door C.
+- AL-31 and minor row 14: question 12 (what the ring is, is the spec's; option 1 labelled an
+  interim non-conformance); "by default" restored in Reasoning.
+- AL-32 (parent decision 75): § Decided already item 15; pair 3 gains P2:510 and the ruling;
+  point a of question 14 marked decided.
+- AL-33: question 6 gains the spec's facts on a new root.
+- AL-34: question 17 closed by citation; § Decided already item 14; the `CITED` entry form
+  (agent decision 23); IF.4's and IF.5a's checks updated.
+- AL-36: question 22 asks whether the archive carries the token and the re-provision material.
+- AL-57: IF.6 has four homes; `profile row` added, with its check.
+- Minor rows 15 to 17: question 7 (the rename is decided); questions 2, 3 and 16 gain bounds;
+  the device-group trust dial is noted in question 12, and IF.3 names the correlation cost.
+
+Not applied, and why:
+- AL-28: the two reports differ on how firmly the spec rules out copying the root to a second
+  device. The copy option is kept and shown with `P2:1164` beside it; it is not struck.
+- Minor row 17 asks for a question on the device-group trust dial. Question numbers are the
+  owner's walk; no question is added. The dial is recorded as a fact in question 12.
+- V28 to V36 and earlier Review Log entries are dated records and are left, except the one
+  note on V36.
+- The disagreement recorded on 2026-12-22 about which plan walks question 22 is untouched.
+
+Awaiting the owner: nothing from the items first held. From this pass, inside the walks that
+already exist: the dial of question 9, what is left of questions 5, 8, 13, 15 and 22, and
+point b of question 14.
+
 ## Execution Log
 
 (empty)
@@ -1766,10 +1981,12 @@ Paste: `/phase-plan execute /Users/cpettet/git/chasemp/CroftC/worktrees/drystone
 - **Before the first task starts:**
   1. The parent plan is ACCEPTED (its M0.6). Every task here waits on it, Phase 0 included
      (ledger P1-1, "12"). This is the only thing that blocks the start, and it is the
-     parent's question, not one of this plan's.
+     parent's question, not one of this plan's. Met 2026-12-22 (parent decision 66).
   2. Pull requests discovery 89 and croft 39 are merged, so the plan and its siblings are on
      main.
-  3. No owner question of this plan is BLOCKING. Questions 1 to 18, 21 and 22 are PHASE-GATED,
+  3. No owner question of this plan is BLOCKING. Since the spec alignment pass of 2026-12-22
+     question 17 is closed by citation, question 9 is narrowed to one dial, and point a of
+     question 14 is decided. Questions 1 to 16, 18, 21 and 22 are PHASE-GATED,
      each by the walk that asks it; question 20 is ADVISORY; question 19 is settled by agent
      decision and open to the owner's override at the start of the first walk.
 - **Order of the first tasks:**
@@ -1784,7 +2001,8 @@ Paste: `/phase-plan execute /Users/cpettet/git/chasemp/CroftC/worktrees/drystone
   5. IF.7 for section 4 (delivery-engine open question 3, spec-proposals open question 10).
   6. IF.D3 may run at any point before IF.5a. Then IF.1a, IF.1b, IF.2, IF.3, IF.5a, IF.5b,
      IF.6, each followed by its IF.7 run, and IF.8.
-- **Locked decisions:** § Decided already, items 1 to 13; the owner's choice that this is its
+- **Locked decisions:** § Decided already, items 1 to 15; parent decisions 68 (the clock rule)
+  and 75 (the root key is the identity); the owner's choice that this is its
   own design-only plan (ledger P1-3, "8"); that every task here waits on the parent ACCEPTED
   (P1-1, "12"); that the people plan is the home of the social graph and the connections plan
   stays PARKED (P1-2); the parent's decisions 8, 16, 17, 27, 30, 32, 33, 39, 40 and 46; the
@@ -1794,7 +2012,7 @@ Paste: `/phase-plan execute /Users/cpettet/git/chasemp/CroftC/worktrees/drystone
 - **Open items:** the owner's questions, by the task that walks each (§ Open Questions has the
   full text): IF.4 walks 12 and 13; IF.1a walks 1 (pair 1), 2 and 3; IF.2 walks 4, 5, 6 (part
   a is pair 2), 7 and 22; IF.3 walks 8 (with three extra cells), 9, 10 (only if the D1 build
-  says no) and 11; IF.5a walks 21 first, then 14 (pair 3), 15, 16 and 17; IF.6 walks 18;
+  says no) and 11; IF.5a walks 21 first, then 14 (point b of pair 3), 15 and 16 (17 is closed by citation); IF.6 walks 18;
   question 20 is ADVISORY. Agent decisions 1 to 22 are open to override; 18 to 22 are new in
   Pass 3. The items "for other plans" in the Pass 2 and Pass 3 entries are not made in those
   files by this plan. One item from the reconcile of 2026-12-22 is the main session's to
