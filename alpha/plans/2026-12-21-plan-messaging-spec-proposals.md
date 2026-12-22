@@ -575,7 +575,7 @@ the client. (The release preconditions the unsplit M0 also settled are task M0.5
     dots in the number are unescaped in the pattern. The hand read covers those.
   - **Validation:** narrow (a document). The owner's walk is the validation; the reference loop
     and the three reads are the mechanical floor.
-- [ ] **M0.2 T7, the settled wording written into the true-up** (titled "the held draft
+- [x] **M0.2 T7, the settled wording written into the true-up — ✅ DONE 2026-12-22** (§ Execution Log) (titled "the held draft
   verbatim" until the owner settled item 39 on 2026-12-22). *Probe:* M0.2 writes the settled
   wording into the true-up word for word (parent decision 68; the ledger):
   "Not require nodes to agree on a wall clock, or one node to bound another's clock (its
@@ -1618,7 +1618,31 @@ Awaiting the owner: none of the five items first held (each is decided). From th
 
 ## Execution Log
 
-(empty; nothing is started)
+- **2026-12-22, M0.2, before any edit.** The four reads on the true-up as it stood:
+  `grep -c '^39\. .*held open'` printed 1; `grep -c '^Since the walk'` printed 0; the narrow
+  grep returned 7 lines (8, 76, 120, 122, 134, 138, 1234); the wide sweep returned 19 lines.
+  All four match the figures of 2026-12-21, so nobody had edited the true-up since.
+- **2026-12-22, M0.2, D4 for the two entries it adds.** `grep -o '^#### T-5-[0-9]*'` ends at
+  T-5-3 and `grep -o '^#### T-10-[0-9]*'` at T-10-2, so the entries are T-5-4 and T-10-3
+  (owner decisions 47 and 48).
+- **2026-12-22, M0.2, after the edit.** `grep -c '^39\. .*held open'` prints 0;
+  `grep -c '^Since the walk'` prints 1; the narrow grep returns l.76 and nothing else (the
+  walk's tally, left as written). The wide sweep returns 23 lines, each opened: l.8, 82, 122,
+  124, 138, 142, 1040, 1041, 1227 and 1242 say settled or closed; l.48, 50, 51, 235, 1024,
+  1026, 1032, 1037, 1079, 1217 and 1226 are the walk's own record or proposal text, left as
+  written (l.1226 is followed by the line that closes it); l.76 is the tally; l.1324 is a
+  pointer row that is not about the open state. Item
+  39 carries all twelve line numbers and both duration uses (each `grep -c 'l\.<n>\b'` over
+  the item's line prints 1). Item 48 carries "observed processing epochs" and "departure".
+  Item 47 carries `l.510` and the owner's sentence. The Part 2 sweep for "wall-clock",
+  "wall clock" and "timestamp" found six more lines that state the rule (l.196, 876, 1044,
+  1046, 1182, 1525), now listed in item 39 as left unchanged. No spec file other than the
+  true-up was edited.
+- **2026-12-22, a rule for everything this plan writes** (parent decision 77), the owner:
+  *"the protocol spec should not be read as just an announcement of some speciic params our
+  reference implementation has, nor is any ref impl going to be the final word on the spec"*.
+  Entries state the mechanism and the kinds of setting; Croft's figures go on the profile
+  sheet (M0.4) as what this implementation declares.
 
 ## Next pass
 
