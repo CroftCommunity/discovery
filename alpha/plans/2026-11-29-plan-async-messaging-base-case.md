@@ -2,7 +2,8 @@
 
 date: 2026-11-29 (walked with the owner the same day; seven grounding sweeps over the workspace)
 **Status: DRAFT for owner review (revised 2026-12-21, independent review folded; index check of
-the family done 2026-12-21, and the owner's walk answers of the same day applied, § Review Log).**
+the family done 2026-12-21, and the owner's walk answers of the same day applied; reconciled
+with the children after their third pass, 2026-12-22, § Review Log).**
 Nothing below is started. This file is the family's
 INDEX: by the owner's choice of 2026-12-21 it is checked for agreement with its children and is
 not run through the phase-plan flow's three passes; the other eleven plans of the family are (the
@@ -16,7 +17,8 @@ The independent review (`REVIEW-async-messaging-independent-2026-11-29.md`, besi
 file) was walked with the owner item by item on 2026-11-30 and 2026-12-21; every answer is
 verbatim in the worktree ledger (`CroftC/worktrees/drystone-apply/ROADMAP-DECISIONS.md` § Independent
 review walk) and summarised in § Decision log rows 14–40; the flow and walk answers of 2026-12-21
-are rows 52–63. The review's `PLAN:nnn` line citations
+are rows 52–63, and the owner's answers of 2026-12-22 on branch protection and on merging are
+rows 64 and 65. The review's `PLAN:nnn` line citations
 refer to this file as it stood at `438e0c6`. Grounding sweeps are in the worktree
 (`grounding/*.md`, `grounding/review-2/A–H`) until this plan lands, then in this file's citations
 only. "Plan decision N" below means this file's § Decision log; "true-up decision N" means the
@@ -180,10 +182,11 @@ worst cases, and confirmed once in real time.
 | 5 | M2 real copies and first phones | stable port and local announcement, restart and address-change recovery, local take-back, the first two-phone absence run, first release |
 | 6 | M3 identity and pairing | gated on the walked draft of the "identity flows from the persona" plan (family row 12, written 2026-12-21, design only; row 58); the one card; the invite decision table; the ring on hardware |
 | 7 | M4 phones in the real world | the cellular leg that needs no helper, the hotspot rung, seven on the desk, time checks by clock with one confirmation each |
-| 8 | M5 helpers | ADR for relay in the social transport; the cellular leg with our relay as meeting point only, beside the relay work of M5.1 (row 60); helper-on variants beside the helpers-off gate |
+| 8 | M5 helpers | ADR for relay in the social transport; the cellular leg with our relay as meeting point only (helpers M5.1f), beside the relay work of M5.1 (row 60); helper-on variants beside the helpers-off gate |
 
 MR and MH do not depend on each other and run side by side (phones and laptop); MR's wake numbers
-feed the rig's wake model (test-rig M1.1 and M1.2b) when they exist. Three places where this order
+feed the rig's wake model (test-rig M1.2c, the part that takes the measured numbers in; it does
+not gate MH's exit) when they exist. Three places where this order
 did not close were put to the owner and are answered (2026-12-21): what may start before ACCEPTED
 (open question 16, row 56: looking may start, building waits); the rig's exit against M1 (17,
 row 61: MH exits with the invariants checkable today, and M1 gates on MH's exit so defined); and
@@ -279,14 +282,17 @@ deliverables, all in M1 except where noted, none retrofitted:
    scenario; `behavior-scale-methodology.md:113-139` already says scenarios double as UX repro
    cases with Export/Import. (M4 onward.)
 
-Carriers, by task id (index check, 2026-12-21): item 1 and item 2's command are delivery-engine
-M1.7; item 3's fixture stores and the queue table's register entry are delivery-engine M1.8, and
-the pairing blob v3's register entry belongs to identity-and-pairing M3.2, which does not yet name
-it (handed to that plan); item 4 is test-rig MH.8; item 5's round trip is delivery-engine M1.7b
-with the scenario export and import of test-rig M1.1d. Two parts have no carrier and are open
-question 20: item 2's "a command a user can run from the app" (no social-app task draws it), and
-item 5's file format between the diagnostics export and the scenario import, with the M4 task
-that would turn a phone bug into a fixture.
+Carriers, by task id (index check, 2026-12-21; parts named by the reconcile of 2026-12-22): item
+1 and item 2's command are delivery-engine M1.7a, and the harness's run of the replay on every
+scenario is delivery-engine M1.7c; item 3's fixture stores and the queue table's register entry
+are delivery-engine M1.8, and the pairing blob v3's register entry is identity-and-pairing M3.2a,
+which names it in its changes and write-set; item 4 is test-rig MH.8; item 5's round trip is
+delivery-engine M1.7b (the export format is M1.7a's and the importer is M1.7b's, living in the
+harness crate), beside the scenario export and import of test-rig M1.1d. Two parts have no
+carrier and are open question 20: item 2's "a command a user can run from the app" (no
+social-app task draws it; social-app open question 10 holds the hand-off), and the step that
+turns a phone's diagnostics export into a T1 scenario, with the M4 task that would make a phone
+bug a fixture (test-rig open question 3).
 
 ---
 
@@ -300,12 +306,15 @@ resolves. This file keeps what is common to all of them.
 
 Since the split, each child went through the phase-plan flow's first pass (2026-12-21). No id was
 renamed. Tasks whose write-set exceeded three files were split into lettered parts under the same
-id (M1.3a, M0.5a … M0.5i, and so on), and these ids are new: MR.Pa–MR.Pd (the probe app, its
-runbook and the table script) and MR.9 (close-out) in real constraints; M4.3a (the foreground
+id (M1.3a, M0.5a … M0.5i, and so on), and these ids are new: MR.Pa–MR.Pf (the probe app, its
+runbook and the table script, and since the second pass the shared library's road to the probe
+and the filtered-extract rule of row 62) and MR.9 (close-out) in real constraints; M4.3a (the foreground
 service and battery-exemption mechanism that M4.3 measures) and MC (close-out) in the delivery
 engine; M3.10, M5.6, A6 and C7 (close-outs) in identity, helpers, the social app and the social
 graph; each plan also carries its own discovery tasks, numbered D1 onward per plan, so a
-discovery task is always cited with its plan's name ("test-rig D3").
+discovery task is always cited with its plan's name ("test-rig D3"). Three plans number theirs
+otherwise: the people plan PP-D1 to PP-D4, the persona-identity plan IF.D1 to IF.D3, and the
+connections plan P0.1 to P0.8.
 
 Two plans were added on 2026-12-21 by the owner's walk answers, each with its own first pass, so
 the family is twelve plans. The people plan (row 11 below; tasks PP.1a, PP.1b, PP.2a, PP.2b, PP.3,
@@ -313,20 +322,27 @@ PP.4) is the home of the social graph for messaging (row 57; ledger item P1-2). 
 persona-identity plan (row 12 below; tasks IF.1 to IF.8, discovery tasks IF.D1 to IF.D3) is the
 design the identity work builds from (row 58; ledger item P1-3), design only.
 
+All eleven children have been through the flow's three passes (2026-12-21, evening; ledger
+§ "State: ALL THREE PASSES DONE"). Every one stays DRAFT, or PARKED, until M0.6. The State
+column below gives each child's verdict from its third pass, as the ledger and the child's own
+Status line state it on 2026-12-22. No task id was renamed by the passes; more tasks were split
+into lettered parts under the same id, and a State cell names a range of parts only where a
+sentence of this file cites one of them.
+
 | # | Plan | Repo | File | Serves | State |
 |---|---|---|---|---|---|
 | 1 | Parent (this file) | discovery | `alpha/plans/2026-11-29-plan-async-messaging-base-case.md` | all | DRAFT |
-| 2 | Spec proposals | discovery | `alpha/plans/2026-12-21-plan-messaging-spec-proposals.md` | M0.1–M0.4 | DRAFT |
-| 3 | Real constraints | croft | `plans/2026-12-21-plan-real-constraints.md` | MR | DRAFT |
-| 4 | Test rig | croft | `plans/2026-12-21-plan-test-rig.md` | MH, and M1.1, M1.2, M2.2 (the scenario runner, the clock and RNG ports, `croft-peer`) | DRAFT |
-| 5 | Delivery engine | croft | `plans/2026-12-21-plan-delivery-engine.md` | M1, M2, M4, except M1.1, M1.2 and M2.2 | DRAFT |
-| 6 | The social app | croft | `plans/2026-12-21-plan-social-app.md` | every milestone with a screen | DRAFT, walked 2026-12-21 (decisions 45–51) |
-| 7 | Connections (the calling-side rule) | croft | `plans/2026-10-07-plan-connections-core.md` | atproto follows between DIDs and mute, the rule the calling side reads; not the home of the messaging graph (row 57) | PARKED 2026-10-27 and stays parked; first pass and gap analysis re-run 2026-12-21. It meets the people plan when a persona and an atproto account are linked, at which point its rule is read by, or folds into, the people plan |
-| 8 | Identity and pairing | croft | `plans/2026-12-21-plan-identity-and-pairing.md` | M3 | DRAFT |
-| 9 | Release path | croft | `plans/2026-12-21-plan-release-path.md` | M0.5 and every release | DRAFT |
-| 10 | Helpers | croft | `plans/2026-12-21-plan-helpers.md` | M5, including the cellular leg with our relay as meeting point (row 60) | DRAFT |
-| 11 | People | croft | `plans/2026-12-21-plan-people.md` | the home of your graph: who you have paired with, how a person is added and removed, what the connection grants; M2 (the simple people list) and M3 (the full people view); PP.1 to PP.4 | DRAFT, new 2026-12-21 (row 57) |
-| 12 | Identity flows from the persona | discovery | `alpha/plans/2026-12-21-plan-identity-flows-from-the-persona.md` | the gate on M3 (identity-and-pairing M3.1 waits on its walked draft); the ring questions of M1; IF.1 to IF.8, IF.D1 to IF.D3 | DRAFT, new 2026-12-21, design only (row 58) |
+| 2 | Spec proposals | discovery | `alpha/plans/2026-12-21-plan-messaging-spec-proposals.md` | M0.1–M0.4 | DRAFT; three passes done 2026-12-21. Ready after ACCEPTED; no BLOCKING question (its question on waiting was answered by row 56) |
+| 3 | Real constraints | croft | `plans/2026-12-21-plan-real-constraints.md` | MR | DRAFT; three passes done 2026-12-21. Ready: looking may start now (MR.0 and the measurements that need no probe app, row 56); the probe parts MR.Pa to MR.Pf wait on ACCEPTED. No BLOCKING question (its two were answered by rows 56 and 62) |
+| 4 | Test rig | croft | `plans/2026-12-21-plan-test-rig.md` | MH, and M1.1, M1.2, M2.2 (the scenario runner, the clock and RNG ports, `croft-peer`) | DRAFT; three passes done 2026-12-21. Ready after ACCEPTED; no BLOCKING question. Parts cited here: M1.1a to M1.1e (M1.1d the export and import), M1.2a to M1.2c (M1.2a the ports, their ADR and the lint; M1.2c takes in MR's numbers), MH.8a to MH.8c (MH.8b the social app's call) |
+| 5 | Delivery engine | croft | `plans/2026-12-21-plan-delivery-engine.md` | M1, M2, M4, except M1.1, M1.2 and M2.2 | DRAFT; three passes done 2026-12-21. Ready after ACCEPTED and the test rig's exit; no BLOCKING question. Parts cited here: M1.7a to M1.7c, M1.13a to M1.13d, M2.1a to M2.1d, M2.6a to M2.6c (M2.6c is the real tag), M2.7a to M2.7d, M4.3a and M4.3b |
+| 6 | The social app | croft | `plans/2026-12-21-plan-social-app.md` | every milestone with a screen | DRAFT, walked 2026-12-21 (decisions 45–51); three passes done 2026-12-21. Ready to begin at its D1, D2 and A0 after ACCEPTED; no BLOCKING question |
+| 7 | Connections (the calling-side rule) | croft | `plans/2026-10-07-plan-connections-core.md` | atproto follows between DIDs and mute, the rule the calling side reads; not the home of the messaging graph (row 57) | PARKED 2026-10-27 and stays parked; three passes done 2026-12-21. Not ready: its questions 8 and 9 are BLOCKING, and matter only if the owner revives it. It meets the people plan when a persona and an atproto account are linked, at which point its rule is read by, or folds into, the people plan |
+| 8 | Identity and pairing | croft | `plans/2026-12-21-plan-identity-and-pairing.md` | M3 | DRAFT; three passes done 2026-12-21. Ready to start its discovery tasks and M3.7e only, after ACCEPTED; eleven parts are named not ready in its own Review Log; no BLOCKING question. Parts cited here: M3.2a to M3.2c (M3.2a carries the pairing blob's register row), M3.3a to M3.3c |
+| 9 | Release path | croft | `plans/2026-12-21-plan-release-path.md` | M0.5 and every release | DRAFT; three passes done 2026-12-21. Ready after ACCEPTED; no BLOCKING question (its question on waiting was answered by row 56) |
+| 10 | Helpers | croft | `plans/2026-12-21-plan-helpers.md` | M5, including the cellular leg with our relay as meeting point (row 60; its M5.1f) | DRAFT; three passes done 2026-12-21. Not ready as a whole: its question 9 is BLOCKING for M5.2c, and every task waits on ACCEPTED, on M4.7 and on its own discovery tasks |
+| 11 | People | croft | `plans/2026-12-21-plan-people.md` | the home of your graph: who you have paired with, how a person is added and removed, what the connection grants; M2 (the simple people list) and M3 (the full people view); PP.1 to PP.4 | DRAFT, new 2026-12-21 (row 57); three passes done 2026-12-21. Ready in part: PP.1a and PP.1b wait only on their named gates; PP.2 is blocked on its question 9 (BLOCKING); PP.3 cannot be executed until its questions 1 and 2 are answered |
+| 12 | Identity flows from the persona | discovery | `alpha/plans/2026-12-21-plan-identity-flows-from-the-persona.md` | the gate on M3 (identity-and-pairing M3.1 waits on its walked draft); the ring questions of M1; IF.1 to IF.8, IF.D1 to IF.D3 | DRAFT, new 2026-12-21, design only (row 58); three passes done 2026-12-21. Ready after ACCEPTED; every owner question is walked inside its own tasks and none is BLOCKING |
 
 In every child, each milestone carries: the principle; goal; grounding (HAVE / PLANNED / SPEC SAYS /
 PRACTICALS VS PROTOCOL, cited); tasks as `- [ ]` with **Probe / Success / Disposition / Gates**;
@@ -371,14 +387,18 @@ header. A decision is recorded once, here, and cited by row from the children.
      Both are discovery or tracking edits and are done here; the release-path plan names the
      second as outside its write-set.
   2. SHARED-CODE and DECISIONS rows are written by the task that copies or reuses the code: the
-     reconciler's ideas by delivery-engine M1.13, CISS's SimClock by test-rig M1.1 or M1.2. M0.7
-     only confirms the rows exist before those tasks close.
+     reconciler's ideas by delivery-engine M1.13a (a register row and a TODO if it ports the
+     reconciler). CISS's SimClock is read by test-rig M1.2a's ADR and nothing is copied, so that
+     part owes no SHARED-CODE row and opens one pointer line in the workspace's DECISIONS
+     instead. M0.7 only confirms the rows exist before those tasks close.
   3. SUPPLY-CHAIN obligations are named in the task that adds the dependency (identity D3 and D6
-     for the QR, argon2 and BIP39 libraries; delivery M2.1 for local discovery; test-rig MH.8 for
-     the tracing layer).
-  4. The ENFORCEMENT matrix's social section: whether the calling matrix widens or chat gets its
-     own is decided by delivery-engine D10 and identity-and-pairing D7, not here; the rows are
-     written by the tasks that add each refusal.
+     for the QR, argon2 and BIP39 libraries; delivery M2.1b, decided by its D9, for local
+     discovery; test-rig MH.8a, by its D6, for the tracing layer, which that plan reads as
+     adding no new crate).
+  4. The ENFORCEMENT matrix's social section: delivery-engine D10 is answered (its third pass):
+     chat gets a matrix of its own, croft `docs/ENFORCEMENT-SCENARIOS-social.md`, with its own
+     walker, and identity-and-pairing D7 reads that finding and does not decide it again. The
+     rows are written by the tasks that add each refusal (delivery-engine M1.9 and M2.7b among them).
   5. "Every device task below" now means every device task in the children. Checked 2026-12-21:
      the real-constraints plan tags each task; the delivery-engine, identity and test-rig plans
      tag some; the helpers and release-path plans tag none, and delivery M2.7d, helpers M5.1e and
@@ -387,7 +407,10 @@ header. A decision is recorded once, here, and cited by row from the children.
      a tag that follows a backtick, so in the children every tag is written bare, never inside a
      code span (this file's own mention above is a description of the syntax, not a tag, and
      stays quoted). The counts in this row are as read before that change; M0.7 reads the
-     children again when it runs.
+     children again when it runs. Read again 2026-12-22, after the third pass, counting tags
+     written bare: delivery engine 8, helpers 7, social app 7, identity and pairing 4, test rig
+     2, real constraints 14; release path, people and connections none. No tag in a code span is
+     left in the delivery-engine, helpers, identity, social-app or test-rig plans.
   *Depends on:* M0.6. *Done when:* rows 1–5 are each either done or cited from the child task
   that carries them, checked by reading the children at the time, not from this list.
 
@@ -478,6 +501,8 @@ header. A decision is recorded once, here, and cited by row from the children.
 | 61 | 2026-12-21 | ledger P1-8: the rig's exit against M1 | `Accept all as recommended"` (as row 59) → the test rig finishes with the invariants checkable today; each M1 task that builds code an invariant checks adds that invariant and its must-catch fixture in the same task. M1 gates on MH's exit so defined | as decided |
 | 62 | 2026-12-21 | ledger P1-9: what may be published from the owner's personal Pixel in the public repository | `Accept all as recommended"` (as row 59) → only a filtered extract (the probe app's own rows and whole-device totals), with times relative to the start of the run; never the raw battery dump. Decided by agent, stated in the ledger: the same rule for the Samsung's dumps. Carried by the real-constraints plan; no other plan of the family reads phone data into the repository | as decided |
 | 63 | 2026-12-21 | carried items from the second-pass vetting (decided by agent, stated to the owner for override) | device tags are written bare, never in a code span; every release task uses the dry-run tag form `croft-social-dry-v<versionName>-rc.<N>`; "MR's results file" is the Measured tables in croft `docs/PLATFORM-POSTURE.md`; the primary-device question lives in the persona-identity plan; helpers M5.3's wiring check is one that reads the profile; the new proposals document's entries are cited "proposals decision P-n" | — |
+| 64 | 2026-12-22 | the family-wide question: croft `main` has no branch protection and no rulesets, so a red check stops no merge. Turn protection on, or reword every "cannot merge" promise (asked 2026-12-21; ledger options 9, 10, 11) | "sure, I'm fine w/ turning on branch protection, but it's just us for now so it's not a huge deal" → reading: protection is ON for croft `main` for the code checks `gate`, `core-purity` and `ports-and-ffi`; the security scans and the macOS job stay advisory; the repository's admin can override. In the children, for those three checks only, a red run is a required check that blocks the merge. Answers test-rig open question 8, release-path Q3, delivery-engine open question 18 and helpers open question 12 | (11): on for the main gate only, security scans advisory |
+| 65 | 2026-12-22 | merging the pull requests this work opens | "great, let's assume any PR we put up is the for the purpose of being merged" → reading: a pull request this work opens is merged once its checks are green, without asking each time | — |
 
 ## Open questions (living)
 
@@ -510,7 +535,8 @@ Each with the recommendation that lets work proceed; the decision, when taken, m
     MR.7 measures it before any fast variant relies on it.
 15. **The UI/UX plan.** ANSWERED 2026-12-21: it is the social-app plan (family row 6), walked
     with the owner (decisions 45–51). Who writes which part of `android/social` when a sibling
-    task (M1.16, M2.7c, M3.1d, M3.3, M4.3a, MH.8b) also touches it is stated in each plan: the
+    task (M1.16, M2.7c, M3.1d, M3.3a, M3.3b, M4.3a, MH.8b among them; the whole list is the
+    social-app plan's "Contested surface" paragraph) also touches it is stated in each plan: the
     social-app plan owns layout, wording and composables; the sibling task owns the engine call,
     the FFI surface and the journey test; where both touch one Kotlin file, the sibling's wiring
     lands first and the social-app task follows.
@@ -560,6 +586,11 @@ M3.1, both now questions of the persona-identity plan.
     app, and the file format that lets a phone's diagnostics export become a T1 scenario (with
     the M4 task that does it). Recommendation: the app command is a social-app task added when
     M1.7 lands; the format is fixed by delivery-engine M1.7b and test-rig M1.1d together.
+    As the children read after their third pass (2026-12-22): the app command is held as
+    social-app open question 10, with no task until delivery-engine M1.7a lands; the export's
+    format is M1.7a's and its re-import into a store is M1.7b's; what is still uncarried is the
+    step that turns an export into a scenario, which is test-rig open question 3 (a rig task
+    after M1.7, or a delivery-engine task at M4).
 21. **The social-graph widening.** ANSWERED 2026-12-21 (row 57; ledger P1-2), the owner: "I
     think 5 and that includes 4 potentially?" → the people plan (family row 11) is the home of
     the graph and is written so that a follow can become a second kind of connection later; the
@@ -581,7 +612,41 @@ M3.1, both now questions of the persona-identity plan.
     the `Clock`/`Rng` ports to test-rig M1.2a; a T3 runner task or question to the test-rig
     plan; the missing scenario-event executors to the delivery-engine tasks that introduce the
     events; the pairing blob v3's `WIRE-REGISTER.md` entry to identity-and-pairing M3.2. ADVISORY
-    here; confirmed from the children at the second pass.
+    here; confirmed from the children at the second pass. Read from the children 2026-12-22: the
+    ADR is carried by test-rig M1.2a; the T3 runner is test-rig open question 7 (ADVISORY, no
+    task until its D8 says how a scenario drives a phone); each missing executor is built by the
+    task that first needs it, the delivery-engine plan owning those its own tasks introduce; the
+    register entry is in identity-and-pairing M3.2a's write-set.
+24. **What the owner still owes, child by child** (added 2026-12-22, after every child's third
+    pass; counts are the questions each child lists as open on that day, most of them the
+    owner's, and questions already answered are not counted). A BLOCKING question is one line
+    each; every other question waits for the task it names and is walked there.
+    - Spec proposals: 12 open (11 PHASE-GATED, 1 ADVISORY); none BLOCKING.
+    - Real constraints: 5 open (3 PHASE-GATED, 2 ADVISORY); none BLOCKING.
+    - Test rig: 7 open (4 PHASE-GATED, 3 ADVISORY); none BLOCKING. Its question 8 was the
+      branch-protection question, answered by row 64.
+    - Delivery engine: 12 open (8 PHASE-GATED, 4 ADVISORY); none BLOCKING. Its question 18 was
+      the branch-protection question, answered by row 64.
+    - The social app: 9 open (6 PHASE-GATED, 3 ADVISORY); none BLOCKING.
+    - Connections: 9 open (1, 3, 4, 5, 7, 8, 9, 10 and 11), and they matter only if the owner
+      revives the plan. BLOCKING, question 8 (before its C2a): where the rule that matches a
+      grant lives, given that accepted ADR-0002 says the calling core consumes the right to call
+      and never computes it: amend the ADR, or put the rule in another crate. BLOCKING, question 9 (before its C3c): what counts as
+      rehearsing a change to the admit service before production, when there is no staging
+      admit service.
+    - Identity and pairing: 15 open (14 PHASE-GATED, 1 ADVISORY); none BLOCKING. Several are
+      walked in the persona-identity plan and point there.
+    - Release path: 5 open (Q1, Q2 and Q6 PHASE-GATED; Q4 and Q7 ADVISORY); none BLOCKING. Its
+      Q3 was the branch-protection question, answered by row 64.
+    - Helpers: 9 open (7 PHASE-GATED, 1 ADVISORY, 1 BLOCKING). BLOCKING, question 9 (for M5.2c
+      only; it does not hold M5.1): what the author's screen says once a helper's holding window
+      closes with the message still undelivered.
+    - People: 9 open (5 PHASE-GATED, 3 ADVISORY, 1 BLOCKING). BLOCKING, question 9 (for PP.2a
+      and PP.2b, and the release note of identity-and-pairing M3.6; it does not hold PP.1): when
+      a phone updates from the first release to the second, do the people already paired stay
+      listed, get cleared, or stay listed and marked "pair again".
+    - Identity flows from the persona: 21 open (questions 1 to 22 less question 19, settled),
+      each walked inside the task it belongs to; none BLOCKING.
 
 ## Learnings and course changes (living)
 
@@ -751,7 +816,9 @@ social-app plan.
 - Also: the four older log entries relabelled so they cannot be read as phase-plan passes
   (under that flow's compatibility rule an entry labelled "Pass 2" would count as a gap
   analysis this file never had); open question 6 no longer cites a validation hook that does
-  not exist; "MH's wake model" corrected to test-rig M1.1 and M1.2b.
+  not exist; "MH's wake model" corrected to test-rig M1.1 and M1.2b. (True when written; the
+  part that takes the numbers in was added later as M1.2c, and § Approach says so since the
+  reconcile of 2026-12-22.)
 
 **Left for the owner:** open questions 16–19 and 21 (ledger P1-1 to P1-8). **Left for the
 children's own re-check, not this file's to fix:** findings 1, 2, 7, 8, 9, 11, 12, 15, 16, 19,
@@ -830,3 +897,81 @@ not what was read back from them.
 because that plan was assigning it while this entry was written; the order table and row 60 say
 "beside M5.1". The index check is to be re-run across all twelve plans once the remaining passes
 are on them (ledger, state at 16:44), and that run confirms the children against rows 56 to 63.
+
+### Index check: cross-plan reconcile — 2026-12-22
+
+Run by a fresh agent with no part in writing this file, after all eleven children had their
+third pass. It edited this file only. This file is still the index and still not run through the
+three passes. Sources: the worktree ledger's bullets "From <plan> vetting, for other plans" and
+"From <plan> Pass 3", its sections "Pass 2, carried items for other plans" and "State: ALL THREE
+PASSES DONE"; the Pass 3 Review Log entry of each child; each child's Status line and Open
+Questions as they read on 2026-12-22. Other agents were reconciling the children at the same
+time, so what is said of a child is what was read at that moment.
+
+**Found (items that name this file):**
+- Test-rig vetting: two places said the wake numbers feed test-rig M1.2b where M1.2c is meant,
+  and the family row for that plan lacked its new parts.
+- Identity-and-pairing vetting: the sentence under decision 6 said M3.2 "does not yet name" the
+  pairing blob's register entry; M3.2a names it now.
+- People vetting: this file had no line for people question 9 (BLOCKING for PP.2).
+- Spec-proposals vetting: "as true-up items" in Documentation impact. Already agrees: the walk
+  answers entry changed it to "proposals decision P-n".
+- Test-rig Pass 3: a count of scenario events here, "if it has one", should read thirteen. This
+  file has no total; row 36's "three scenario events" is the owner's answer about three
+  additions and is left.
+- People Pass 3: the family row exists and only its State cell was owed. The cell now carries
+  the third-pass verdict; PP.4 still updates it at close-out.
+- By grep of every sibling task id cited here: all exist under the id cited. Citations that
+  named a whole task where one part now does the thing: M1.7 (the command is M1.7a, the
+  harness's run M1.7c), M1.13 (the register row is M1.13a's), M2.1 (the dependency is M2.1b's),
+  MH.8 (the dependency is MH.8a's), M3.2 (the register row is M3.2a's), M3.3 (the parts that
+  write the app are M3.3a and M3.3b). "MR.Pa–MR.Pd" was short by two: MR.Pe and MR.Pf exist.
+  "D1 onward per plan" does not hold for three plans.
+- M0.7 rows 2 and 4 described choices as open that the children have since made: test-rig M1.2a
+  copies nothing from CISS's SimClock; delivery-engine D10 is answered (a social matrix of its
+  own).
+- The owner's two answers of 2026-12-22 were in no Decision log row, and the family table's
+  State cells still read as before the passes.
+
+**Changed:**
+- § Approach: the wake numbers feed test-rig M1.2c; the order table's M5 row names helpers
+  M5.1f. The older log line that says M1.2b is glossed, not rewritten.
+- Decision 6's carriers paragraph: M1.7a, M1.7c, M3.2a, and what is still uncarried, with the
+  two children's question numbers.
+- § The family of plans: MR.Pa to MR.Pf; the three plans whose discovery tasks are numbered
+  otherwise; a paragraph on the third pass; every child's State cell gains its verdict, and a
+  range of lettered parts only where a sentence here cites one (test rig, delivery engine,
+  identity and pairing, real constraints).
+- M0.7 rows 2, 3, 4 and 5: the carrying parts by id; D10's answer; the device-tag counts read
+  again.
+- Decision log: rows 64 (branch protection) and 65 (merging), each with the owner's words and
+  the reading. The header cites them.
+- Open questions: 15 names M3.3a and M3.3b and points at the social-app plan's full list; 20 and
+  23 say where each item sits in the children now; 24 is new, one line per child with its count
+  of open questions and each BLOCKING one in a sentence.
+- Status line: still DRAFT; says the reconcile was done.
+
+**Confirmed:**
+- Quality gates re-checked on the changed lines. Dependencies are still acyclic: no edit adds or
+  moves a dependency; M1.2c is stated as not gating MH's exit, as the test-rig plan states it,
+  so MR beside MH still holds. Write-sets: this file's two tasks, M0.6 and M0.7, write no code
+  and their write-sets are unchanged, so nothing exceeds three files. Nothing here depends on
+  moved work: dormancy and re-entry are still claimed by no milestone, proxy or task.
+- No task id was renamed or removed here; no owner answer or "Decided already" item was reworded.
+  Rows 1 to 63 are as they were.
+- Branch protection: this file had no open question asking whether to turn it on and no
+  sentence saying a red check stops nothing, so only row 64 was needed.
+
+**Not applied, and why:**
+- The step that turns a phone's diagnostics export into a scenario still has no task (test-rig
+  open question 3). Choosing its plan is a design choice; it stays in open question 20.
+- The T3 runner still has no task (test-rig open question 7); it stays in open question 23.
+- Where rung B+7's later half is completed (the delivery-engine plan says this file's ladder
+  and order table say where): by row 59 no task is invented, so the ladder says "later work"
+  and names no milestone. The two texts agree as far as the owner's answer allows.
+
+**For the main session:** the children's branch-protection questions (test-rig 8, release-path
+Q3, delivery-engine 18, helpers 12) are counted as answered in open question 24 on the strength
+of row 64; their own files were not yet marked when read. The real-constraints plan still shows
+six device tags inside code spans; each read as a description of the syntax, not a tag, and is
+that plan's to judge.

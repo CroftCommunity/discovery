@@ -44,7 +44,7 @@ Three things follow from its absence.
 
 1. The third milestone cannot start. The identity-and-pairing plan's first task (the persona
    root and the signed client credential) is gated on this plan's draft, and that plan carries
-   sixteen open questions, of which eight (its 2 to 7, 9 and 11) are design questions with no
+   seventeen open questions, of which eight (its 2 to 7, 9 and 11) are design questions with no
    design behind them: how a second device joins a persona, which key signs an invitation, what
    makes an invitation stale, what the credential type is if a bare one cannot carry the proof,
    who owns the card's format, whether a release may add devices with no way to revoke one, who
@@ -204,7 +204,7 @@ being written). It added V32 to V36. Anything not listed is unverified.
 | V25 | The 2026-06-20 note draws the root as a did:webvh identity itself ("ROOT = did:webvh", "Root: did:webvh on a domain you operate"), with key lineage as attestation, not derivation | `alpha/thinking/cross-platform-identity-provenance.md:48, 67, 94-103` |
 | V26 | The site build gates a note under `alpha/thinking/`. Each such file is loaded as an `exploratory` page with fallbacks Part 2 then Part 1 (`site/build.py:289-294`). A bare section sign followed by a number is resolved against the note's own headings, then Part 2, then Part 1 (`site/resolver.py:255-273`); one that resolves nowhere fails the build unless its `(doc_id, ref)` pair is in `COMPANION_ALLOWLIST`, and a listed pair that stops firing fails it too (`site/build.py:91, 644-645, 672-686`). A mermaid block that does not render fails the build (`:636-640`). Section signs inside code spans are skipped (`site/resolver.py:358, 387-392`). The doubled-word gate covers Part 1 and Part 2 only (`site/build.py:77, 701-703`). The job `build + broken-ref gate` runs on pull requests to main (`.github/workflows/pages.yml:18-22, 34`). Part 2 has a heading 10.1 (`P2:1700`), so a bare numeric reference meant for another note links to Part 2 without failing | files as cited, read 2026-12-21; `python3 site/build.py --check` exists (`site/build.py:13, 743`). Pass 3 tried it and could not run it: `import markdown` fails under each `python3` on this machine (the one on PATH, `/opt/homebrew/bin/python3`, `/usr/bin/python3`), there is no virtual environment under `site/` or the repository root, and `site/node_modules` is absent; nothing was installed. Its one dependency is `markdown==3.8.1` (`site/requirements.txt`; the docstring at `site/build.py:16` still says 3.7). The rules above were confirmed by reading instead: a reference is the section sign followed by a digit (`site/resolver.py:214`, `:358`), so a sign followed by a word is never matched; a numbered heading of the note itself is registered and is tried before Part 2 (`site/resolver.py:133-170, 255-272`); the form `Part 2 §N` names the document outright (`site/resolver.py:18, 230`). Observed in output: not observed |
 | V27 | A second plan owns the account-to-persona binding. croft `plans/2026-08-25-1-plan-product-shell-adoption.md`: passes complete, S3 not started (`:3-5`); phase S3, "the E120 binding fact: DID ↔ persona as a recorded human act", is "Design first, ADR before code", and its write-set is an ADR, the fact type in `core/social-tree-core`, the wire register and `docs/proposals/connect-contract-v3-group-grants.md` (`:804-830`); the owner decided there on 2026-08-26 that the ADR decides the fact shape and that the proposal lives in croft (`:840-852`). connect expects that proposal (connect `TODO.md:40-45`, read in the shared checkout, read-only). `croft:docs/adr/` holds 0001 to 0004 and 0004 is the call-transport port, so the ADR number S3's write-set names is taken; `croft:docs/proposals/` does not exist | files as cited; `ls croft:docs/adr croft:docs/proposals` |
-| V28 | The identity-and-pairing plan, as it read during Pass 3 (after its own second pass): sixteen open questions; "Questions 2 to 7, 9 and 11 below are the same questions as ones the persona-identity plan now asks"; its question 12 points at questions 12 and 13 here; its question 13 (what a restore gives back inside a group) says the design of its option (b) "belongs to the persona-identity plan's IF.2" and that "no question there asks this one yet"; its question 14 (which key signs the card's chat section) says "No numbered question there asks it by name. Walked there."; its question 15 names question 3 here as one of its options; its out-of-scope paragraph names four items with this plan's question numbers (5, 6, 9, 8) and says a build task an answer calls for "is added to this plan by its IF.7a, with full fields"; its Documentation Impact says of the design note "its IF.1 creates it"; M3.1a depends on IF.1 WALKED and on its open question 3 only if the D1 build finds a bound | croft `plans/2026-12-21-plan-identity-and-pairing.md`, § Open Questions (items 1 to 16), the paragraph headed "Out of scope here", § Documentation Impact, and M3.1a's Depends-on; cited by heading because another session was editing the file during this read |
+| V28 | The identity-and-pairing plan, as it read during Pass 3 (after its own second pass): sixteen open questions (seventeen since its own third pass, which added its question 17, a rule for the archive's passphrase, that plan's own to walk; re-read 2026-12-22); "Questions 2 to 7, 9 and 11 below are the same questions as ones the persona-identity plan now asks"; its question 12 points at questions 12 and 13 here; its question 13 (what a restore gives back inside a group) says the design of its option (b) "belongs to the persona-identity plan's IF.2" and that "no question there asks this one yet"; its question 14 (which key signs the card's chat section) says "No numbered question there asks it by name. Walked there."; its question 15 names question 3 here as one of its options; its out-of-scope paragraph names four items with this plan's question numbers (5, 6, 9, 8) and says a build task an answer calls for "is added to this plan by its IF.7a, with full fields"; its Documentation Impact says of the design note "its IF.1 creates it"; M3.1a depends on IF.1 WALKED and on its open question 3 only if the D1 build finds a bound | croft `plans/2026-12-21-plan-identity-and-pairing.md`, § Open Questions (items 1 to 16), the paragraph headed "Out of scope here", § Documentation Impact, and M3.1a's Depends-on; cited by heading because another session was editing the file during this read |
 | V29 | Sibling questions that name questions here as their home. People open questions 7 (question 6 here) and 8 (question 15 here) are ADVISORY there, and its 6 waits on questions 14, 16 and 17 here; that plan, which has passed its third pass, records "Decided by agent (Pass 2): no PP task waits on the persona-identity plan's questions 6, 15 or 17, or on IF.5", for the owner's override, and says the answers "arrive as later edits (IF.7a)". The social-app plan cites question 4 here in its open question 8 (the second-device screen has no builder until that question is answered); its open question 9 asks whether any milestone gains a first-run screen and does not cite question 3 here; its A0 study lists onboarding as flow 2. Helpers open question 1 asks how a social-app user is admitted by the enforcing relay, names the persona root, and says this plan "asks nothing about relay admission" | croft `plans/2026-12-21-plan-people.md` (header "Does not wait on the persona-identity plan", open questions 6 to 8, the agent decision quoted) at HEAD `4dd0435`; `plans/2026-12-21-plan-social-app.md` open questions 8 and 9; `plans/2026-12-21-plan-helpers.md` open question 1 |
 | V30 | What the sibling probes are, as they read during Pass 3. Identity-and-pairing D1: its first question is "Answered, by citation": "identity bytes can carry the proof under openmls 0.8.1" (the June proof, V32); what is left is a scratch-crate build with four results (the byte length and whether openmls bounds it; a refusal at each site that seats a credential; which bytes the root's signature covers so that both the MLS leaf key and the device key are bound, "or two shapes that both work, stated as a question for the persona-identity plan's IF.3 table"; the same against openmls 0.10.0-rc.3). That plan's agent decision 22 runs the build "once the parent is ACCEPTED, without waiting for the delivery engine", before this plan's IF.3 walk. Its D5 reads AndroidX and Android Keystore documentation, asks how "to wrap a software Ed25519 key with a hardware-backed key that cannot leave the phone", and since its second pass also asks whether the root's bytes cross the FFI into Kotlin under each medium and what the loader can tell apart when a wrapped root cannot be opened; it does not ask whether a hardware-backed key can be exported. Delivery-engine D8 reads the credential resolver path "and the applied M0.1 text"; the primary-device part of M0.1 waits on question 13 here | croft `plans/2026-12-21-plan-identity-and-pairing.md`, Phase 0 (D1, D5) and agent decisions 14 and 22; `plans/2026-12-21-plan-delivery-engine.md`, D8; `alpha/plans/2026-12-21-plan-messaging-spec-proposals.md`, open question 10 |
 | V31 | The first-joined fallback of parent row 16 "was the reviewer's addition inside option (a), accepted with it" | ledger `ROADMAP-DECISIONS.md:310-323` |
@@ -393,7 +393,7 @@ added.
   own worktree, `worktrees/persona-identity/discovery`, branch `claude/persona-identity`.
 - **Pull requests.** One per walked section (IF.4, IF.1a, IF.2, IF.3, IF.5a, IF.6), each
   carrying the note's section, the parent's new rows and this plan's Execution Log line; merge
-  commits; push and open without asking, ask before merging. A section never merges half-walked
+  commits; push and open without asking, merge once checks are green (parent decision 65, owner 2026-12-22). A section never merges half-walked
   except marked DRAFT with a state per question (OPEN, ANSWERED, DEFERRED). IF.7 runs once per
   merged section, or per answered question when a walk pauses: one croft pull request for the
   IF.7a and IF.7c files that the run touches, and one croft and one discovery pull request for
@@ -943,7 +943,8 @@ it asks only which stands. Question numbers are stable: sibling plans cite them.
 3. **What does a person see and do at first run?** A persona is made silently, or the person is
    told they are making an identity and asked to back it up before or after. PHASE-GATED (IF.1);
    gates identity-and-pairing M3.1d and the social-app plan's onboarding flow (flow 2 of its
-   A0 study; that plan does not cite this question today, and IF.7c adds the pointer). Two
+   A0 study; that plan points at this question since its 2026-12-22 reconcile, and IF.7c carries
+   the answer). Two
    sibling questions touch this one and are not the same question: the social-app plan's open
    question 9 asks whether any milestone gains a first-run screen at all, and the
    identity-and-pairing plan's open question 15 (what happens to a persona already on the
@@ -1674,6 +1675,75 @@ IF.1 (IF.1a), questions 1, 2 and 3; IF.2, questions 4, 5, 6, 7 and 22; IF.3, que
 16 and 17; IF.6, question 18. ADVISORY: question 20. Settled by agent decision and open to
 override: question 19.
 
+### Pass 3: Quality Gates, cross-plan reconcile — 2026-12-22
+Run by a fresh agent with no part in writing this plan, from the worktree ledger
+(`ROADMAP-DECISIONS.md`: every "for other plans" bullet, "Pass 2, carried items for other
+plans", and "State: ALL THREE PASSES DONE") and from the newest Review Log entry of each of
+the eleven sibling plans, each read as it stood on disk on 2026-12-22. Only this file was
+edited. No design question was answered.
+**Found:**
+- The identity-and-pairing plan now carries seventeen open questions: its own third pass
+  added question 17 (a rule for the archive's passphrase), which is that plan's own to walk
+  and names nothing here. The Problem Statement here still said sixteen.
+- One disagreement that the texts do not settle, left as it is. This plan asks "what does a
+  restore give back inside a group" once, here, as question 22 in IF.2, and carries the
+  answer to the identity-and-pairing plan's open question 13 by IF.7a (agent decision 18).
+  That plan's § Next pass lists its question 13 among the questions that are "this plan's
+  own to walk", and its question 13 sends here only the design of its option (b). The ledger
+  supports both readings ("IF.2 needs the restore-into-groups question"; and question 13
+  listed as a new owner question of that plan, with only its question 14 marked as walked
+  here). Which plan's walk asks the choice between options (a) and (b) is for the main
+  session to rule; the question's text and options are the same in both plans, so nothing
+  is asked twice with different words.
+- Every item the ledger records for this plan was already applied by this plan's Pass 3:
+  from the people vetting (questions 6, 15 and 17 say "informs"; IF.7a reaches people
+  questions 7 and 8) and from the identity-and-pairing vetting (IF.D2 reads the June proof,
+  V32; question 22; IF.3's client credential and card rows; question 14 names M3.5b). The
+  people plan's Pass 3 line "Still disagreeing: the persona-identity plan says its question
+  17 gates PP.1a and PP.3" is no longer true of this file: question 17 says it informs
+  them.
+- The carried items have no instance here: no device tag, no dry-run tag and no "results
+  file" outside the Review Log (`grep -c 'device:\|croft-social-dry\|results file'`
+  returned 2, both in the Pass 1 entry that records the same search).
+- Branch protection on croft main (the owner's answer of 2026-12-22: on for the code checks
+  gate, core-purity and ports-and-ffi, with the security scans and the macOS job advisory):
+  this plan asks no question about it and makes no promise about a merge being stopped
+  (`grep -n -i 'branch protection\|nothing stops\|cannot merge'` returned nothing), so no
+  wording changes. Its croft pull requests (IF.7a, IF.7b, IF.7c) edit plan files and
+  `TODO.md` and are bound by those required checks like any other.
+**Changed:**
+- Problem Statement, item 1: "sixteen open questions" is now "seventeen". The eight design
+  questions named there (its 2 to 7, 9 and 11) and the three sent here (its 12, 13 and 14)
+  are unchanged.
+- V28: a dated note that the count is seventeen since that plan's third pass. The row is
+  otherwise the record of what Pass 3 read and is not rewritten.
+**Confirmed:**
+- Every sibling task id this file cites exists in the sibling under that id today, found by
+  grep for the task's heading: identity-and-pairing D1, D5, M3.1 and M3.1a to M3.1d, M3.2a,
+  M3.2b, M3.4a, M3.5a, M3.5b, M3.5d, M3.6, M3.7a, M3.7b, M3.9, its open questions 2 to 7, 9
+  and 11 to 15 by number and subject, and its agent decisions 2, 14, 17 and 22;
+  delivery-engine D8, M1.15, M1.15a, M1.5, M1.5a, M2.7 and its open question 3 (M2.7 is now
+  parts M2.7a to M2.7d under the same id; no one part is named for an added device, so
+  question 5 keeps citing M2.7); spec-proposals M0.1 (not split) and its open question 10;
+  connections C6c and its open question 7; people PP.1a, PP.1b, PP.2a, PP.2b, PP.3, PP.4,
+  its open questions 4 and 6 to 8, and the agent decision quoted in V29; social-app A0 (flow
+  2 is onboarding) and A4, and its open questions 8 and 9; helpers open question 1. Parent
+  rows 8, 16, 17, 27, 30, 32, 33, 39, 40, 46 and 58 each exist, the two "OPEN, re-pointed"
+  bullets of its open question 19 still stand, and V19's count is still 15.
+- Quality gates re-checked on the changed lines: both are a count in prose. Dependencies are
+  still acyclic (no Depends-on line changed); every write-set is still within three files
+  (none changed); nothing here depends on moved work.
+- Verdict unchanged: ready to start once the parent is ACCEPTED; no owner question is
+  BLOCKING.
+**For other plans or the main session (not edited here):**
+- identity-and-pairing: its open questions 13 and 14 still say no question here asks them
+  (they are question 22 and a cell of question 8's walk); its question 1 says this plan has
+  twenty design questions (it has twenty-two); its Documentation Impact still says "its IF.1
+  creates it" (IF.4 does); its out-of-scope paragraph still says IF.7a adds a task "with
+  full fields" (IF.7 files a stub); its gates still name sections WALKED where this plan
+  gates on answer ids; and the disagreement above on who walks its question 13.
+- people: the "Still disagreeing" line of its Pass 3 entry can be closed.
+
 ## Execution Log
 
 (empty)
@@ -1727,7 +1797,9 @@ Paste: `/phase-plan execute /Users/cpettet/git/chasemp/CroftC/worktrees/drystone
   says no) and 11; IF.5a walks 21 first, then 14 (pair 3), 15, 16 and 17; IF.6 walks 18;
   question 20 is ADVISORY. Agent decisions 1 to 22 are open to override; 18 to 22 are new in
   Pass 3. The items "for other plans" in the Pass 2 and Pass 3 entries are not made in those
-  files by this plan.
+  files by this plan. One item from the reconcile of 2026-12-22 is the main session's to
+  rule before IF.2's walk: whether question 22 is asked here (agent decision 18) or in the
+  identity-and-pairing plan, whose § Next pass lists its question 13 as its own to walk.
 - **Standing commit OK:** none recorded for this plan.
 - **Risks carried into execution:**
   1. `python3 site/build.py --check` has never been run against a note by this plan's
