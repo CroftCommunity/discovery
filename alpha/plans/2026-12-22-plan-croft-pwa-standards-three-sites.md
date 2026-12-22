@@ -1,0 +1,79 @@
+# croft-pwa's standards on fun, forage and croft.ing (roadmap)
+
+**Status:** opened 2026-12-22 from the owner walk. Order and shape are decided; no child plan
+exists and nothing is built.
+
+## Problem Statement
+
+croft-pwa is the workspace's reference for CI, accessibility, mobile layout, design, page
+security and installability. The three public sites follow it unevenly. Asked whether to
+bring them only usage counting or the whole set, the owner chose the whole set: "let's do the
+croft-pwa full swuite across, consistency" (2026-12-22).
+
+This is a parent roadmap. Usage counting itself is the other roadmap
+(`2026-11-29-plan-usage-measurement-roadmap.md`, R24–R30), kept apart so that it can finish
+without waiting for, say, fun's installable app.
+
+## What exists (first survey, 2026-12-22)
+
+From tracked files, workflow files and GitHub Pages settings. It says what is present, not
+how good it is; each child plan starts with a real audit against croft-pwa's documents.
+
+| | fun | forage | croft.ing |
+|---|---|---|---|
+| Build | esbuild, TypeScript | none; plain JavaScript modules | none; HTML and one stylesheet |
+| Publishes | a deploy job that needs build, rust and e2e | Pages serves `main`: a merge is live whatever CI says | Pages serves `main` |
+| Checks in CI | full gate | unit, conformance, browser journeys | the security scan only; `check_site.py` runs nowhere |
+| Lint, type check | yes | neither | neither |
+| Accessibility, phone width | yes | yes | neither |
+| Content security policy, script fingerprints | neither | neither | neither |
+| Manifest, offline worker | neither (planned, not built) | both | neither |
+| Pull request previews | no | no | no |
+
+## Decisions and reasons
+
+**D1. forage gets a publish step and bundling, and stays JavaScript.** Owner: "let's do 7d for
+now". *Measured in a scratch clone:* croft-pwa's esbuild bundles `js/main.js` unchanged, 102
+input files of 432 KB compressed becoming 10 files of 192 KB (minified; the bundled app was
+not run). Converting to TypeScript is the expensive part: 2,413 strict errors in 74 files, 78
+of 92 unit test files naming source paths, on files another session is editing. *Accepted:* a
+looser type check (208 errors in 22 files to fix first). *Rejected:* a publish step without
+bundling (keeps about 100 separate downloads and leaves most scripts outside the page's
+fingerprints).
+
+**D2. croft.ing gets croft-pwa's build and deploy** (usage roadmap R26).
+
+**D3. Each site keeps its character.** croft.ing's pages read in full with scripts off;
+forage takes on no framework; a game's files stay with the game in fun.
+
+## Milestones
+
+### S1: croft.ing gets its build
+Pinned toolchain and croft-pwa dependency; one gate command that includes `check_site.py`; a
+build that adds the content security policy and fingerprints; publication from a built
+branch, with previews; accessibility and phone-width checks on every page.
+**Done when:** a change that breaks a check cannot publish, shown by a draft pull request that
+fails; the live pages carry the policy; every address that works today still works.
+**Owner step:** the switch of the Pages source, asked for first.
+
+### S2: forage's publish step and bundling (D1)
+Also ends the vendored copy of croft-pwa's library: a pinned package, as arecipe has. The
+offline list is generated. **Starts after** forage #100 lands and M9 is done.
+**Done when:** a failing check cannot publish; forage's whole browser suite passes against the
+bundled app; an installed copy of today's app updates to it cleanly.
+
+### S3: fun's remaining gaps
+Content security policy and fingerprints; previews; the installable app, whose own plan (fun
+`plans/2026-08-11-pwa-install-per-game-and-shelf.md`) opens with a test that can stop it:
+whether one origin can hold a separate install per game.
+
+### S4: Close-out
+Re-run the survey table; file what is left in each repo's `TODO.md`.
+
+## Open Questions
+
+None block S1. Each child plan brings its own.
+
+## Next pass
+
+S1's child plan, in crofting_site `plans/`, after M9 of the usage roadmap.
