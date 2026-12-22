@@ -182,10 +182,10 @@ true-up's (read 2026-10-28), not re-opened here.
 | 10.2 | the resumption PSK is unreachable through external commit on the reference stack | `Measured` | the reference MLS stack; spike, loopback | `alpha/experiments/meer-queue/tests/s16_governance_attestation.rs` (S16) | — | — |
 | 10.2 | the key layer is a port that stages a commit and never answers "admit?" | `Verified` | loopback | croft `ports/keylayer.rs` and croft ADR-0003 (true-up T-10-2); the true-up names no test | — | — |
 | 10.3 (realization notes) | fabric admission: a signed pass bound to the attaching `EndpointId`, three gates, re-presented and re-minted | `Verified` | loopback matrix; in production | croft-stack `token.rs`, `camp.rs:21-26`; croft-stack `docs/ENFORCEMENT-SCENARIOS.md` (true-up T-10-2, §3) | — | — |
-| 10.3 (realization notes) | a dial never lowers admission (R0) | `Measured` | device run | croft `call-core/src/dial.rs:146-168`; croft runbook §15.3 and §16 (true-up T-10-2) | — | — |
+| 10.3 (realization notes) | a dial never lowers admission (R0) | `Measured` | device run | croft `call-core/src/dial.rs:146-168`; croft runbook sections 15.3 and 16 (true-up T-10-2) | — | — |
 | 10.3 (realization notes) | the severance as a boundary in the code | `Verified` | loopback | croft ADR-0004 (true-up T-10-2); the true-up names no test | — | — |
 | 10.3 (realization notes) | the broadcast size ceiling and the two-form record it forced | `Verified` | loopback | croft `transport-iroh/src/record.rs:11-27` (true-up T-10-2) | — | — |
-| 10.3 (realization notes) | a residual: the relay flap | `Measured` | two devices at rest; cause unnamed | croft runbook §17 (true-up T-10-2, §3) | — | E128 first |
+| 10.3 (realization notes) | a residual: the relay flap | `Measured` | two devices at rest; cause unnamed | croft runbook section 17 (true-up T-10-2, §3) | — | E128 first |
 
 ## Open FINDINGs referenced by this map
 

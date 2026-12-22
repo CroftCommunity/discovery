@@ -124,6 +124,18 @@ COMPANION_ALLOWLIST = {
         "points at COHESION.md §63 (behavior-scale ↔ the appview/forum work), a companion doc outside the published set",
     ("thinking-cost-ceilings-and-the-prepaid-meter", "§67"):
         "points at COHESION.md §67 (cost ceilings + the prepaid meter as equity instrument), a companion doc outside the published set",
+    # Added 2026-12-22. Part 2 §7.6.11 was folded into §7.6.2 by the application
+    # pass of the 2026-10 true-up (owner decision 30), so the heading no longer
+    # exists. These three are dated records that name the retired section on
+    # purpose: the changelog entries that created and then retired it, the
+    # open-threads note that it was folded, and the true-up that proposed it.
+    # A reference to §7.6.11 anywhere ELSE is still a broken link and still fails.
+    ("part-2-changelog", "§7.6.11"):
+        "dated record: names Part 2's retired §7.6.11, folded into §7.6.2 on 2026-12-22 (true-up owner decision 30)",
+    ("open-threads", "§7.6.11"):
+        "dated record: the note that Part 2's §7.6.11 was folded into §7.6.2 (true-up owner decision 30)",
+    ("proposed-changes", "§7.6.11"):
+        "dated record: the 2026-10 true-up, which proposed folding Part 2's §7.6.11 into §7.6.2",
 }
 
 
