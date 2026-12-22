@@ -128,7 +128,9 @@ DAG-CBOR content-addressing discipline is borrowed from, and the iOS delivery co
 - **DAG-CBOR / IPLD** (the IPLD family; CBOR Tag 42 for CID links; used by the atproto repository
   model — cite FACTCHECK). PRIMARY · `Established` primitive. The determinism-for-content-addressing
   discipline behind canonical-on-the-wire bytes. See the DAG-CBOR primer; grounds Part 2 §4.6, §7.7,
-  §11.1. Drystone's *own* canonical byte layout is `[gates-release]` (Part 2 Appendix B), not frozen.
+  §11.1. Part 2 §4.6 requires determinism (one valid byte sequence per fact on every node) and names
+  dag-cbor as the **reference realization**; the pinned encoding is `[gates-release]` (Part 2 Appendix B),
+  not frozen.
 
 - **Pkarr**, Public-Key Addressable Resource Records (pkarr.org). PRIMARY · `Verified`. Ed25519-signed
   DNS records keyed by the public key, resolvable via DNS or the BitTorrent mainline DHT. Relied on
@@ -204,13 +206,44 @@ DAG-CBOR content-addressing discipline is borrowed from, and the iOS delivery co
   PRIMARY. The epidemic-dissemination lineage the Delivery Fabric draws on. Relied on at Part 2 §6.3.
 
 - **Meyer's range reconciliation** (range-based set reconciliation / RBSR). PRIMARY. Prior art for the
-  RBSR sync Drystone uses. Relied on at Part 2 §6.8.1, §7.1, Appendix C.1. **Negentropy** is one
-  candidate RBSR construction, not yet chosen (Part 2 §6.8.1, Appendix B); the RBSR arXiv identifier
-  carries `[confirm]`.
+  RBSR sync Drystone uses. Relied on at Part 2 §6.8.1, §7.1, Appendix C.1. **Negentropy** is the
+  recommended construction for the linear `(device, lamport)` key space (§6.8.1;
+  `beta/impl/drystone-design/rbsr-construction.md`, Part 3a), landed at loopback grade (RUN-12 Part 3b);
+  the wire fingerprint stays `[gates-release]`. The RBSR arXiv identifier carries `[confirm]`.
 
 - **Soler, et al.** A 2025 measurement of MLS Delivery-Service commit-application latency (a
   convergence window on the order of two seconds). PRIMARY · full title and venue **to be pinned
   before publication**. Relied on at Part 2 §7.9.2.
+
+---
+
+## Reference implementations and crates
+
+The libraries the reference realization is built on. They are realizations, never the protocol
+(Part 2 §10); the version an implementation pins is declared on its profile sheet
+(`implementation-profile.md`), not here. Part 2 Appendix F carries the same group, with the iroh
+crates listed individually.
+
+- **openmls** (the Rust implementation of RFC 9420). PRIMARY (reference implementation). The MLS
+  reference stack Part 2 §10.2 and the implementation profile name, used with a bare-signature
+  credential; the experiment corpus since the delivery-layer rounds, and the Croft client, run on it.
+  Relied on at Part 2 §10.2, §7.6.2, §11.10.1. (The delivery-layer rounds 1 to 3 ran on **mls-rs**;
+  those crates are not retained, and the claims that rest on them are graded report-only.)
+
+## Published-record realizations (Part 2 §6.9.3, §10.3)
+
+Part 2 §6.9.3 defines the published record without naming an ecosystem, and §10.3 names three
+realizations. They are listed here so each name resolves to an entry; none is a dependency of the
+protocol.
+
+- **An ATProto PDS record** (the persona's repository on its personal data server; atproto facts are
+  FACTCHECK-homed, cairn `atproto-ecosystem.md`). SECONDARY · `Established` (the handle to DID to PDS
+  resolution chain) · cite FACTCHECK for atproto facts. The reference realization of the published
+  record. Relied on at Part 2 §10.3, §10.5.
+
+- **A did:webvh document** and **a signed `.well-known` file.** SECONDARY · `[confirm]` (each is named
+  once, as a realization that satisfies §6.9.3 equally; neither has run, and a source locator for the
+  did:webvh method is owed). Relied on at Part 2 §10.3, §10.5.
 
 ---
 
@@ -357,9 +390,11 @@ carries the confirmation flag the body already applies.
   resolution.** PRIMARY (BGP: RFC 4271) / `Established` prior art, referenced by name, not quoted. The
   autonomy-plus-path-vector shape (each collective an autonomous system with a sovereign interior and one
   external peering face) and the recursive-delegation / advertise-aggregates-resolve-specifics addressing
-  model that beats the flat O(N) routing-table wall. The atproto handle-versus-DID separation (a
-  reassignable pointer over a permanent identity; FACTCHECK-homed, cairn `atproto-ecosystem.md`) is the
-  nearest live precedent for the identity-versus-locator split and the swappable-resolver discipline.
+  model that beats the flat O(N) routing-table wall. The atproto handle-versus-DID separation (within
+  atproto, a reassignable pointer over an identifier atproto treats as permanent; FACTCHECK-homed, cairn
+  `atproto-ecosystem.md`) is the nearest live precedent for the identity-versus-locator split and the
+  swappable-resolver discipline. The precedent is the shape of the split, not the assignment of roles:
+  in Drystone the persona's root key pair is the identity and a DID is an address (Part 2 §5.10.1).
   Grounds Part 2 §5.10.1.
 
 ---
@@ -430,7 +465,8 @@ are surfaced here, followed by the claims still not settled.
 - **Soler et al. 2025** MLS-latency measurement — full title and venue to be pinned before publication.
 
 - Draft- and crate-level: the **`draft-kohbrok-mls-dmls`** revision, the **RBSR arXiv id** and CRDT
-  report identifiers, **iroh-gossip** internals against its pinned pre-1.0 version, the
+  report identifiers, the **iroh-gossip** view sizes and PRUNE/GRAFT behaviour (its event surface and
+  send-side behaviour were checked against the crate and are pinned in Part 2 §6.10.4), the
   **Pkarr/address-lookup** republish-and-expiry intervals, and the **Keyhive/p2panda**
   durability-not-forward-secrecy claim.
 

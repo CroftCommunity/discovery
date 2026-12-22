@@ -8,6 +8,257 @@ This changelog is organized by theme rather than by line, because several change
 
 ---
 
+## 2026-12-22: the 2026-10 implementation true-up applied (the application pass)
+
+**What changed, in one line.** `proposed-changes-2026-10-implementation-trueup.md` compared the spec with
+what was built across the workspace and proposed 46 changes; the owner walked them on 2026-10-29 and
+2026-11-06, settled item 27 on 2026-11-29 and item 39 on 2026-12-22, and added items 47 and 48 that day.
+This pass edits Part 1, Part 2 and the companions per those recorded decisions and nothing else. The
+authoritative record of what was decided is that document's § Owner decisions (items 1 to 48).
+
+**Where the entries live.** Part 2's per-item entries are in `part-2-changelog.md`; Part 1's one entry is
+in `part-1-changelog.md`; the companion and front-door entries are below, one per accepted item, each
+citing the true-up item id. No Part 1 principle was weakened. Three MUSTs widened from an algorithm or a
+codec to the property they protected (T-4-4, T-7-5, T-8-1); one MUST was added and is the first
+product-surface MUST in Part 2 (T-7-2); one body-level concept was named, the **published record**
+(T-9-1); T7, the clock rule, was restated in the owner's words (T-10-1).
+
+**Part 1 §0 Map, done.** The §1.2 map line matched to the body: "between the data-layer camp and the
+governance-layer camp" replaces "the complement-to-ATProto positioning", which §1.2 does not contain
+(evidence: the two passages at commit `8075f46`; T-P1-1, owner decision 1).
+
+**README status ladder, done.** "How to read the normative text" teaches the A.9 ladder by name and points
+at `conventions-and-decisions.md` A.9 as the single ladder; the legacy words are named as alpha-tier only
+(evidence: A.9 and B.6; T-R-1, owner decision 2).
+
+**README terminology, done.** The glossary table is replaced by the one-line forms of
+`conventions-and-decisions.md` A.1 to A.8, with Part 2 Appendix D named as the home of every other term.
+Four rows had contradicted the vocabulary of record (scope, capability, role, and two pointers at
+superseded files) (evidence: A.1 to A.8; Part 2 Appendix D; `superseded/README.md`; T-R-2, owner
+decision 3).
+
+**README status and sequencing box, done.** Status restated as beta, Part 2 revised through 2026-08-25,
+with a sentence for this application pass; the sequencing box names the §4.3 / §7.3.1 byte encodings and
+`[gates-release]` in place of "§7.2 (message formats)" and `ENABLING`; the stale "p9" descriptors on the
+Part 1 and Part 2 lines are dropped (evidence: the four August commits logged below; Part 2 §7.2's title;
+T-R-3, owner decision 4).
+
+**README external-facts rule, done.** The rule now says Part 2 §6 verifies the transport-plane claims
+against the iroh primaries and scopes its remaining `[confirm]` flags to the separately-versioned crates.
+The README carries no version numbers; an implementation's pins live on its profile sheet (evidence:
+Part 2 §6 verification legend; T-R-5, owner decision 6, option (b)).
+
+**CHANGELOG, done.** The four August landings that had no entry are logged below (`2c310c2`, `3a78a02`,
+`6d3b740`, `ebf4327`), and this entry is the fifth (evidence: `git log --since=2026-08-01 --
+part-2-certifiable-design.md`; the commit bodies; T-R-4, owner decision 5).
+
+**`implementation-profile.md` §3, done.** The Croft column is set against what Croft runs, dial by dial,
+in a new fourth column read from the code, the relay configuration and the lockfiles on 2026-10-28. Two
+declarations overclaimed and are corrected: Sealing reads "ON declared, not yet wired (E96)" (the outer
+seal exists only in the meer-queue spike), and Deployment mode reads "Mode 1: relay live; meer designed,
+not deployed". Liveness window, Retention and PCS posture are marked not implemented; Serving door and
+Serve posture partial; Issuance timing and Fork posture could not be checked. Rows are added for
+Resolution threshold, Readmission threshold and Exit voice, which the build matches (evidence: true-up
+§6.1 and matrix 1.1 to 1.4; `charter.rs:35,38`; `update.rs:185-195`; `.claude/DEPLOYED.md`; T-C-1 with
+T-6-14, owner decision 28).
+
+**`implementation-profile.md` Hash row, done.** "BLAKE3 in production code (`social-tree-core`); the §9
+fold vectors have not been re-run against it; the §4 `Verified` still stands on the SHA-256 Proofs
+corpus; the signing slice is run" replaces "running on the SHA-256-proven §4" (evidence:
+`social-tree-core/src/model.rs:365`; `tests/conformance_signing.rs`; T-4-1, owner decision 8).
+
+**`implementation-profile.md` §2.4 and §3 wire rows, done.** Two pins added to the template and declared
+by Croft: the canonical fact encoding (the MUST is determinism, dag-cbor the reference; Croft carries a
+fixed-layout envelope and migrates at the wire-freeze) and the envelope author fields (Croft carries the
+signing key as client and the principal). The tag-namespace row gains the register-on-mint rule
+(evidence: `model.rs:323-357`; `wire.rs:14-16`; croft `WIRE-REGISTER.md` v2; T-4-4, T-4-3, T-4-2, owner
+decisions 11, 10, 9).
+
+**`implementation-profile.md` §2.6 and §3.1, done.** A new template section, fabric and helper
+declarations, with Croft's column: fabric admission (gated, `enforce`); the relay retained record
+(endpoint-only, never the pair); relay metering (flat, identity-blind ceiling plus a per-sponsorship
+budget); refusal verbosity split into a fabric row (loud, live) and a Group row (loud, `Design`,
+unbuilt); the published record (contract v2, three `ing.croft.*` record types, unpublished; the reader
+fails closed); and the history store realization (none deployed) (evidence: croft-stack ADR-0006,
+ADR-0007, `ENFORCEMENT-SCENARIOS.md`, `token.rs:186-201`; `connect/docs/contract.md`; T-6-2, T-6-4,
+T-6-5, T-8-2, T-9-1, T-6-15, owner decisions 16, 18, 19, 37, 38, 29).
+
+**`implementation-profile.md` reachability leases, done.** T7 as settled requires each use of a node's
+own clock to be declared on the profile. Two leases are declared as Croft's: the minted relay pass and
+the call grant in the published record, each saying who issues it, whose clock reads it, and that its
+lapse refuses reachability only and is not evidence of standing. A labelled placeholder row holds the
+rest of the local-clock uses for the messaging spec-proposals plan, task M0.4; no figure is invented
+(evidence: `token.rs:188-194`; `caps.rs:339-345`; T-10-1 and T-A11, owner decisions 39 and 41).
+
+**`implementation-profile.md` Retention row, done.** Where a meer holds a queue the window is declared by
+the queue's owner at enrolment; a conforming meer MUST erase at the window and MAY erase earlier on
+manifest release; the hold duration is readable by the client; what a returning member is told is a
+declared service level (evidence: `meer-queue/TEST-LOG.md` S5, S15; T-6-13, owner decision 27).
+
+**`implementation-profile.md` §2.7 and §3.2, done.** Version pins are declared per implementation, and
+Croft's are listed as read from the lockfiles on 2026-10-28 (evidence: croft `Cargo.lock`; croft-stack
+`relay/source/Cargo.lock`; T-10-2 and T-R-5, owner decisions 40 and 6).
+
+**`EVIDENCE-MAP.md`, done.** Section F adds the rows the map lacked: the convergence harness
+(`convergence.rs`, `stage2.rs`, `stage4.rs`), the production fold in croft (`fold_pins.rs`,
+`threshold_decisions.rs`, `removal_kind.rs`, `admission_pins.rs`, `admission_facts.rs`), the croft-chat
+pins (`fold_ordering_keys.rs`, `contested_projection.rs`) and the read-helper seam (`helper_seam.rs`).
+The §7.3.2 projection row points at `convergence.rs` in place of the reviews-log. Section G records, in
+five rows, the six delivery-layer tags that rest on a report only. Section H adds a row for each tag
+Part 2 itself gained in the pass: the §6.6.2 two-target shape, the §6.10.4 event set and swarm-empty
+state, the §7.6.2 instantiation mechanics (E12.1, E12.3 to E12.6), and the §10.2 and §10.3 realization
+notes. The beam row cites what the harness reproduced and
+stays `Load-bearing, unearned` (evidence: the files named; T-E-1, T-3-1, T-6-8, T-6-9, T-B-1, owner
+decisions 45, 7, 22, 23, 44).
+
+**`open-threads.md`, done.** "Build the harness" becomes "extend the harness", with the stages that ran
+and the stages that remain; the beam entry says what ran and names the open obligation as the
+liveness-under-partition argument for the fail-closed stall; three harness backlog rows are added (the
+re-earn on openmls, the conflicted-subgraph closure, the stall's liveness); the key-1 equivalence and the
+key-2 lamport question are recorded; the iroh-gossip `[confirm]` is narrowed; a new §8 lists the threads
+the walk opened outside the spec, and "Recently closed" records the items it settled (evidence: true-up
+§6.3 and § Owner decisions; T-B-1, T-7-5, T-7-6, T-6-7, T-6-8, owner decisions 44, 34, 35, 21, 22).
+
+**`reference-index.md`, done.** Negentropy is the recommended construction for the linear
+`(device, lamport)` key space, landed at loopback grade, the wire fingerprint `[gates-release]`; an
+openmls entry is added under a new "Reference implementations and crates" group; the DAG-CBOR entry
+states the §4.6 requirement and dag-cbor's place as the reference realization (evidence: Part 2 §6.8.1;
+`beta/impl/drystone-design/rbsr-construction.md`; `partitioned_anti_entropy.rs`, RUN-12 Part 3b; T-F-1
+and T-4-4, owner decisions 46 and 11).
+
+**`dag-cbor-and-content-addressing.md`, done.** The primer said Drystone "pins its own canonical byte
+layout" and "does not adopt DAG-CBOR's bytes wholesale"; it now says what §4.6 says after T-4-4: the
+requirement is determinism, dag-cbor is the reference realization, and the pin is `[gates-release]`
+(evidence: T-4-4, owner decision 11, option (a)).
+
+**`implementation-profile.md` §3.3 and §5, done.** The figures Part 2 withholds from its §10.2 and §10.3
+realization notes are declared as Croft's: the 4096-byte gossip broadcast ceiling and the two-form record
+it forced, the measured cost of a tokenless re-attach (about 20 refusals, four minutes unreachable), the
+relay flap interval (1 to 8 minutes on one phone, never on the other), and the sponsorship budget of an
+introduction (`BudgetBytes(262144)`, in the Relay metering row). The Retention row says the window figure
+and the service level are not yet declared, there being no meer; the liveness-window rows say the figures
+are a profile's declaration. Two rider lines are added to §5 from the true-up's omissions table: the
+call-ending vocabulary and the backgrounded-callee limit (evidence: true-up T-10-2 Diff, §3 and §6.1;
+owner decisions 40, 27, 39).
+
+**`reference-index.md`, the §5.10.1 precedent and the published record, done.** The atproto
+handle-versus-DID sentence no longer calls a DID "a permanent identity" in Drystone's voice: it reports
+the split as atproto's own and says that in Drystone the persona's root key pair is the identity and a
+DID is an address, as Part 2 §5.10.1 now reads. A short group lists the three published-record
+realizations §10.3 names (an ATProto PDS record, a did:webvh document, a signed `.well-known` file), the
+last two `[confirm]` (evidence: T-5-4 and T-9-1, owner decisions 47 and 38).
+
+**README, the §11.9.1 line, done.** The Part 2 description says §11.9.1 also carries the exploratory
+public-regime variant, `Synthesis` (T-11-1, owner decision 43).
+
+**Outside this directory, done.** `alpha/experiments/drystone-convergence/RESULTS.md` gains the sentence
+that a production fold exists in `croft/core/social-tree-core` and that the harness tests the reference
+fold; the `alpha/experiments/MASTER-INDEX.md` A7 note that the evidence map did not cite the run is
+retired (T-E-1, owner decision 45). `beta/impl/drystone-design/fold-semantics.md` aligns its
+order-independence status to Part 2 §7.3.1's `Modeled` and closes its two `[confirm]` open items (the
+tiebreak key is the content address; the escalating classes are specified and built);
+`beta/impl/drystone-design/redb-storage-contract.md` gains a section on what the reference build runs
+(five table families, MLS provider state in redb, no iroh-blobs in croft, the redb major split, the
+crash-shaped pin) and re-dates its `[confirm against redb docs]` flags, which stay unresolved (true-up
+§6.3).
+
+**Not applied here, by decision or by ownership.** `conventions-and-decisions.md` is unchanged: no owner
+decision targets it. The filings against other repositories (croft, croft-stack, CISS, connect, CroftC)
+are not spec edits and are carried by the main session.
+
+---
+
+## 2026-08-25 (`ebf4327`): the E133/E136 amendment set, five owner decisions in spec voice
+
+**What changed, in one line.** Five owner decisions recorded on 2026-08-25 landed in canonical Part 2,
+and the profile sheet gained the four matching rows. Logged here on 2026-12-22 (true-up T-R-4); the
+landing itself had no changelog entry.
+
+**§7.3.2, done.** The Resolution block: its own fact type; charter quorum at a minted default of 2 with
+no protocol floor (a below-2 setting is a declared attribute); a contested subject signs but never
+counts; closing is not un-deciding; one shared resolution machinery across live fold and replay;
+contradiction outranks the other hard-stops; the max-over-contenders fork label made normative
+(evidence: E117 P1, five arrival-order pins).
+
+**§7.4.1, done.** The benign-reconcile rule: a provably-benign non-commutative race folds canonically
+and never escalates (evidence: E117 P4, convergence pinned in both arrival orders).
+
+**§7.6.4, done.** The exit spectrum: silent or voiced at the leaver's sole choice; no Group authority
+stamps a voluntary exit; the self-authored fact satisfies the divergence-marker language; optional
+leaver-chosen metadata filed as `Design` (evidence: E117 P4).
+
+**§11.7, done.** Token weights: issue like adding, revoke like removing, no new dial; a revocation that
+names no issuance is refused (evidence: E117 P4 for the refusal; the weights are `Design`).
+
+**§11.8, done.** The standing-ceiling vocabulary and the readmission threshold dial, reference default 1
+(evidence: E117 P4 for the ceiling and the fact-versus-decision asymmetry; the dial is `Design`).
+
+**`implementation-profile.md`, done.** Four rows: Resolution threshold, Readmission threshold, Token
+issue/revoke weights, Exit voice.
+
+---
+
+## 2026-08-19 (`6d3b740`): E111, the implementation profile is authored, with Croft as the reference
+
+**What changed, in one line.** `implementation-profile.md` landed: the conformance dial sheet, every
+choice the spec deliberately leaves open on one sheet, such that a filled-in sheet is an
+implementation's compliance declaration. Logged here on 2026-12-22 (true-up T-R-4).
+
+**`implementation-profile.md`, done.** §2 the template (admission and re-entry dials, regime and sealing
+attributes, sizing dials marked provisional, the `[gates-release]` wire-pin register with the honest
+no-interop-claim statement, the §7.6.9 temperament dials); §3 the filled Croft reference profile; §4 the
+not-settled register; §5 the Croft presentation obligations rider, graduated to the product backlog as
+E116 (evidence: the door, issuance and finality dials are settled by the S23–S26 + C2–C4 gate, green
+2026-08-17; the engine is the attribute-conditioned MUST, E96, Part 2 §6.4).
+
+**Part 2 §9, done.** The pointer paragraph to the profile. The spec README indexes the sheet.
+
+---
+
+## 2026-08-19 (`3a78a02`): E110, the A-series admission interface lands at §10.2.2
+
+**What changed, in one line.** The requirement-versus-realization consolidation of admission, the
+K-series' sibling. Logged here on 2026-12-22 (true-up T-R-4).
+
+**§10.2.2, done.** The A1–A8 compliance table (A8 is the admission fact), disqualifiers anchored to
+measured failures, and a role-by-role realization mapping: MLS supplies the artifacts, §11.7 and §11.8
+the decision layer. The pull/push split and the invite-lifecycle unification are folded under A4; the
+unification stays `Design`, untested (evidence: S12, S16, S18, S21 for the shapes; the S23–S26 + C2–C4
+gate, green 2026-08-17, for the composition).
+
+**§10.5, §11.7, §0 Map, done.** A ledger row, and pointers from §11.7 and the §11 map entry.
+
+---
+
+## 2026-08-19 (`2c310c2`): the step-5 merge, decision-2 graduates and canonical carries the readmission arc
+
+**What changed, in one line.** The gate (S23–S26 + C2–C4, C5 informative) ran green on 2026-08-17, and
+the whole readmission arc was folded from the working copy into canonical Part 2. Logged here on
+2026-12-22 (true-up T-R-4).
+
+**§6.4 / §6.6.2, done.** E96 sealing as an attribute-conditioned MUST: the epoch rule and
+wrap-once-at-origin, the outermost-sealed-bytes rewording, and the style principle (evidence: S7, S17).
+
+**§7.3.2, done.** The E108 `CONTESTED` projection, a set-valued pair-carrying schema.
+
+**§11.6, done.** Cold is a state: two-phase dormancy; the family dial cost-qualified.
+
+**§11.7, done.** The governance-issued token with its four scoping conditions, the token ledger, the
+three doors, walk-in mechanics evidence-tagged, the pull/push split, the admission fact, and the layered
+gates with the §7.3.8 qualifier (evidence: `meer-queue/TEST-LOG.md` S23–S26 and C4;
+`local_storage_projection` C-SERIES-RESULTS C2, C3, C5).
+
+**§11.8, done.** The zero-marginal-exposure strike; the twofold gate location.
+
+**§11.9.3 / §11.10, done.** The E109 regime-transition bridge: genesis-immutability and the
+successor-Group operation.
+
+**§11.11 and Appendix E, done.** Items 4 and 6 moved to post-gate status; beats L2, L3 and L6 fixed and
+L7 added (the stale admission and the one-directional roll). Review basis:
+`REVIEW-decision-talkthrough-2026-08-17.md`.
+
+---
+
 ## document-pass-10 (2026-07-07): fold the large-group-scaling section into Part 2 as §11 (resolves the §7 collision, T37)
 
 **What changed, in one line.** The standalone `large-group-scaling.md` (filed at document-pass-9, titled

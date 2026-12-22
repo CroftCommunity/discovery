@@ -117,3 +117,15 @@ Scope: one mechanical typo fix in Part 1 §2.5 (the fork-not-verdict paragraph).
 **§2.5, done.** The parenthetical naming the two escalation shapes rendered as "Part 2 Part 2 §7.6.1 enumerates both" in the emitted HTML: the source carried "Part 2" at the end of one wrapped line and "Part 2 §7.6.1" at the start of the next, so the markdown paragraph flow joined them into a visible doubled "Part 2 Part 2". The duplicate token was removed; the sentence now reads "Part 2 §7.6.1 enumerates both". This was the RUN-05 FND-8 item, closed twice as a false positive (RUN-06 no-op, RUN-07 mistaken-flag) on the strength of a single-line grep that could not see the line-split duplication. This pass confirmed the defect by rendering Part 1 to HTML (the reader saw "too few; Part 2 Part 2 §7.6.1 enumerates both") before applying the fix. The doubling entered at document-pass-6 (commit d136868, 2026-07-06) and had been present since. No back-map change (the §2.5 map line is unaffected).
 
 **Verification:** the site build broken-ref and anchor gates stay clean (0 hard-gated unresolved, companion allowlist matches); a markdown-aware doubled-word sweep over Part 1, Part 2, and the support docs finds no other line-split duplication (the Part 2 "Group Group Role" is intentional term usage); no em-dashes or double-hyphens in this changelog prose.
+
+---
+
+## §0 Map line for §1.2 matched to the body (implementation true-up application pass, 2026-12-22)
+
+`Status: complete (application pass of proposed-changes-2026-10-implementation-trueup.md, 2026-12-22)`
+
+Scope: one map line. No principle, claim, or grade changed. This is the only Part 1 edit the true-up's owner decisions call for; none of its items weakens or rewords a Part 1 principle.
+
+**§0 Map, done.** The §1 entry described §1.2 as "the complement-to-ATProto positioning", which the body of §1.2 does not contain: §1.2 is the two-camps positioning (the data-layer camp and the governance-layer camp) and the vertical-synthesis claim, and it names no ecosystem. The map line now reads "§1.2 where Drystone sits, between the data-layer camp and the governance-layer camp, and the one move that is genuinely its own." (evidence: the map line and §1.2 as they stood at commit `8075f46`; a case-insensitive search of Part 1 for "atproto" returned only the map line; true-up item T-P1-1, owner decision 1, option (a)). The relationship to that ecosystem stays where it was, in Part 2 §10 and Appendix C, as a positioning and never a dependency (§1.1).
+
+**Verification:** the map line matches the §1.2 heading and body; no em-dashes or double-hyphens in this changelog prose; no other Part 1 text touched.
