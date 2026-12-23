@@ -10,6 +10,8 @@ M2. **Increment 1.2 (the client core) landed** (croft-pwa #33) and is observed o
 The dependency-gate fix landed and is observed live (croft-pwa #34). **M2 (the receiver) is in
 progress** in croft-stack: plan reviewed, contract clarified (croft-pwa #35, 88 cases),
 Phases 0–3 built on a branch.
+**As of 2026-12-22: M0 to M3, M5 and M6 are done; croft-pwa, arecipe and fun send.** Next is M9
+(forage). § Next pass has the order.
 
 Serves backlog row **E60** (usage-measurement kit). This is a **parent roadmap**: it fixes
 the design, the order and the gates across four repos. Each milestone is delivered by its own
@@ -428,6 +430,10 @@ its end, won or lost; giving up is not finished. Never a score, a result or a mo
 usage), the common timings, the five kinds. The approved replacement for the "no
 telemetry-home" line in fun `docs/BUILDING-GAMES.md` is in fun `plans/2026-12-22-plan-usage-counts.md`.
 
+**R29 (wording).** forage renamed "jumpstart" to "starter pack" on 2026-12-22 (forage #102), after
+this decision. The three names below that say jumpstart are built as starter pack; what they
+count is unchanged.
+
 **R29. forage counts screens, main actions, speed and four moves; about 100 wire names; and
 nothing in the memory sandbox**, which promises "Nothing leaves this device". Sixteen screens
 (trending, board, mix, hashtag, thread, person, me, feeds, mixes, mix editor, jumpstarts, one
@@ -817,7 +823,7 @@ every name arecipe records is declared in its published registry JSON, and the r
 **Depends on:** M1, including its dependency-gate change (M0 D4: without it this repo's
 `security / deps` check blocks the install). Parallel with M6.
 
-### M6: fun (the games)
+### M6: fun (the games) — DONE 2026-12-22
 
 **Goal:** each game reports that it was opened, started and finished; the shelf has a Usage
 data page.
@@ -1515,12 +1521,22 @@ day, with no `active_day`.
 The owner walk behind R24 to R30: eight decisions, all answered the same day. M6 amended, M9
 and M10 added, a second roadmap opened for the other standards. No code was written.
 
+### M6: fun counts and sends — 2026-12-22
+
+- fun #99 (a shared result no longer overwrites a saved game, found on the way), #101
+  (counting and the Usage data page), #102 (sending and the approved wording). The receiver
+  learned fun's 113 names first: croft-stack #77, converged 17:26 (UTC-6); trail in croft-stack
+  `sessions/2026-12-22-tally-fun-registry.md` (#78).
+- One supervised visit to the published site: two reports, both 200, eleven names added, none
+  dropped. Two visits with sharing off, one per engine: no request, totals unchanged.
+- The workspace audit gained check 51 (CroftC #97): a site that publishes a counter name the
+  receiver's copy lacks is flagged, because the receiver drops such names silently.
+- Not seen by the agent: fun on the overview page, which needs the owner's sign-in.
+
 ## Next pass
 
-M0 to M3 and M5 are done, and M4's two observations are made. Next, in order:
-- M6, fun: child plan fun `plans/2026-12-22-plan-usage-counts.md`; its own Next pass section
-  says where it stands.
-- M9, then S1, then M10 (R30).
+M0 to M3, M5 and M6 are done, and M4's two observations are made. Next, in order:
+- M9, then S1, then M10 (R30). M9's child plan goes in forage `plans/`.
 - The rest of M4: the receipt list and the observation period.
 - M7 re-read against the gated overview before it is planned.
 - Small and open, any time: croft-pwa `TODO.md` § 4; croft-stack `TODO.md` ("The broker,
