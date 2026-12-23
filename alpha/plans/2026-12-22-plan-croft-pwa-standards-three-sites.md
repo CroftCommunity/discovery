@@ -83,4 +83,5 @@ None block S1. Each child plan brings its own.
 
 ## Next pass
 
-S1's child plan, in crofting_site `plans/`, after M9 of the usage roadmap.
+S1's child plan, in crofting_site `plans/`. M9 of the usage roadmap, which it waited for, is done
+(2026-12-23).
