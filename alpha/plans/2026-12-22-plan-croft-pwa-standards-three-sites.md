@@ -1,7 +1,7 @@
 # croft-pwa's standards on fun, forage and croft.ing (roadmap)
 
-**Status:** opened 2026-12-22 from the owner walk. Order and shape are decided; no child plan
-exists and nothing is built.
+**Status:** opened 2026-12-22 from the owner walk. S1 is done (2026-12-23): croft.ing serves a
+built, checked site. croft.ing's usage counts (M10 of the usage roadmap) are next, then S2.
 
 ## Problem Statement
 
@@ -62,6 +62,8 @@ branch, with previews; accessibility and phone-width checks on every page.
 **Done when:** a change that breaks a check cannot publish, shown by a draft pull request that
 fails; the live pages carry the policy; every address that works today still works.
 **Owner step:** the switch of the Pages source, asked for first.
+**Done 2026-12-23** (crofting_site `plans/2026-12-23-plan-site-build.md`, pull requests #5 to #9). The
+exception to "every address": 27 addresses for working files, which nobody links to, now answer 404.
 
 ### S2: forage's publish step and bundling (D1)
 Also ends the vendored copy of croft-pwa's library: a pinned package, as arecipe has. The
@@ -83,5 +85,4 @@ None block S1. Each child plan brings its own.
 
 ## Next pass
 
-S1's child plan, in crofting_site `plans/`. M9 of the usage roadmap, which it waited for, is done
-(2026-12-23).
+S2's child plan, in forage `plans/`, after M10 of the usage roadmap (croft.ing counts).

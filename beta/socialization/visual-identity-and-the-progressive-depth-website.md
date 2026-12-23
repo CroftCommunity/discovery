@@ -61,11 +61,16 @@ Working palette (from the design board; hex are design intent, not a locked stan
 | Token | Hex | Role |
 |---|---|---|
 | Deep Schist | `#2F3539` | dark charcoal/granite — background/structure |
-| Light Granite | `#A2A9AB` | muted grey — surfaces, subtle text |
-| Ruddy Orange | `#B75C34` | terracotta/rust — accents, headings, primary actions |
+| Light Granite | `#A2A9AB` | muted grey — surfaces, rules, borders; too light for words on Oatmeal (1.84:1) |
+| Light Granite, for words | `#5B6163` | menu links, small labels (4.86:1 on Oatmeal) |
+| Ruddy Orange | `#B75C34` | terracotta/rust — accents such as the headline's full stop; too light for words (3.53:1) |
+| Ruddy Orange, for words | `#97492A` | the wordmark's `.ing`, button background (4.91:1); `#833E22` when pressed (6.05:1) |
 | Dark Moss | `#3D6546` | earthy green — highlights, growth, active states |
 | Iron Ore Black | `#1C1E20` | deep black — primary text (gentler than pure black) |
 | Oatmeal Canvas | `#E9E1D6` | warm cream — background variance (not blinding white) |
+
+The two "for words" colours were added 2026-12-23: text needs at least 4.5:1 against its
+background, and the originals fall short. The working values are in crofting_site `styles.css`.
 
 ## Typography and the drystone visual language
 
