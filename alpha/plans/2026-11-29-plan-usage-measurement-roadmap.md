@@ -10,8 +10,8 @@ M2. **Increment 1.2 (the client core) landed** (croft-pwa #33) and is observed o
 The dependency-gate fix landed and is observed live (croft-pwa #34). **M2 (the receiver) is in
 progress** in croft-stack: plan reviewed, contract clarified (croft-pwa #35, 88 cases),
 Phases 0–3 built on a branch.
-**As of 2026-12-22: M0 to M3, M5 and M6 are done; croft-pwa, arecipe and fun send.** Next is M9
-(forage). § Next pass has the order.
+**As of 2026-12-23: M0 to M3, M5, M6 and M9 are done; croft-pwa, arecipe, fun and forage send.**
+Next is croft.ing: its build (S1 of the standards roadmap), then M10. § Next pass has the order.
 
 Serves backlog row **E60** (usage-measurement kit). This is a **parent roadmap**: it fixes
 the design, the order and the gates across four repos. Each milestone is delivered by its own
@@ -1533,10 +1533,22 @@ and M10 added, a second roadmap opened for the other standards. No code was writ
   receiver's copy lacks is flagged, because the receiver drops such names silently.
 - Not seen by the agent: fun on the overview page, which needs the owner's sign-in.
 
+### M9: forage counts and sends — 2026-12-23
+
+- forage #103 (the pin), #104 (counting and the Usage data page, nothing sent), #106 (sending,
+  and the `/about` words the owner approved). The receiver learned forage's 100 names first:
+  croft-stack #79, converged 2026-12-22 22:21 (UTC-6); trail in croft-stack
+  `sessions/2026-12-22-tally-forage-registry.md`.
+- One supervised visit to the published site: two reports, both 200, 16 names added, none
+  dropped. Two visits with sharing off, one per engine: no request, totals unchanged.
+- Found while reading the page before sending: `/about` told every reader there was a dev bar,
+  no login and no backend, all true only of the sandbox. Read a site's own promises in each view.
+- Not seen by the agent: forage on the overview page, which needs the owner's sign-in.
+
 ## Next pass
 
-M0 to M3, M5 and M6 are done, and M4's two observations are made. Next, in order:
-- M9, then S1, then M10 (R30). M9's child plan goes in forage `plans/`.
+M0 to M3, M5, M6 and M9 are done, and M4's two observations are made. Next, in order:
+- S1, then M10 (R30). S1's child plan goes in crofting_site `plans/`.
 - The rest of M4: the receipt list and the observation period.
 - M7 re-read against the gated overview before it is planned.
 - Small and open, any time: croft-pwa `TODO.md` § 4; croft-stack `TODO.md` ("The broker,
