@@ -1,7 +1,8 @@
 # croft-pwa's standards on fun, forage and croft.ing (roadmap)
 
 **Status:** opened 2026-12-22 from the owner walk. S1 is done (2026-12-23): croft.ing serves a
-built, checked site. Its usage counts (M10 of the usage roadmap) are live since the same day. S2 is next.
+built, checked site. Its usage counts (M10 of the usage roadmap) are live since the same day. S2 is being
+built; what it leaves out is S2b.
 
 ## Problem Statement
 
@@ -70,6 +71,15 @@ Also ends the vendored copy of croft-pwa's library: a pinned package, as arecipe
 offline list is generated. **Starts after** forage #100 lands and M9 is done.
 **Done when:** a failing check cannot publish; forage's whole browser suite passes against the
 bundled app; an installed copy of today's app updates to it cleanly.
+
+### S2b: what S2 leaves out for forage
+
+A content security policy, lint, and the looser type check D1 accepted (208 errors in 22 files first). Forage's S2
+plan (`plans/2026-12-23-plan-publish-step-and-bundling.md` § Not in this plan) says why each waits: the policy
+touches 217 inline styles, sign-in and video; the others edit files another session is working in. D1 counted
+fingerprinted scripts among the gains of bundling, and that gain comes with the policy. No previews for forage in S2:
+a copy under forage.fyi would share the real site's sign-in and saved data. **Forage meets the croft-pwa standards
+only when S2 and S2b are both done.**
 
 ### S3: fun's remaining gaps
 Content security policy and fingerprints; previews; the installable app, whose own plan (fun
