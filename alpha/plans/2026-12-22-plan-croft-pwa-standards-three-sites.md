@@ -1,7 +1,7 @@
 # croft-pwa's standards on fun, forage and croft.ing (roadmap)
 
 **Status:** opened 2026-12-22 from the owner walk. S1 is done (2026-12-23): croft.ing serves a
-built, checked site. croft.ing's usage counts (M10 of the usage roadmap) are next, then S2.
+built, checked site. Its usage counts (M10 of the usage roadmap) are live since the same day. S2 is next.
 
 ## Problem Statement
 
@@ -85,4 +85,4 @@ None block S1. Each child plan brings its own.
 
 ## Next pass
 
-S2's child plan, in forage `plans/`, after M10 of the usage roadmap (croft.ing counts).
+S2's child plan, in forage `plans/`. M10 of the usage roadmap, which it waited for, is done.
