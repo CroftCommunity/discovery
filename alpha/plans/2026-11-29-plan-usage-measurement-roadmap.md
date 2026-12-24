@@ -10,8 +10,8 @@ M2. **Increment 1.2 (the client core) landed** (croft-pwa #33) and is observed o
 The dependency-gate fix landed and is observed live (croft-pwa #34). **M2 (the receiver) is in
 progress** in croft-stack: plan reviewed, contract clarified (croft-pwa #35, 88 cases),
 Phases 0–3 built on a branch.
-**As of 2026-12-23: M0 to M3, M5, M6 and M9 are done; croft-pwa, arecipe, fun and forage send.**
-Next is croft.ing: its build (S1 of the standards roadmap), then M10. § Next pass has the order.
+**As of 2026-12-23: M0 to M3, M5, M6, M9 and M10 are done; croft-pwa, arecipe, fun, forage and
+croft.ing send.** Next is S2 of the standards roadmap. § Next pass has the order.
 
 Serves backlog row **E60** (usage-measurement kit). This is a **parent roadmap**: it fixes
 the design, the order and the gates across four repos. Each milestone is delivered by its own
@@ -412,6 +412,7 @@ scripts, no tracking", its README says no JavaScript and no analytics, and
 telemetry only, no personal information sent or logged". R23 applies: the words, the README
 and the check change in the change that turns sending on. "No cookies" stays true. The new
 words say what the receiver keeps and logs, because any request shows it an address.
+**Done 2026-12-23** (crofting_site #10), with the footer and the introduction the owner approved.
 
 **R26. croft.ing takes the library through croft-pwa's build and deploy.** *Rejected:* a
 checked copy (leaves the site an exception once it has a package manager for its browser
@@ -1545,10 +1546,27 @@ and M10 added, a second roadmap opened for the other standards. No code was writ
   no login and no backend, all true only of the sandbox. Read a site's own promises in each view.
 - Not seen by the agent: forage on the overview page, which needs the owner's sign-in.
 
+### M10: croft.ing counts and sends — 2026-12-23
+
+- crofting_site #7 and #9 (S1: the build, the browser checks, the checked publish), then #10
+  (counting, the Usage data page, the words, sending). The receiver learned croft.ing's 74 names
+  first: croft-stack #85, converged 2026-12-23 12:59 (UTC-6); trail in croft-stack
+  `sessions/2026-12-23-tally-croft-ing-registry.md`.
+- One supervised visit to the published site, with arecipe.app blocked: two reports, both 200, 15
+  names added, none dropped. Visits with sharing off, in two engines: no request, totals unchanged.
+- Found by the plan's reviewers, in words the owner had already approved: "Sharing is on unless you
+  turn it off here" is untrue where the browser sends Global Privacy Control, and the introduction
+  left out the once-a-day counts. fun's and forage's introductions had the same two gaps. The owner
+  approved the correction for all three sites the same day.
+- Found while building: a link to `index.html#growing` loads the home page again, so it would have
+  been counted twice; and a publish that removes the old fingerprinted stylesheet leaves pages still
+  held in caches without styles for up to ten minutes. Both are fixed in #10.
+- Not seen by the agent: croft.ing on the overview page, which needs the owner's sign-in.
+
 ## Next pass
 
-M0 to M3, M5, M6 and M9 are done, and M4's two observations are made. Next, in order:
-- S1, then M10 (R30). S1's child plan goes in crofting_site `plans/`.
+M0 to M3, M5, M6, M9 and M10 are done, and M4's two observations are made. Next, in order:
+- S2 of the standards roadmap: forage's publish step and bundling. Then S3 (fun's gaps).
 - The rest of M4: the receipt list and the observation period.
 - M7 re-read against the gated overview before it is planned.
 - Small and open, any time: croft-pwa `TODO.md` § 4; croft-stack `TODO.md` ("The broker,
