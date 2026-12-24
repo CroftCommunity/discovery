@@ -1,8 +1,8 @@
 # croft-pwa's standards on fun, forage and croft.ing (roadmap)
 
 **Status:** opened 2026-12-22 from the owner walk. S1 is done (2026-12-23): croft.ing serves a
-built, checked site. Its usage counts (M10 of the usage roadmap) are live since the same day. S2 is being
-built; what it leaves out is S2b.
+built, checked site. Its usage counts (M10 of the usage roadmap) are live since the same day. S2 is
+live since 2026-12-24 except its last phase; what it leaves out is S2b. S3 is next.
 
 ## Problem Statement
 
@@ -71,6 +71,11 @@ Also ends the vendored copy of croft-pwa's library: a pinned package, as arecipe
 offline list is generated. **Starts after** forage #100 lands and M9 is done.
 **Done when:** a failing check cannot publish; forage's whole browser suite passes against the
 bundled app; an installed copy of today's app updates to it cleanly.
+
+**Live 2026-12-24** (forage `plans/2026-12-23-plan-publish-step-and-bundling.md`, pull requests #115 to #119): all three
+hold. A failing journey left nothing published, on a throwaway branch allowed to publish. **Left, phase 7, after a few
+quiet days:** the vendored copy of croft-pwa's library and the hand-kept offline list go. They stay until then because
+the way back to serving `main` needs them.
 
 ### S2b: what S2 leaves out for forage
 
